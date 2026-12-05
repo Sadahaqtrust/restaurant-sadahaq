@@ -1,0 +1,32 @@
+name: Deploy to Firebase Hosting
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  id-token: write
+  pull-requests: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: 'projects/270971283086/locations/global/workloadIdentityPools/github-pool/providers/github-provider'
+          service_account: 'firebase-deployer@project-ffcd3a48-79da-40db-95f.iam.gserviceaccount.com'
+      
+      - name: Deploy to Production
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: npx -y firebase-tools@latest deploy --only hosting --project sadahaq-apps-01 --non-interactive
+      
+      - name: Deploy Preview
+        if: github.event_name == 'pull_request'
+        run: npx -y firebase-tools@latest hosting:channel:deploy pr-${{ github.event.pull_request.number }} --project sadahaq-apps-01 --non-interactive

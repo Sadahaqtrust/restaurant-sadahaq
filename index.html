@@ -1,0 +1,2060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>SadaHaq Food - Authentic Rohtak Kitchens</title>
+<script src="/assets/i18n-engine.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #E11D48;
+  --primary-dark: #BE123C;
+  --primary-light: #FFE4E6;
+  --veg: #16A34A;
+  --veg-bg: #DCFCE7;
+  --nonveg: #DC2626;
+  --dark: #0F172A;
+  --slate: #334155;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --bg: #F8FAFC;
+  --card-bg: #FFFFFF;
+  --star: #F59E0B;
+  --compliance-bg: #F0FDF4;
+  --compliance-border: #BBF7D0;
+}
+
+* {box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent;}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: #0F172A;
+  color: var(--dark);
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+/* Mobile-Only Device Frame */
+.mobile-app-shell {
+  width: 100%;
+  max-width: 480px;
+  background: #FFFFFF;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  padding-bottom: 74px; /* Space for bottom nav */
+}
+
+/* Top Disclaimer Banner */
+.disclaimer-banner {
+  background: #FEF3C7;
+  border-bottom: 1px solid #FDE68A;
+  color: #92400E;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.3;
+}
+.disclaimer-badge {
+  background: #D97706;
+  color: #FFFFFF;
+  font-size: 9px;
+  font-weight: 900;
+  padding: 2px 6px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+/* Mobile Header */
+.mobile-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--border);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.m-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 900;
+  font-size: 16px;
+  color: var(--primary);
+  cursor: pointer;
+}
+.m-loc-pill {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--slate);
+  background: var(--bg);
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+}
+.m-cart-badge {
+  position: relative;
+  background: var(--primary-light);
+  color: var(--primary);
+  border: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-weight: 800;
+}
+.m-cart-badge span {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: var(--primary);
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 900;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #FFFFFF;
+}
+
+/* Order Stepper Progress Indicator */
+.order-stepper-bar {
+  background: #1E293B;
+  color: #FFFFFF;
+  padding: 8px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.stepper-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.stepper-dots {
+  display: flex;
+  gap: 6px;
+}
+.step-dot {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: #374151;
+  transition: background .3s;
+}
+.step-dot.active {background: var(--primary)}
+.step-dot.completed {background: var(--veg)}
+
+/* View Sections */
+.m-view {display: none; padding: 12px;}
+.m-view.active {display: block;}
+
+/* Search */
+.m-search-wrap {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.m-search-wrap input {
+  border: none;
+  background: none;
+  outline: none;
+  font-size: 13px;
+  font-family: inherit;
+  width: 100%;
+}
+
+/* Category Avatar Carousel */
+.m-cuisine-row {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+.m-cuisine-row::-webkit-scrollbar {display: none;}
+.m-c-item {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 62px;
+  cursor: pointer;
+  text-align: center;
+}
+.m-c-img {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid transparent;
+  background: #FDE8E8;
+}
+.m-c-img img {width: 100%; height: 100%; object-fit: cover;}
+.m-c-item.active .m-c-img {border-color: var(--primary); transform: scale(1.05);}
+.m-c-label {font-size: 10px; font-weight: 700; color: var(--slate);}
+
+/* Filter Buttons */
+.m-filter-bar {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 12px;
+  margin-bottom: 10px;
+}
+.m-filter-bar::-webkit-scrollbar {display: none;}
+.m-pill {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border-radius: 16px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--slate);
+  cursor: pointer;
+}
+.m-pill.active {background: var(--primary); color: #FFFFFF; border-color: var(--primary);}
+.m-pill.veg.active {background: var(--veg); color: #FFFFFF; border-color: var(--veg);}
+
+/* Mobile Restaurant Cards */
+.m-res-list {display: flex; flex-direction: column; gap: 14px;}
+.m-res-card {
+  background: var(--card-bg);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 3px rgba(0,0,0,.05);
+  cursor: pointer;
+}
+.m-res-img {
+  height: 140px;
+  position: relative;
+  background: #CBD5E1;
+}
+.m-res-img img {width: 100%; height: 100%; object-fit: cover;}
+.m-res-offer {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  background: rgba(17,24,39,.9);
+  color: #FFFFFF;
+  font-size: 9px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+.m-res-content {padding: 10px 12px;}
+.m-res-row {display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px;}
+.m-res-name {font-size: 15px; font-weight: 800; color: var(--dark);}
+.m-res-rating {
+  background: var(--star);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.m-res-cuisine {font-size: 12px; color: var(--muted); margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+.m-res-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--slate);
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+}
+
+/* E-Commerce Rules 2025 Compliance Card */
+.compliance-box {
+  background: #F8FAFC;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 12px;
+  font-size: 11px;
+}
+.compliance-box-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #E2E8F0;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+}
+.compliance-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.compliance-badge {
+  background: #065F46;
+  color: #ECFDF5;
+  font-size: 9px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+.fbo-edit-btn {
+  background: #0F172A;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 3px 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.fbo-edit-btn:hover {background: #334155;}
+.compliance-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  color: var(--slate);
+}
+.compliance-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.compliance-label {
+  font-weight: 700;
+  color: var(--muted);
+  font-size: 10px;
+  min-width: 110px;
+}
+.compliance-val {
+  font-weight: 700;
+  color: var(--dark);
+  text-align: right;
+  word-break: break-word;
+}
+.fssai-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #DCFCE7;
+  color: #166534;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 800;
+}
+
+/* Contact & Multi-Channel Action Bar */
+.channel-bar {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.channel-btn {
+  flex: 1;
+  min-width: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 8px 4px;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--slate);
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(0,0,0,.04);
+}
+.channel-btn:hover {background: var(--bg);}
+.channel-btn.primary {
+  background: var(--primary);
+  color: #FFFFFF;
+  border-color: var(--primary);
+}
+.channel-btn.voice {
+  background: #0284C7;
+  color: #FFFFFF;
+  border-color: #0284C7;
+}
+.channel-btn.video {
+  background: #7C3AED;
+  color: #FFFFFF;
+  border-color: #7C3AED;
+}
+.channel-btn.chat {
+  background: #059669;
+  color: #FFFFFF;
+  border-color: #059669;
+}
+.channel-btn svg {width: 16px; height: 16px;}
+
+/* Restaurant Hero inside Detail View */
+.m-res-hero {
+  background: var(--bg);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+}
+.m-res-hero h2 {font-size: 18px; font-weight: 900; margin-bottom: 4px;}
+.m-res-hero-meta {font-size: 11px; color: var(--muted); margin-bottom: 8px;}
+.m-dish-list {display: flex; flex-direction: column; gap: 12px;}
+.m-dish-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.m-dish-left {flex: 1; min-width: 0;}
+.m-dish-title {font-size: 14px; font-weight: 800; margin-bottom: 2px;}
+.m-dish-price {font-size: 13px; font-weight: 800; color: var(--slate); margin-bottom: 4px;}
+.m-dish-desc {font-size: 11px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;}
+.m-dish-right {display: flex; flex-direction: column; align-items: center; gap: 6px; flex-shrink: 0; width: 85px;}
+.m-dish-thumb {width: 80px; height: 70px; border-radius: 8px; object-fit: cover; background: #E5E7EB;}
+.m-add-btn {
+  background: #FFFFFF;
+  color: var(--primary);
+  border: 1.5px solid var(--primary);
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.m-stepper {
+  display: flex;
+  align-items: center;
+  background: var(--primary);
+  color: #FFFFFF;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.m-stepper button {background: none; border: none; color: #FFFFFF; font-size: 12px; font-weight: 800; padding: 4px 8px; cursor: pointer;}
+.m-stepper span {font-size: 11px; font-weight: 800; padding: 0 4px;}
+
+/* Step 2: Cart Review View */
+.cart-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.bill-card {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 14px;
+  margin: 16px 0;
+}
+.bill-line {display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: var(--slate); margin-bottom: 8px;}
+.bill-line.total {font-size: 14px; font-weight: 800; color: var(--dark); padding-top: 8px; border-top: 1px dashed var(--border);}
+
+/* Forms & Phone Input */
+.form-group {margin-bottom: 12px;}
+.form-group label {display: block; font-size: 11px; font-weight: 700; color: var(--slate); margin-bottom: 4px;}
+.form-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+}
+.form-input:focus {border-color: var(--primary);}
+
+.phone-input-wrap {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+.phone-prefix {
+  background: #F1F5F9;
+  color: var(--slate);
+  font-weight: 800;
+  font-size: 13px;
+  padding: 10px 12px;
+  border-right: 1px solid var(--border);
+  user-select: none;
+}
+.form-input-phone {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-family: inherit;
+  font-weight: 700;
+  color: var(--dark);
+  letter-spacing: 0.5px;
+}
+.form-input-phone:focus {background: #FFFBFB;}
+
+/* Step 4: Payment Selector */
+.pay-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+.pay-option.selected {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+
+/* Step 5: Test Order Confirmation */
+.thanks-card {
+  background: linear-gradient(135deg, #FEF2F2, #EFF6FF);
+  border-radius: 16px;
+  border: 1.5px solid #FCA5A5;
+  padding: 20px 16px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+.thanks-icon {font-size: 48px; margin-bottom: 8px;}
+.thanks-title {font-size: 19px; font-weight: 900; color: var(--primary); margin-bottom: 6px;}
+.thanks-sub {font-size: 13px; font-weight: 700; color: var(--slate); margin-bottom: 14px; line-height: 1.4;}
+.coming-soon-badge {
+  display: inline-block;
+  background: var(--dark);
+  color: #FDE047;
+  font-size: 12px;
+  font-weight: 900;
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+  letter-spacing: 0.5px;
+}
+.order-summary-box {
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  text-align: left;
+  margin-bottom: 16px;
+}
+.order-summary-box h4 {
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  color: var(--dark);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 6px;
+}
+
+/* FBO / Seller Configuration Modal */
+.seller-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  height: 100%;
+  background: rgba(15, 23, 42, 0.75);
+  z-index: 1200;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.seller-modal.active {display: flex;}
+.seller-modal-card {
+  background: #FFFFFF;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3);
+}
+.seller-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+/* Open Source Chat Modal Drawer */
+.chat-drawer {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  height: 100%;
+  background: #FFFFFF;
+  z-index: 1000;
+  flex-direction: column;
+}
+.chat-drawer.active {display: flex;}
+.chat-drawer-header {
+  padding: 12px 14px;
+  background: #1E293B;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.chat-user-badge {
+  font-size: 10px;
+  background: rgba(255,255,255,0.15);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: #93C5FD;
+}
+.chat-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  background: #F8FAFC;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.chat-msg {
+  max-width: 82%;
+  padding: 9px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  line-height: 1.4;
+  position: relative;
+}
+.chat-msg.customer {
+  align-self: flex-end;
+  background: var(--primary);
+  color: #FFFFFF;
+  border-bottom-right-radius: 2px;
+}
+.chat-msg.restaurant {
+  align-self: flex-start;
+  background: #FFFFFF;
+  color: var(--dark);
+  border: 1px solid var(--border);
+  border-bottom-left-radius: 2px;
+}
+.chat-msg-time {
+  font-size: 9px;
+  opacity: 0.75;
+  margin-top: 4px;
+  text-align: right;
+}
+.chat-chips {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 6px 12px;
+  background: #F1F5F9;
+  scrollbar-width: none;
+}
+.chat-chip {
+  flex-shrink: 0;
+  font-size: 10px;
+  font-weight: 700;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  padding: 4px 8px;
+  border-radius: 12px;
+  cursor: pointer;
+  color: var(--slate);
+}
+.chat-footer {
+  padding: 10px 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 8px;
+  background: #FFFFFF;
+}
+.chat-footer input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: 12px;
+  outline: none;
+}
+.chat-footer button {
+  background: var(--primary);
+  color: #FFFFFF;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: 800;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* Open Source Call Overlay */
+.call-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  height: 100%;
+  background: #0F172A;
+  z-index: 1050;
+  flex-direction: column;
+}
+.call-overlay.active {display: flex;}
+.call-header {
+  padding: 12px 14px;
+  color: #FFFFFF;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1E293B;
+}
+.call-frame-wrap {
+  flex: 1;
+  position: relative;
+  background: #000000;
+}
+.call-frame-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+.call-controls {
+  padding: 14px;
+  background: #1E293B;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.call-end-btn {
+  background: #DC2626;
+  color: #FFFFFF;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 24px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Bottom Mobile Navigation */
+.mobile-nav-bar {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  max-width: 480px;
+  background: var(--card-bg);
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 0 6px;
+  z-index: 200;
+  box-shadow: 0 -2px 10px rgba(0,0,0,.06);
+}
+.nav-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+.nav-tab.active {color: var(--primary);}
+.nav-tab svg {width: 20px; height: 20px;}
+
+/* Action Buttons */
+.btn-m-action {
+  width: 100%;
+  background: var(--primary);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.btn-m-secondary {
+  width: 100%;
+  background: var(--bg);
+  color: var(--slate);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 8px;
+}
+</style>
+</head>
+<body>
+
+<div class="mobile-app-shell">
+  <!-- Top Public Interest Disclaimer -->
+  <div class="disclaimer-banner">
+    <span class="disclaimer-badge" style="background:#197D09;color:#fff">Live</span>
+    <span>🍕 SadaHaq Food Delivery is live across Rohtak with 0% platform fee and direct kitchen prices!</span>
+  </div>
+
+  <!-- Mobile Header -->
+  <header class="mobile-header">
+    <div class="m-brand" onclick="switchView('view-explore')">
+      <span>🍽️</span>
+      <span>SadaHaq Food</span>
+    </div>
+    <div id="topLanguageCardContainer" class="inline-flex items-center shrink-0">
+      <div id="topLanguageCard"></div>
+    </div>
+    <div class="m-loc-pill">
+      <span>📍</span>
+      <span>Rohtak, Haryana</span>
+    </div>
+    <button class="m-cart-badge" onclick="switchView('view-cart')">
+      <span>🛒</span>
+      <span id="cartCountHeader">0</span>
+    </button>
+  </header>
+
+  <!-- Step Progression Bar -->
+  <div class="order-stepper-bar" id="stepperBar">
+    <div class="stepper-header">
+      <span id="stepperStepName">Step 1: Select Dishes</span>
+      <span id="stepperStepNumber">1 / 5</span>
+    </div>
+    <div class="stepper-dots">
+      <div class="step-dot active" id="sdot-1"></div>
+      <div class="step-dot" id="sdot-2"></div>
+      <div class="step-dot" id="sdot-3"></div>
+      <div class="step-dot" id="sdot-4"></div>
+      <div class="step-dot" id="sdot-5"></div>
+    </div>
+  </div>
+
+  <!-- VIEW 1: EXPLORE LOCAL RESTAURANTS (STEP 1) -->
+  <section class="m-view active" id="view-explore">
+    <div class="m-search-wrap">
+      <span>🔍</span>
+      <input type="text" id="mSearchInput" placeholder="Search local kitchens & dishes in Rohtak..." oninput="onMobileSearch(this.value)">
+    </div>
+
+    <!-- Cuisine Circle Scroller -->
+    <div class="m-cuisine-row" id="mCuisineRow"></div>
+
+    <!-- Filter Buttons -->
+    <div class="m-filter-bar">
+      <button class="m-pill veg" id="vegFilter" onclick="toggleMobileVeg(this)">🌱 Pure Veg</button>
+      <button class="m-pill" id="ratingFilter" onclick="toggleMobileRating(this)">★ 4.2+ Rating</button>
+      <button class="m-pill" id="fastFilter" onclick="toggleMobileFast(this)">⚡ &le;30 mins</button>
+    </div>
+
+    <div style="font-size:13px;font-weight:800;margin-bottom:10px" id="mResCountTitle">Authentic Rohtak Kitchens</div>
+    <div class="m-res-list" id="mRestaurantList"></div>
+  </section>
+
+  <!-- VIEW 1.2: INLINE RESTAURANT MENU (NO POPUP!) -->
+  <section class="m-view" id="view-restaurant-menu">
+    <button class="btn-m-secondary" onclick="switchView('view-explore')" style="margin-bottom:10px">← Back to Local Kitchens</button>
+    
+    <!-- E-COMMERCE RULES 2025 MANDATORY SELLER DISCLOSURES CARD -->
+    <div class="compliance-box" id="mComplianceCard">
+      <div class="compliance-box-header">
+        <span style="font-weight:900;font-size:11px;color:var(--dark)">📜 E-Commerce Rules 2025 Mandatory Disclosures</span>
+        <div class="compliance-header-actions">
+          <span class="compliance-badge">Verified FBO</span>
+          <button class="fbo-edit-btn" onclick="openSellerConfigModal()">⚙️ FBO Edit</button>
+        </div>
+      </div>
+      <div class="compliance-grid">
+        <div class="compliance-row">
+          <span class="compliance-label">Legal Entity Name:</span>
+          <span class="compliance-val" id="mEcomLegalName">Restaurant Hospitality & Food Services</span>
+        </div>
+        <div class="compliance-row">
+          <span class="compliance-label">FSSAI License No:</span>
+          <span class="compliance-val">
+            <span class="fssai-pill">🛡️ <strong id="mEcomFssai">10824015000001</strong></span>
+          </span>
+        </div>
+        <div class="compliance-row">
+          <span class="compliance-label">Registered Address:</span>
+          <span class="compliance-val" id="mEcomAddress">Model Town, Rohtak, Haryana 124001, India</span>
+        </div>
+        <div class="compliance-row">
+          <span class="compliance-label">Country of Origin:</span>
+          <span class="compliance-val" id="mEcomCountry">India (Haryana)</span>
+        </div>
+        <div class="compliance-row">
+          <span class="compliance-label">Grievance Redressal:</span>
+          <span class="compliance-val" id="mEcomGrievance">
+            <span id="mEcomOfficerName">Aman Deep (FBO Owner & Grievance Officer)</span> • 
+            <a id="mEcomGrievanceEmailLink" href="mailto:amandeepa@mail.sadahaq.org" style="color:var(--primary);text-decoration:none;font-weight:800">
+              <span id="mEcomGrievanceEmail">amandeepa@mail.sadahaq.org</span>
+            </a>
+          </span>
+        </div>
+        <div class="compliance-row">
+          <span class="compliance-label">Support Contact:</span>
+          <span class="compliance-val" id="mEcomSupport">
+            📞 <a id="mEcomSupportPhoneLink" href="tel:+919255501010" style="color:inherit;text-decoration:none;font-weight:800"><span id="mEcomSupportPhone">+91 9255501010</span></a> • 
+            <a id="mEcomSupportEmailLink" href="mailto:care@sadahaq.org" style="color:var(--primary);text-decoration:none;font-weight:800"><span id="mEcomSupportEmail">care@sadahaq.org</span></a>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Communication & Contact Channels -->
+    <div class="channel-bar" id="mChannelBar">
+      <a class="channel-btn primary" id="btnTel" href="tel:+919255501010">
+        <span>📞</span>
+        <span>Call</span>
+      </a>
+      <a class="channel-btn" id="btnSms" href="sms:+919255501010">
+        <span>💬</span>
+        <span>SMS</span>
+      </a>
+      <a class="channel-btn" id="btnWa" href="https://wa.me/919255501010" target="_blank" style="color:#059669">
+        <span>🟢</span>
+        <span>WhatsApp</span>
+      </a>
+      <button class="channel-btn chat" onclick="openChatDrawer()">
+        <span>💬</span>
+        <span>Live Chat</span>
+      </button>
+      <button class="channel-btn voice" onclick="initiateCall('voice')">
+        <span>🎙️</span>
+        <span>Voice Call</span>
+      </button>
+      <button class="channel-btn video" onclick="initiateCall('video')">
+        <span>📹</span>
+        <span>Video Call</span>
+      </button>
+    </div>
+
+    <!-- Restaurant Hero -->
+    <div class="m-res-hero">
+      <h2 id="mDetailName">Restaurant</h2>
+      <div class="m-res-hero-meta" id="mDetailMeta">Cuisine • Locality</div>
+      <div style="font-size:12px;font-weight:700;color:var(--slate)" id="mDetailDelivery">⏱️ 25–35 min • Direct Kitchen Pricing</div>
+    </div>
+
+    <div style="font-size:13px;font-weight:800;margin:12px 0 8px">Menu Dishes</div>
+    <div class="m-dish-list" id="mDishList"></div>
+  </section>
+
+  <!-- VIEW 2: CART & REVIEW (STEP 2) -->
+  <section class="m-view" id="view-cart">
+    <h3 style="font-size:16px;font-weight:800;margin-bottom:12px">Step 2: Review Selected Dishes</h3>
+    <div id="cartItemsList"></div>
+
+    <div class="form-group" style="margin-top:14px">
+      <label>Cooking Notes (Optional)</label>
+      <input type="text" class="form-input" id="cookNotes" placeholder="e.g. Less spicy, extra onions">
+    </div>
+
+    <div class="bill-card">
+      <div class="bill-line"><span>Items Subtotal</span><span id="billSubtotal">₹0.00</span></div>
+      <div class="bill-line"><span>Delivery Fee</span><span>₹30.00</span></div>
+      <div class="bill-line"><span>Platform Convenience Fee</span><span>₹5.00</span></div>
+      <div class="bill-line"><span>Govt Taxes & GST (5%)</span><span id="billGst">₹0.00</span></div>
+      <div class="bill-line total"><span>Estimated Order Value</span><span id="billGrandTotal">₹0.00</span></div>
+    </div>
+
+    <button class="btn-m-action" onclick="proceedToAddress()">Proceed to Delivery Details (Step 3) ➔</button>
+    <button class="btn-m-secondary" onclick="switchView('view-explore')">+ Add More Items</button>
+  </section>
+
+  <!-- VIEW 3: DELIVERY DETAILS (STEP 3) -->
+  <section class="m-view" id="view-address">
+    <h3 style="font-size:16px;font-weight:800;margin-bottom:12px">Step 3: Delivery Details</h3>
+    
+    <div class="form-group">
+      <label>Your Name *</label>
+      <input type="text" class="form-input" id="custName" value="Rohit Sharma" placeholder="Full name">
+    </div>
+
+    <!-- Phone input with static +91 badge and strictly 10 integer digits -->
+    <div class="form-group">
+      <label>Mobile Number (+91) *</label>
+      <div class="phone-input-wrap">
+        <span class="phone-prefix">+91</span>
+        <input type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" class="form-input-phone" id="custPhone" value="9812045678" placeholder="10-digit mobile number" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)">
+      </div>
+      <div style="font-size:10px;color:var(--muted);margin-top:2px">Enter 10 digits only. +91 is already prefixed.</div>
+    </div>
+
+    <div class="form-group">
+      <label>Delivery Address in Rohtak *</label>
+      <input type="text" class="form-input" id="custAddress" value="House 42, Model Town, Rohtak" placeholder="House no, colony, Rohtak">
+    </div>
+
+    <div class="form-group">
+      <label>Landmark</label>
+      <input type="text" class="form-input" id="custLandmark" value="Near Gandhi Mandir" placeholder="Nearby landmark">
+    </div>
+
+    <button class="btn-m-action" onclick="proceedToPayment()">Proceed to Confirmation (Step 4) ➔</button>
+    <button class="btn-m-secondary" onclick="switchView('view-cart')">← Back to Cart</button>
+  </section>
+
+  <!-- VIEW 4: PAYMENT SELECTION (STEP 4) -->
+  <section class="m-view" id="view-payment">
+    <h3 style="font-size:16px;font-weight:800;margin-bottom:12px">Step 4: Select Preferred Payment</h3>
+
+    <div class="pay-option selected" onclick="selectPay(this, 'UPI')">
+      <span>⚡</span>
+      <div>
+        <div style="font-size:13px;font-weight:800">UPI (Google Pay / PhonePe / Paytm)</div>
+        <div style="font-size:11px;color:var(--muted)">Zero convenience charges</div>
+      </div>
+    </div>
+
+    <div class="pay-option" onclick="selectPay(this, 'COD')">
+      <span>💵</span>
+      <div>
+        <div style="font-size:13px;font-weight:800">Cash on Delivery (COD)</div>
+        <div style="font-size:11px;color:var(--muted)">Pay at doorstep on food delivery</div>
+      </div>
+    </div>
+
+    <div class="bill-card" style="margin-top:14px">
+      <div class="bill-line total"><span>Total Test Order Value</span><span id="payTotalAmount">₹0.00</span></div>
+      <div style="font-size:11px;color:#92400E;margin-top:6px;font-weight:600">
+        ℹ️ Note: This is an interest preview order. No real payment is deducted.
+      </div>
+    </div>
+
+    <button class="btn-m-action" onclick="placeTestOrder()">
+      <span>📋 Record My Interest & Place Test Order</span>
+    </button>
+    <button class="btn-m-secondary" onclick="switchView('view-address')">← Back to Address</button>
+  </section>
+
+  <!-- VIEW 5: THANK YOU & LIVE ORDER CONFIRMATION (STEP 5) -->
+  <section class="m-view" id="view-tracker">
+    <div class="thanks-card">
+      <div class="thanks-icon">🎉</div>
+      <div class="coming-soon-badge" style="background:#197D09;color:#fff">✅ ORDER CONFIRMED</div>
+      <h2 class="thanks-title">Your Order Has Been Placed!</h2>
+      <p class="thanks-sub">
+        Your direct kitchen order has been sent to the kitchen. The kitchen is preparing your meal with authentic ingredients and zero surge fees!
+      </p>
+
+      <div class="order-summary-box">
+        <h4>📋 Confirmed Order Details</h4>
+        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px">
+          <span>Reference ID:</span>
+          <strong id="finalOrderId" style="color:var(--primary)">ORD-ROH-000000</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px">
+          <span>Kitchen:</span>
+          <strong id="finalResName">Restaurant</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px">
+          <span>Delivery Destination:</span>
+          <strong id="finalAddress">Model Town, Rohtak</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:12px">
+          <span>Estimated Bill:</span>
+          <strong id="finalTotal">₹0.00</strong>
+        </div>
+      </div>
+
+      <div style="background:#FFFFFF;border-radius:12px;padding:12px;border:1px solid var(--border);font-size:12px;color:var(--slate);line-height:1.4">
+        ✨ <strong>Live Delivery Status:</strong><br>
+        Kitchen has acknowledged your order. Our local Saathi delivery partner will deliver hot food directly to your doorstep.
+      </div>
+    </div>
+
+    <button class="btn-m-action" onclick="switchView('view-explore')">
+      Explore More Local Kitchens
+    </button>
+  </section>
+
+  <!-- FBO / SELLER CONFIGURATION MODAL -->
+  <div class="seller-modal" id="sellerModal">
+    <div class="seller-modal-card">
+      <div class="seller-modal-header">
+        <div>
+          <div style="font-weight:900;font-size:14px" id="sellerModalTitle">⚙️ FBO / Seller Settings</div>
+          <div style="font-size:11px;color:var(--muted)">Update seller contact & compliance details</div>
+        </div>
+        <button onclick="closeSellerConfigModal()" style="background:none;border:none;font-size:18px;font-weight:900;cursor:pointer">✕</button>
+      </div>
+      <div>
+        <!-- Phone with +91 fixed badge and 10 integer digits -->
+        <div class="form-group">
+          <label>Support Phone Number (📞)</label>
+          <div class="phone-input-wrap">
+            <span class="phone-prefix">+91</span>
+            <input type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" class="form-input-phone" id="cfgSupportPhone" placeholder="10-digit mobile number" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)">
+          </div>
+          <div style="font-size:10px;color:var(--muted);margin-top:2px">Enter 10 digits only. +91 is already prefixed.</div>
+        </div>
+
+        <div class="form-group">
+          <label>Support Email Address (✉️)</label>
+          <input type="email" class="form-input" id="cfgSupportEmail" placeholder="care@restaurant.sadahaq.org">
+          <div style="font-size:10px;color:var(--muted);margin-top:2px">Default: care@{slug}.sadahaq.org</div>
+        </div>
+
+        <div class="form-group">
+          <label>Grievance Contact Email</label>
+          <input type="email" class="form-input" id="cfgGrievanceEmail" placeholder="grievance@restaurant.sadahaq.org">
+          <div style="font-size:10px;color:var(--muted);margin-top:2px">Default: grievance@{slug}.sadahaq.org</div>
+        </div>
+
+        <!-- Grievance Redressal Officer: Option between Owner/Manager and Platform Nodal Officer -->
+        <div class="form-group">
+          <label>Grievance Redressal Authority</label>
+          <div style="display:flex;gap:12px;margin:6px 0 8px">
+            <label style="font-size:11px;font-weight:700;display:flex;align-items:center;gap:5px;cursor:pointer">
+              <input type="radio" name="officerType" id="optOwnerOfficer" checked onchange="toggleOfficerType()">
+              <span>Restaurant Owner / Manager</span>
+            </label>
+            <label style="font-size:11px;font-weight:700;display:flex;align-items:center;gap:5px;cursor:pointer">
+              <input type="radio" name="officerType" id="optPlatformOfficer" onchange="toggleOfficerType()">
+              <span>Platform Officer (Rajesh Verma)</span>
+            </label>
+          </div>
+          <div id="ownerOfficerBox">
+            <input type="text" class="form-input" id="cfgOfficerName" placeholder="Enter Owner/Manager Name" oninput="previewOfficerEmail(this.value)">
+          </div>
+          <div style="font-size:11px;color:#059669;font-weight:700;margin-top:6px;background:#F0FDF4;padding:8px 10px;border-radius:8px;border:1px solid #BBF7D0">
+            Published SadaHaq Email (<span style="font-size:9px">firstlastfirstchar@mail.sadahaq.org</span>):<br>
+            <span id="cfgOfficerEmailPreview" style="color:var(--primary);font-weight:900">amandeepa@mail.sadahaq.org</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Legal Entity Name</label>
+          <input type="text" class="form-input" id="cfgLegalName" placeholder="Restaurant Hospitality & Food Services">
+        </div>
+
+        <div class="form-group">
+          <label>Registered Business Address</label>
+          <input type="text" class="form-input" id="cfgAddress" placeholder="Model Town, Rohtak, Haryana 124001, India">
+        </div>
+
+        <button class="btn-m-action" onclick="saveSellerConfig()" style="margin-top:12px">
+          💾 Save & Publish Seller Changes
+        </button>
+        <button class="btn-m-secondary" onclick="resetSellerConfigDefaults()">
+          🔄 Reset to Defaults
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- OPEN SOURCE CHAT DRAWER MODAL -->
+  <div class="chat-drawer" id="chatDrawer">
+    <div class="chat-drawer-header">
+      <div>
+        <div style="font-weight:800;font-size:13px" id="chatTitle">Restaurant Kitchen Desk</div>
+        <div style="display:flex;gap:6px;align-items:center;margin-top:2px">
+          <span class="chat-user-badge" id="chatUserBadge">You: cust_12345</span>
+          <span class="chat-user-badge" id="chatResBadge">Kitchen: res_101</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button onclick="initiateCall('voice')" style="background:none;border:none;color:#FFFFFF;font-size:16px;cursor:pointer">🎙️</button>
+        <button onclick="initiateCall('video')" style="background:none;border:none;color:#FFFFFF;font-size:16px;cursor:pointer">📹</button>
+        <button onclick="closeChatDrawer()" style="background:none;border:none;color:#FFFFFF;font-size:18px;font-weight:900;cursor:pointer">✕</button>
+      </div>
+    </div>
+    
+    <div class="chat-body" id="chatMessages">
+      <!-- Dynamic Messages -->
+    </div>
+
+    <div class="chat-chips">
+      <span class="chat-chip" onclick="sendQuickMessage('Is my order being prepared?')">⏱️ Is order prepared?</span>
+      <span class="chat-chip" onclick="sendQuickMessage('Please make it less spicy')">🌶️ Make it less spicy</span>
+      <span class="chat-chip" onclick="sendQuickMessage('Please pack extra chutney & cutlery')">🍴 Extra chutney</span>
+      <span class="chat-chip" onclick="sendQuickMessage('Connecting for order status')">📞 Contact kitchen</span>
+    </div>
+
+    <div class="chat-footer">
+      <input type="text" id="chatInput" placeholder="Type a message to kitchen..." onkeydown="if(event.key==='Enter') sendChatMessage()">
+      <button onclick="sendChatMessage()">Send</button>
+    </div>
+  </div>
+
+  <!-- OPEN SOURCE CALL OVERLAY (VOICE / VIDEO) -->
+  <div class="call-overlay" id="callOverlay">
+    <div class="call-header">
+      <div>
+        <div style="font-weight:800;font-size:13px" id="callTitle">Connecting Call...</div>
+        <div style="font-size:10px;color:#94A3B8" id="callSubtitle">Open Source WebRTC Service</div>
+      </div>
+      <span style="font-size:10px;background:#059669;color:#FFFFFF;padding:2px 8px;border-radius:12px">Active Room</span>
+    </div>
+    <div class="call-frame-wrap" id="callFrameWrap">
+      <!-- WebRTC IFrame inserted here -->
+    </div>
+    <div class="call-controls">
+      <button class="call-end-btn" onclick="endCall()">
+        <span>🛑</span>
+        <span>End Call</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="mobile-nav-bar">
+    <button class="nav-tab active" id="tab-explore" onclick="switchView('view-explore')">
+      <svg fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
+      <span>Explore</span>
+    </button>
+    <button class="nav-tab" id="tab-cart" onclick="switchView('view-cart')">
+      <svg fill="currentColor" viewBox="0 0 20 20"><path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.74-2.96A1 1 0 004.568 0H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/></svg>
+      <span>Cart (<strong id="tabCartCount">0</strong>)</span>
+    </button>
+  </nav>
+</div>
+
+<script>
+// Open Source User Session Management
+let currentUserId = localStorage.getItem('sadahaq_user_id');
+if (!currentUserId) {
+  currentUserId = 'cust_rohtak_' + Math.floor(100000 + Math.random() * 900000);
+  localStorage.setItem('sadahaq_user_id', currentUserId);
+}
+
+// Global State
+let RESTAURANTS = [];
+let MENUS = {};
+let cart = {}; 
+let currentView = 'view-explore';
+let activeResId = null;
+let selectedPayMethod = 'UPI';
+
+const FALLBACK_DISH = 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&q=80';
+
+// Helper: Extract strictly 10 digits
+function extract10Digits(val) {
+  if (!val) return '9255501010';
+  const digits = String(val).replace(/\D/g, '');
+  if (digits.length >= 12 && digits.startsWith('91')) return digits.slice(2, 12);
+  if (digits.length > 10) return digits.slice(-10);
+  return digits.padStart(10, '0');
+}
+
+// Calculate SadaHaq Grievance Officer Email: firstlastfirstchar@mail.sadahaq.org
+function calculateSadahaqOfficerEmail(officerName) {
+  if (!officerName) return 'rajeshvermar@mail.sadahaq.org';
+  const clean = officerName.replace(/\(.*?\)/g, '').trim();
+  const parts = clean.split(/\s+/).filter(Boolean);
+  if (parts.length >= 2) {
+    const first = parts[0].toLowerCase().replace(/[^a-z]/g, '');
+    const last = parts[parts.length - 1].toLowerCase().replace(/[^a-z]/g, '');
+    const firstchar = first ? first[0] : 'r';
+    return `${first}${last}${firstchar}@mail.sadahaq.org`;
+  } else if (parts.length === 1) {
+    const first = parts[0].toLowerCase().replace(/[^a-z]/g, '');
+    return `${first}${first[0]}@mail.sadahaq.org`;
+  }
+  return 'rajeshvermar@mail.sadahaq.org';
+}
+
+function previewOfficerEmail(val) {
+  document.getElementById('cfgOfficerEmailPreview').textContent = calculateSadahaqOfficerEmail(val);
+}
+
+function toggleOfficerType() {
+  const isPlatform = document.getElementById('optPlatformOfficer').checked;
+  const nameInput = document.getElementById('cfgOfficerName');
+  const box = document.getElementById('ownerOfficerBox');
+  if (isPlatform) {
+    nameInput.value = 'Rajesh Verma (Platform Nodal Grievance Redressal Officer)';
+    previewOfficerEmail('Rajesh Verma');
+    box.style.display = 'none';
+  } else {
+    box.style.display = 'block';
+    const r = RESTAURANTS.find(item => item.id === activeResId);
+    nameInput.value = (r && r.ecommerce_compliance && !r.ecommerce_compliance.grievance_officer.includes('Rajesh Verma')) 
+      ? r.ecommerce_compliance.grievance_officer 
+      : 'Aman Deep (FBO Owner & Grievance Officer)';
+    previewOfficerEmail(nameInput.value);
+  }
+}
+
+// Register Customer on Open Source Chat Service
+async function registerUserOnChatService() {
+  try {
+    await fetch('/api/chat/register', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        user_id: currentUserId,
+        user_name: document.getElementById('custName') ? document.getElementById('custName').value : 'Rohit Sharma',
+        role: 'customer'
+      })
+    });
+  } catch (e) {
+    console.warn("Chat registration background check:", e);
+  }
+}
+
+// INIT
+async function initMobileApp() {
+  registerUserOnChatService();
+  try {
+    const resResp = await fetch('/api/restaurants').then(r => r.json()).then(d => d.restaurants || d).catch(() => fetch('/data/restaurants.json').then(r => r.json()));
+    RESTAURANTS = resResp || [];
+  } catch(e) {
+    console.error("Data load failed:", e);
+  }
+
+  renderCuisineCircles();
+  renderRestaurants(RESTAURANTS);
+  updateGlobalCartCounters();
+}
+
+// NAVIGATION
+function switchView(viewId) {
+  currentView = viewId;
+  document.querySelectorAll('.m-view').forEach(v => v.classList.remove('active'));
+  const el = document.getElementById(viewId);
+  if (el) el.classList.add('active');
+
+  // Update tabs
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  if (viewId === 'view-explore' || viewId === 'view-restaurant-menu') {
+    document.getElementById('tab-explore').classList.add('active');
+  } else if (viewId === 'view-cart' || viewId === 'view-address' || viewId === 'view-payment') {
+    document.getElementById('tab-cart').classList.add('active');
+  }
+
+  // Update Stepper
+  updateStepper(viewId);
+
+  // Render specific views
+  if (viewId === 'view-cart') renderCartView();
+  if (viewId === 'view-payment') renderPaymentTotal();
+
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function updateStepper(viewId) {
+  const steps = {
+    'view-explore': {step: 1, name: 'Step 1: Select Dishes'},
+    'view-restaurant-menu': {step: 1, name: 'Step 1: Select Dishes'},
+    'view-cart': {step: 2, name: 'Step 2: Review Cart'},
+    'view-address': {step: 3, name: 'Step 3: Delivery Details'},
+    'view-payment': {step: 4, name: 'Step 4: Select Payment'},
+    'view-tracker': {step: 5, name: 'Step 5: Confirmation'}
+  };
+  const cur = steps[viewId] || {step: 1, name: 'Step 1: Select Dishes'};
+  document.getElementById('stepperStepName').textContent = cur.name;
+  document.getElementById('stepperStepNumber').textContent = `${cur.step} / 5`;
+
+  for (let i = 1; i <= 5; i++) {
+    const dot = document.getElementById(`sdot-${i}`);
+    dot.className = 'step-dot';
+    if (i < cur.step) dot.classList.add('completed');
+    else if (i === cur.step) dot.classList.add('active');
+  }
+}
+
+// CUISINE CIRCLES
+function renderCuisineCircles() {
+  const cats = [
+    {name: 'All', img: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=200&q=80'},
+    {name: 'Thali', img: 'https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?w=200&q=80'},
+    {name: 'Paneer', img: 'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=200&q=80'},
+    {name: 'Biryani', img: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=200&q=80'},
+    {name: 'Naan & Roti', img: 'https://images.unsplash.com/photo-1626074353765-517a681e40be?w=200&q=80'},
+    {name: 'Sweets', img: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=200&q=80'},
+    {name: 'Chaat', img: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=200&q=80'}
+  ];
+
+  const row = document.getElementById('mCuisineRow');
+  row.innerHTML = cats.map(c => `
+    <div class="m-c-item ${c.name === 'All' ? 'active' : ''}" onclick="filterByCuisine('${c.name}', this)">
+      <div class="m-c-img"><img src="${c.img}" alt="${c.name}" loading="lazy"></div>
+      <span class="m-c-label">${c.name}</span>
+    </div>
+  `).join('');
+}
+
+function filterByCuisine(cuisine, el) {
+  document.querySelectorAll('.m-c-item').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+
+  if (cuisine === 'All') {
+    renderRestaurants(RESTAURANTS);
+    return;
+  }
+  const filtered = RESTAURANTS.filter(r => (r.cuisine_str || '').toLowerCase().includes(cuisine.toLowerCase()));
+  renderRestaurants(filtered);
+}
+
+// RESTAURANT LIST
+function renderRestaurants(list) {
+  const container = document.getElementById('mRestaurantList');
+  document.getElementById('mResCountTitle').textContent = `Authentic Rohtak Kitchens (${list.length})`;
+
+  if (!list.length) {
+    container.innerHTML = `<div style="text-align:center;padding:40px 20px;color:var(--muted)">No kitchens matching criteria.</div>`;
+    return;
+  }
+
+  container.innerHTML = list.map(r => {
+    const vegBadge = r.is_pure_veg ? '<span style="color:var(--veg);font-weight:800;font-size:11px">🌱 Pure Veg • </span>' : '';
+    return `
+      <div class="m-res-card" onclick="openMobileMenu(${r.id})">
+        <div class="m-res-img">
+          <img src="${r.cover_image}" alt="${r.name}" loading="lazy">
+          <div class="m-res-offer">Direct Kitchen Delivery</div>
+        </div>
+        <div class="m-res-content">
+          <div class="m-res-row">
+            <h3 class="m-res-name">${r.name}</h3>
+            <div class="m-res-rating">★ ${(r.rating || 4.2).toFixed(1)}</div>
+          </div>
+          <div class="m-res-cuisine">${vegBadge}${r.cuisine_str || 'North Indian'}</div>
+          <div class="m-res-meta">
+            <span>📍 ${r.locality || 'Rohtak'}</span>
+            <span>⏱️ ${r.delivery_time || '25–35 min'}</span>
+            <span>🍽️ ${r.dish_count || 15} items</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// INLINE RESTAURANT MENU (NO POPUP!) WITH E-COMMERCE RULES 2025 DISCLOSURES
+async function openMobileMenu(resId) {
+  const r = RESTAURANTS.find(item => item.id === resId);
+  if (!r) return;
+  activeResId = resId;
+
+  // Basic Details
+  document.getElementById('mDetailName').textContent = r.name;
+  document.getElementById('mDetailMeta').textContent = `${r.cuisine_str} • 📍 ${r.locality || 'Rohtak'}`;
+  document.getElementById('mDetailDelivery').textContent = `⏱️ ${r.delivery_time || '25–35 min'} • Direct Local Kitchen`;
+
+  // E-Commerce Rules 2025 Disclosures
+  const slug = r.slug || `restaurant-${r.id}`;
+  const ecom = r.ecommerce_compliance || {
+    legal_entity_name: `${r.name} Hospitality & Food Services`,
+    fssai_lic_no: `10824015${r.id.toString().padStart(6, '0')}`,
+    registered_address: r.address || `${r.locality}, Rohtak, Haryana 124001, India`,
+    country_of_origin: 'India',
+    grievance_officer: 'Aman Deep (FBO Owner & Grievance Officer)',
+    grievance_officer_email: 'amandeepa@mail.sadahaq.org',
+    grievance_email: `grievance@${slug}.sadahaq.org`,
+    support_phone: '+91 9255501010',
+    support_email: `care@${slug}.sadahaq.org`
+  };
+
+  const sadahaqOfficerMail = ecom.grievance_officer_email || calculateSadahaqOfficerEmail(ecom.grievance_officer);
+
+  document.getElementById('mEcomLegalName').textContent = ecom.legal_entity_name;
+  document.getElementById('mEcomFssai').textContent = ecom.fssai_lic_no;
+  document.getElementById('mEcomAddress').textContent = ecom.registered_address;
+  document.getElementById('mEcomCountry').textContent = ecom.country_of_origin || 'India (Haryana)';
+  
+  // Published Official SadaHaq Officer Email
+  document.getElementById('mEcomOfficerName').textContent = ecom.grievance_officer;
+  document.getElementById('mEcomGrievanceEmail').textContent = sadahaqOfficerMail;
+  document.getElementById('mEcomGrievanceEmailLink').href = `mailto:${sadahaqOfficerMail}`;
+
+  // Support Contacts: Clean phone number with single +91 prefix
+  const tenDigits = extract10Digits(ecom.support_phone);
+  const formattedPhone = `+91 ${tenDigits}`;
+  const sEmail = ecom.support_email || `care@${slug}.sadahaq.org`;
+  
+  document.getElementById('mEcomSupportPhone').textContent = formattedPhone;
+  document.getElementById('mEcomSupportPhoneLink').href = `tel:+91${tenDigits}`;
+  document.getElementById('mEcomSupportEmail').textContent = sEmail;
+  document.getElementById('mEcomSupportEmailLink').href = `mailto:${sEmail}`;
+
+  // Communication Action Links
+  document.getElementById('btnTel').href = `tel:+91${tenDigits}`;
+  document.getElementById('btnSms').href = `sms:+91${tenDigits}?body=Hello%20${encodeURIComponent(r.name)},%20I%20have%20an%20inquiry%20regarding%20my%20order%20on%20SadaHaq`;
+  document.getElementById('btnWa').href = `https://wa.me/91${tenDigits}?text=Hello%20${encodeURIComponent(r.name)},%20inquiry%20from%20SadaHaq%20Food`;
+
+  // Menu dishes (lazy load if not already in memory)
+  if (!MENUS[resId]) {
+    try {
+      const mResp = await fetch(`/api/restaurants/${resId}/menu`).then(r => r.json());
+      if (mResp && mResp.categories) {
+        MENUS[resId] = mResp.categories;
+      }
+    } catch(e) {
+      console.warn("Lazy load menu failed:", e);
+    }
+  }
+  const menu = MENUS[resId] || {};
+  const list = document.getElementById('mDishList');
+
+  let html = '';
+  for (const cat in menu) {
+    html += `<div style="font-size:13px;font-weight:800;color:var(--dark);margin-top:8px">${cat} (${menu[cat].length})</div>`;
+    menu[cat].forEach(d => {
+      const key = `${resId}_${d.dish_id}`;
+      const qty = cart[key] ? cart[key].qty : 0;
+      const img = d.image_url || FALLBACK_DISH;
+      const vegDot = d.is_veg ? '<span style="color:var(--veg)">🟢</span>' : '<span style="color:var(--nonveg)">🔴</span>';
+
+      html += `
+        <div class="m-dish-card">
+          <div class="m-dish-left">
+            <div>${vegDot}</div>
+            <div class="m-dish-title">${d.name}</div>
+            <div class="m-dish-price">₹${d.price.toFixed(2)}</div>
+            ${d.description ? `<div class="m-dish-desc">${d.description}</div>` : ''}
+          </div>
+          <div class="m-dish-right">
+            <img class="m-dish-thumb" src="${img}" alt="${d.name}" loading="lazy" onerror="this.src='${FALLBACK_DISH}'">
+            <div id="m-btn-box-${resId}-${d.dish_id}">
+              ${renderMobileAddButton(resId, r.name, d.dish_id, d.name, d.price, qty)}
+            </div>
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  list.innerHTML = html;
+  switchView('view-restaurant-menu');
+}
+
+// ==========================================
+// FBO / SELLER CONFIGURATION MODAL & API
+// ==========================================
+function openSellerConfigModal() {
+  const r = RESTAURANTS.find(item => item.id === activeResId);
+  if (!r) return;
+
+  const slug = r.slug || `restaurant-${r.id}`;
+  const ecom = r.ecommerce_compliance || {};
+
+  document.getElementById('sellerModalTitle').textContent = `⚙️ FBO Settings: ${r.name}`;
+  
+  // Set 10-digit phone
+  document.getElementById('cfgSupportPhone').value = extract10Digits(ecom.support_phone);
+  document.getElementById('cfgSupportEmail').value = ecom.support_email || `care@${slug}.sadahaq.org`;
+  document.getElementById('cfgGrievanceEmail').value = ecom.grievance_email || `grievance@${slug}.sadahaq.org`;
+
+  // Determine officer choice
+  const officer = ecom.grievance_officer || '';
+  if (officer.includes('Rajesh Verma')) {
+    document.getElementById('optPlatformOfficer').checked = true;
+    document.getElementById('ownerOfficerBox').style.display = 'none';
+    document.getElementById('cfgOfficerName').value = 'Rajesh Verma (Platform Nodal Grievance Redressal Officer)';
+    previewOfficerEmail('Rajesh Verma');
+  } else {
+    document.getElementById('optOwnerOfficer').checked = true;
+    document.getElementById('ownerOfficerBox').style.display = 'block';
+    document.getElementById('cfgOfficerName').value = officer || `${r.name} Owner`;
+    previewOfficerEmail(document.getElementById('cfgOfficerName').value);
+  }
+
+  document.getElementById('cfgLegalName').value = ecom.legal_entity_name || `${r.name} Hospitality & Food Services`;
+  document.getElementById('cfgAddress').value = ecom.registered_address || r.address || 'Model Town, Rohtak, Haryana 124001, India';
+
+  document.getElementById('sellerModal').classList.add('active');
+}
+
+function closeSellerConfigModal() {
+  document.getElementById('sellerModal').classList.remove('active');
+}
+
+async function saveSellerConfig() {
+  const r = RESTAURANTS.find(item => item.id === activeResId);
+  if (!r) return;
+
+  const rawPhone = document.getElementById('cfgSupportPhone').value.replace(/\D/g, '').slice(0, 10);
+  const supportPhone = rawPhone ? `+91 ${rawPhone}` : '+91 9255501010';
+  const isPlatformOfficer = document.getElementById('optPlatformOfficer').checked;
+
+  const payload = {
+    support_phone: supportPhone,
+    support_email: document.getElementById('cfgSupportEmail').value.trim(),
+    grievance_email: document.getElementById('cfgGrievanceEmail').value.trim(),
+    use_platform_officer: isPlatformOfficer,
+    grievance_officer: isPlatformOfficer ? 'Rajesh Verma (Platform Nodal Grievance Redressal Officer)' : document.getElementById('cfgOfficerName').value.trim(),
+    legal_entity_name: document.getElementById('cfgLegalName').value.trim(),
+    registered_address: document.getElementById('cfgAddress').value.trim()
+  };
+
+  try {
+    const res = await fetch(`/api/restaurants/${activeResId}/seller-profile`, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (data.ecommerce_compliance) {
+      r.ecommerce_compliance = data.ecommerce_compliance;
+      r.phone = data.ecommerce_compliance.support_phone;
+      r.address = data.ecommerce_compliance.registered_address;
+    }
+  } catch (e) {
+    console.warn("Saving FBO config fallback to memory:", e);
+    r.ecommerce_compliance = Object.assign(r.ecommerce_compliance || {}, payload, {
+      grievance_officer_email: calculateSadahaqOfficerEmail(payload.grievance_officer)
+    });
+  }
+
+  closeSellerConfigModal();
+  openMobileMenu(activeResId);
+  alert("Seller configuration updated successfully!");
+}
+
+function resetSellerConfigDefaults() {
+  const r = RESTAURANTS.find(item => item.id === activeResId);
+  if (!r) return;
+  const slug = r.slug || `restaurant-${r.id}`;
+
+  document.getElementById('cfgSupportPhone').value = '9255501010';
+  document.getElementById('cfgSupportEmail').value = `care@${slug}.sadahaq.org`;
+  document.getElementById('cfgGrievanceEmail').value = `grievance@${slug}.sadahaq.org`;
+  
+  document.getElementById('optOwnerOfficer').checked = true;
+  document.getElementById('ownerOfficerBox').style.display = 'block';
+  document.getElementById('cfgOfficerName').value = `${r.name} Authorized Signatory`;
+  previewOfficerEmail(document.getElementById('cfgOfficerName').value);
+
+  document.getElementById('cfgLegalName').value = `${r.name} Hospitality & Food Services`;
+  document.getElementById('cfgAddress').value = r.address || 'Model Town, Rohtak, Haryana 124001, India';
+}
+
+function renderMobileAddButton(resId, resName, dishId, name, price, qty) {
+  if (qty > 0) {
+    return `
+      <div class="m-stepper">
+        <button onclick="changeMobileQty(${resId}, '${escapeQ(resName)}', ${dishId}, '${escapeQ(name)}', ${price}, -1)">−</button>
+        <span>${qty}</span>
+        <button onclick="changeMobileQty(${resId}, '${escapeQ(resName)}', ${dishId}, '${escapeQ(name)}', ${price}, 1)">+</button>
+      </div>
+    `;
+  }
+  return `
+    <button class="m-add-btn" onclick="changeMobileQty(${resId}, '${escapeQ(resName)}', ${dishId}, '${escapeQ(name)}', ${price}, 1)">
+      + ADD
+    </button>
+  `;
+}
+
+function escapeQ(str) {
+  return (str || '').replace(/'/g, "\\'");
+}
+
+function changeMobileQty(resId, resName, dishId, name, price, delta) {
+  const key = `${resId}_${dishId}`;
+  if (!cart[key]) {
+    cart[key] = {resId, resName, dishId, name, price, qty: 0};
+  }
+  cart[key].qty += delta;
+  if (cart[key].qty <= 0) {
+    delete cart[key];
+  }
+
+  const box = document.getElementById(`m-btn-box-${resId}-${dishId}`);
+  if (box) {
+    const curQty = cart[key] ? cart[key].qty : 0;
+    box.innerHTML = renderMobileAddButton(resId, resName, dishId, name, price, curQty);
+  }
+
+  updateGlobalCartCounters();
+}
+
+function updateGlobalCartCounters() {
+  const items = Object.values(cart);
+  const totalQty = items.reduce((s, it) => s + it.qty, 0);
+
+  document.getElementById('cartCountHeader').textContent = totalQty;
+  document.getElementById('tabCartCount').textContent = totalQty;
+}
+
+// STEP 2: CART VIEW
+function renderCartView() {
+  const items = Object.values(cart);
+  const list = document.getElementById('cartItemsList');
+
+  if (!items.length) {
+    list.innerHTML = `
+      <div style="text-align:center;padding:40px 10px;color:var(--muted)">
+        <div style="font-size:42px">🛒</div>
+        <p style="font-weight:700;margin-top:8px">Your cart is empty</p>
+        <button class="btn-m-action" onclick="switchView('view-explore')" style="margin-top:14px">Browse Local Kitchens</button>
+      </div>
+    `;
+    document.getElementById('billSubtotal').textContent = '₹0.00';
+    document.getElementById('billGst').textContent = '₹0.00';
+    document.getElementById('billGrandTotal').textContent = '₹0.00';
+    return;
+  }
+
+  list.innerHTML = items.map(it => `
+    <div class="cart-item-row">
+      <div>
+        <div style="font-size:13px;font-weight:800">${it.name}</div>
+        <div style="font-size:11px;color:var(--muted)">${it.resName} • ₹${it.price.toFixed(2)}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="m-stepper">
+          <button onclick="changeMobileQty(${it.resId}, '${escapeQ(it.resName)}', ${it.dishId}, '${escapeQ(it.name)}', ${it.price}, -1); renderCartView()">−</button>
+          <span>${it.qty}</span>
+          <button onclick="changeMobileQty(${it.resId}, '${escapeQ(it.resName)}', ${it.dishId}, '${escapeQ(it.name)}', ${it.price}, 1); renderCartView()">+</button>
+        </div>
+        <div style="font-size:13px;font-weight:800;width:60px;text-align:right">₹${(it.price*it.qty).toFixed(2)}</div>
+      </div>
+    </div>
+  `).join('');
+
+  const sub = items.reduce((s, it) => s + (it.price * it.qty), 0);
+  const delivery = 30.0;
+  const platform = 5.0;
+  const gst = Math.round(sub * 0.05 * 100) / 100;
+  const grand = sub + delivery + platform + gst;
+
+  document.getElementById('billSubtotal').textContent = `₹${sub.toFixed(2)}`;
+  document.getElementById('billGst').textContent = `₹${gst.toFixed(2)}`;
+  document.getElementById('billGrandTotal').textContent = `₹${grand.toFixed(2)}`;
+}
+
+function proceedToAddress() {
+  if (Object.keys(cart).length === 0) {
+    alert("Please add at least one dish to proceed!");
+    return;
+  }
+  switchView('view-address');
+}
+
+function proceedToPayment() {
+  const name = document.getElementById('custName').value.trim();
+  const phone = document.getElementById('custPhone').value.trim();
+  const addr = document.getElementById('custAddress').value.trim();
+
+  if (!name || phone.length !== 10 || !addr) {
+    alert("Please enter a valid Name, 10-digit Mobile Number, and Delivery Address!");
+    return;
+  }
+  switchView('view-payment');
+}
+
+function selectPay(el, method) {
+  document.querySelectorAll('.pay-option').forEach(p => p.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedPayMethod = method;
+}
+
+function renderPaymentTotal() {
+  const items = Object.values(cart);
+  const sub = items.reduce((s, it) => s + (it.price * it.qty), 0);
+  const grand = sub + 30.0 + 5.0 + (sub * 0.05);
+  document.getElementById('payTotalAmount').textContent = `₹${grand.toFixed(2)}`;
+}
+
+// STEP 4 -> 5: PLACE TEST ORDER & RECORD INTEREST
+async function placeTestOrder() {
+  const items = Object.values(cart);
+  if (!items.length) return;
+
+  const firstRes = items[0];
+  const custDigits = document.getElementById('custPhone').value.replace(/\D/g, '').slice(0, 10);
+  const payload = {
+    restaurant_id: firstRes.resId,
+    restaurant_name: firstRes.resName,
+    customer_name: document.getElementById('custName').value.trim(),
+    customer_phone: `+91 ${custDigits}`,
+    delivery_address: document.getElementById('custAddress').value.trim(),
+    instructions: document.getElementById('cookNotes').value.trim(),
+    payment_method: selectedPayMethod,
+    items: items,
+    order_type: "TEST_INTEREST_ORDER"
+  };
+
+  let orderId = "ORD-ROH-" + Math.floor(100000 + Math.random() * 900000);
+  let grandTotal = document.getElementById('payTotalAmount').textContent;
+
+  try {
+    const res = await fetch('/api/orders', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (data.order) {
+      orderId = data.order.order_id;
+      grandTotal = `₹${data.order.pricing.total.toFixed(2)}`;
+    }
+  } catch(e) {
+    console.warn("Backend save logged", e);
+  }
+
+  // Populate Thank You & Coming Soon Details
+  document.getElementById('finalOrderId').textContent = orderId;
+  document.getElementById('finalResName').textContent = firstRes.resName;
+  document.getElementById('finalAddress').textContent = payload.delivery_address;
+  document.getElementById('finalTotal').textContent = grandTotal;
+
+  // Clear cart
+  cart = {};
+  updateGlobalCartCounters();
+  switchView('view-tracker');
+}
+
+// ==========================================
+// OPEN SOURCE CHAT & MESSAGING SERVICE
+// ==========================================
+let chatRefreshTimer = null;
+
+async function openChatDrawer() {
+  const r = RESTAURANTS.find(item => item.id === activeResId) || RESTAURANTS[0];
+  const resUserId = `res_rohtak_${r.id}`;
+
+  document.getElementById('chatTitle').textContent = `${r.name} (Kitchen Desk)`;
+  document.getElementById('chatUserBadge').textContent = `You: ${currentUserId}`;
+  document.getElementById('chatResBadge').textContent = `Kitchen: ${resUserId}`;
+  document.getElementById('chatDrawer').classList.add('active');
+
+  await loadChatMessages();
+  if (chatRefreshTimer) clearInterval(chatRefreshTimer);
+  chatRefreshTimer = setInterval(loadChatMessages, 5000);
+}
+
+function closeChatDrawer() {
+  document.getElementById('chatDrawer').classList.remove('active');
+  if (chatRefreshTimer) {
+    clearInterval(chatRefreshTimer);
+    chatRefreshTimer = null;
+  }
+}
+
+async function loadChatMessages() {
+  const r = RESTAURANTS.find(item => item.id === activeResId) || RESTAURANTS[0];
+  const resUserId = `res_rohtak_${r.id}`;
+  const container = document.getElementById('chatMessages');
+
+  try {
+    const res = await fetch(`/api/chat/messages?user_id=${encodeURIComponent(currentUserId)}&res_id=${encodeURIComponent(resUserId)}`);
+    const data = await res.json();
+    const messages = data.messages || [];
+
+    if (!messages.length) {
+      container.innerHTML = `
+        <div style="text-align:center;padding:24px 10px;color:var(--muted);font-size:11px">
+          💬 Connected directly with <strong>${r.name}</strong> kitchen desk.<br>
+          Send your queries regarding dishes, order preparations, or customizations!
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = messages.map(m => {
+      const isCust = m.sender_type === 'user' || m.sender_id === currentUserId;
+      const timeStr = m.timestamp ? new Date(m.timestamp).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) : '';
+      return `
+        <div class="chat-msg ${isCust ? 'customer' : 'restaurant'}">
+          <div style="font-size:10px;font-weight:800;opacity:0.85;margin-bottom:2px">${m.sender_name || (isCust ? 'You' : r.name)}</div>
+          <div>${m.text}</div>
+          <div class="chat-msg-time">${timeStr}</div>
+        </div>
+      `;
+    }).join('');
+    container.scrollTop = container.scrollHeight;
+  } catch (e) {
+    console.warn("Chat load failed:", e);
+  }
+}
+
+async function sendChatMessage() {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  await postChatMessage(text);
+}
+
+function sendQuickMessage(text) {
+  postChatMessage(text);
+}
+
+async function postChatMessage(text) {
+  const r = RESTAURANTS.find(item => item.id === activeResId) || RESTAURANTS[0];
+  const resUserId = `res_rohtak_${r.id}`;
+  const custName = document.getElementById('custName') ? document.getElementById('custName').value : 'Rohit Sharma';
+
+  try {
+    const res = await fetch('/api/chat/send', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        user_id: currentUserId,
+        res_id: resUserId,
+        sender_type: 'user',
+        sender_name: custName,
+        message: text
+      })
+    });
+    await res.json();
+    await loadChatMessages();
+  } catch (e) {
+    console.warn("Message send error:", e);
+  }
+}
+
+// ==========================================
+// OPEN SOURCE VOICE / VIDEO CALL SERVICE (WebRTC)
+// ==========================================
+async function initiateCall(callType) {
+  const r = RESTAURANTS.find(item => item.id === activeResId) || RESTAURANTS[0];
+  const resUserId = `res_rohtak_${r.id}`;
+
+  document.getElementById('callTitle').textContent = `${callType.toUpperCase()} Call with ${r.name}`;
+  document.getElementById('callSubtitle').textContent = `User: ${currentUserId} • Kitchen: ${resUserId}`;
+  
+  try {
+    const res = await fetch('/api/chat/call/initiate', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        call_type: callType,
+        user_id: currentUserId,
+        res_id: resUserId
+      })
+    });
+    const data = await res.json();
+
+    const roomUrl = data.room_url || `https://meet.jit.si/sadahaq-${callType}-${r.id}-${currentUserId}#config.prejoinPageEnabled=false`;
+    
+    const frameWrap = document.getElementById('callFrameWrap');
+    frameWrap.innerHTML = `
+      <iframe src="${roomUrl}" allow="camera; microphone; fullscreen; display-capture" style="width:100%;height:100%;border:none;"></iframe>
+    `;
+
+    document.getElementById('callOverlay').classList.add('active');
+  } catch (e) {
+    alert("Could not start call room. Please verify network connection.");
+  }
+}
+
+function endCall() {
+  const frameWrap = document.getElementById('callFrameWrap');
+  frameWrap.innerHTML = '';
+  document.getElementById('callOverlay').classList.remove('active');
+}
+
+// SEARCH & FILTERS
+function onMobileSearch(query) {
+  const q = (query || '').toLowerCase().trim();
+  if (!q) {
+    renderRestaurants(RESTAURANTS);
+    return;
+  }
+  const filtered = RESTAURANTS.filter(r => 
+    r.name.toLowerCase().includes(q) || 
+    (r.cuisine_str || '').toLowerCase().includes(q) || 
+    (r.locality || '').toLowerCase().includes(q)
+  );
+  renderRestaurants(filtered);
+}
+
+function toggleMobileVeg(btn) {
+  btn.classList.toggle('active');
+  applyAllFilters();
+}
+
+function toggleMobileRating(btn) {
+  btn.classList.toggle('active');
+  applyAllFilters();
+}
+
+function toggleMobileFast(btn) {
+  btn.classList.toggle('active');
+  applyAllFilters();
+}
+
+function applyAllFilters() {
+  const isVeg = document.getElementById('vegFilter').classList.contains('active');
+  const isRating = document.getElementById('ratingFilter').classList.contains('active');
+  const isFast = document.getElementById('fastFilter').classList.contains('active');
+
+  let list = [...RESTAURANTS];
+  if (isVeg) list = list.filter(r => r.is_pure_veg);
+  if (isRating) list = list.filter(r => (r.rating || 0) >= 4.2);
+  if (isFast) list = list.filter(r => (r.delivery_time || '').includes('25') || (r.delivery_time || '').includes('30'));
+
+  renderRestaurants(list);
+}
+
+document.addEventListener('DOMContentLoaded', initMobileApp);
+</script>
+  <script src="/embed/sadahaq-reels.js" defer></script>
+  <script src="/embed/sadahaq-voice.js" defer></script>
+</body>
+</html>
