@@ -25,8 +25,8 @@ jobs:
       
       - name: Deploy to Production
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: npx -y firebase-tools@latest deploy --only hosting --project sadahaq-apps-01 --non-interactive
+        run: npx -y firebase-tools@latest deploy --only hosting --project project-ffcd3a48-79da-40db-95f --non-interactive
       
       - name: Deploy Preview
         if: github.event_name == 'pull_request'
-        run: npx -y firebase-tools@latest hosting:channel:deploy pr-${{ github.event.pull_request.number }} --project sadahaq-apps-01 --non-interactive
+        run: npx -y firebase-tools@latest hosting:channel:deploy pr-${{ github.event.pull_request.number }} --project project-ffcd3a48-79da-40db-95f --non-interactive
