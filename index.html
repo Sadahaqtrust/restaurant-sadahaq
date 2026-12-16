@@ -1466,6 +1466,55 @@ body {
   <section class="m-view" id="view-restaurant-menu">
     <button class="btn-m-secondary" onclick="switchView('view-explore')" style="margin-bottom:10px">← Back to Local Restaurants</button>
 
+    <!-- Restaurant Hero -->
+    <div class="m-res-hero">
+      <h2 id="mDetailName">Restaurant</h2>
+      <div class="m-res-hero-meta" id="mDetailMeta">Cuisine • Locality</div>
+      <div style="font-size:12px;font-weight:700;color:var(--slate)" id="mDetailDelivery">⏱️ 25–35 min • Direct Restaurant Pricing</div>
+    </div>
+
+    <!-- Communication & Contact Channels -->
+    <div class="channel-bar" id="mChannelBar">
+      <a class="channel-btn primary" id="btnTel" href="tel:+919255501010">
+        <span>📞</span>
+        <span>Call</span>
+      </a>
+      <a class="channel-btn" id="btnSms" href="sms:+919255501010">
+        <span>💬</span>
+        <span>SMS</span>
+      </a>
+      <a class="channel-btn" id="btnWa" href="https://wa.me/919255501010" target="_blank" style="color:#059669">
+        <span>🟢</span>
+        <span>WhatsApp</span>
+      </a>
+      <button class="channel-btn chat" onclick="openChatDrawer()">
+        <span>💬</span>
+        <span>Live Chat</span>
+      </button>
+      <button class="channel-btn voice" onclick="initiateCall('voice')">
+        <span>🎙️</span>
+        <span>Voice Call</span>
+      </button>
+      <button class="channel-btn video" onclick="initiateCall('video')">
+        <span>📹</span>
+        <span>Video Call</span>
+      </button>
+    </div>
+
+    <div style="font-size:14px;font-weight:800;margin:16px 0 10px">Menu Dishes</div>
+    <div class="m-dish-list" id="mDishList"></div>
+
+    <!-- RESTAURANT METADATA & E-COMMERCE DISCLOSURES (AT BOTTOM AFTER DISHES) -->
+    <!-- E-COMMERCE RULES 2025 MANDATORY SELLER DISCLOSURES CARD -->
+    <div class="compliance-box" id="mComplianceCard" style="margin-top:24px;margin-bottom:24px">
+      <div class="compliance-box-header">
+        <span style="font-weight:900;font-size:11px;color:var(--dark)">📜 E-Commerce Rules 2025 Mandatory Disclosures</span>
+        <div class="compliance-header-actions">
+          <span class="compliance-badge">Verified FBO</span>
+          <button class="fbo-edit-btn" onclick="openSellerConfigModal()">⚙️ FBO Edit</button>
+        </div>
+      </div>
+
       <div class="compliance-grid">
         <div class="compliance-row">
           <span class="compliance-label">Legal Entity Name:</span>
@@ -1503,55 +1552,6 @@ body {
         </div>
       </div>
     </div>
-
-    <!-- Communication & Contact Channels -->
-    <div class="channel-bar" id="mChannelBar">
-      <a class="channel-btn primary" id="btnTel" href="tel:+919255501010">
-        <span>📞</span>
-        <span>Call</span>
-      </a>
-      <a class="channel-btn" id="btnSms" href="sms:+919255501010">
-        <span>💬</span>
-        <span>SMS</span>
-      </a>
-      <a class="channel-btn" id="btnWa" href="https://wa.me/919255501010" target="_blank" style="color:#059669">
-        <span>🟢</span>
-        <span>WhatsApp</span>
-      </a>
-      <button class="channel-btn chat" onclick="openChatDrawer()">
-        <span>💬</span>
-        <span>Live Chat</span>
-      </button>
-      <button class="channel-btn voice" onclick="initiateCall('voice')">
-        <span>🎙️</span>
-        <span>Voice Call</span>
-      </button>
-      <button class="channel-btn video" onclick="initiateCall('video')">
-        <span>📹</span>
-        <span>Video Call</span>
-      </button>
-    </div>
-
-    <!-- Restaurant Hero -->
-    <div class="m-res-hero">
-      <h2 id="mDetailName">Restaurant</h2>
-      <div class="m-res-hero-meta" id="mDetailMeta">Cuisine • Locality</div>
-      <div style="font-size:12px;font-weight:700;color:var(--slate)" id="mDetailDelivery">⏱️ 25–35 min • Direct Restaurant Pricing</div>
-    </div>
-
-    <div style="font-size:13px;font-weight:800;margin:12px 0 8px">Menu Dishes</div>
-    <div class="m-dish-list" id="mDishList"></div>
-
-    <!-- RESTAURANT METADATA & E-COMMERCE DISCLOSURES (AT BOTTOM AFTER DISHES) -->
-    <!-- E-COMMERCE RULES 2025 MANDATORY SELLER DISCLOSURES CARD -->
-    <div class="compliance-box" id="mComplianceCard">
-      <div class="compliance-box-header">
-        <span style="font-weight:900;font-size:11px;color:var(--dark)">📜 E-Commerce Rules 2025 Mandatory Disclosures</span>
-        <div class="compliance-header-actions">
-          <span class="compliance-badge">Verified FBO</span>
-          <button class="fbo-edit-btn" onclick="openSellerConfigModal()">⚙️ FBO Edit</button>
-        </div>
-      </div>
   </section>
 
   <!-- VIEW 2: CART & REVIEW (STEP 2) -->
