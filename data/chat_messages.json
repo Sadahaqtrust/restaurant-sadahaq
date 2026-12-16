@@ -1,0 +1,22 @@
+{
+  "cust_rohtak_test777:res_rohtak_27": [
+    {
+      "id": "msg_1795848887486",
+      "thread_key": "cust_rohtak_test777:res_rohtak_27",
+      "sender_id": "cust_rohtak_test777",
+      "sender_name": "Rohit Sharma",
+      "sender_type": "user",
+      "text": "Is order status ready for pickup?",
+      "timestamp": "2026-11-28T06:54:47.486795+00:00"
+    },
+    {
+      "id": "msg_1795848887487",
+      "thread_key": "cust_rohtak_test777:res_rohtak_27",
+      "sender_id": "res_rohtak_27",
+      "sender_name": "Food Box By Nagpal (Kitchen Desk)",
+      "sender_type": "restaurant",
+      "text": "Namaste! Food Box By Nagpal kitchen is preparing your dishes fresh with high hygiene standards. Your order will be dispatched promptly.",
+      "timestamp": "2026-11-28T06:54:47.486840+00:00"
+    }
+  ]
+}

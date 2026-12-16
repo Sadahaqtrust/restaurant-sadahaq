@@ -1,0 +1,94 @@
+{
+  "ORD-ROH-783412": {
+    "order_id": "ORD-ROH-783412",
+    "restaurant_id": 27,
+    "restaurant_name": "Food Box By Nagpal",
+    "items": [
+      {
+        "resId": 27,
+        "resName": "Food Box By Nagpal",
+        "dishId": 326,
+        "name": "Desi ghee Churma",
+        "price": 190,
+        "qty": 1
+      }
+    ],
+    "item_count": 1,
+    "customer": {
+      "name": "Deepak Verma",
+      "phone": "+91 9812345678",
+      "address": "Flat 302, Sector 14, Rohtak",
+      "instructions": ""
+    },
+    "payment": {
+      "method": "COD",
+      "status": "PENDING_COD"
+    },
+    "pricing": {
+      "subtotal": 190.0,
+      "delivery_fee": 30.0,
+      "platform_fee": 5.0,
+      "gst": 9.5,
+      "total": 234.5
+    },
+    "delivery_partner": {
+      "name": "Amit Kumar",
+      "phone": "+91 98123 45678",
+      "vehicle": "Hero Splendor (HR-12-AB-4021)"
+    },
+    "timestamp": 1796054783.4128814,
+    "created_at": "2026-11-30T16:06:23.412817+00:00",
+    "estimated_delivery_mins": 30,
+    "current_status": "placed",
+    "stage": 1,
+    "status_text": "Order Placed & Acknowledged by Kitchen"
+  },
+  "ORD-ROH-309032": {
+    "order_id": "ORD-ROH-309032",
+    "restaurant_id": 27,
+    "restaurant_name": "Food Box By Nagpal",
+    "items": [
+      {
+        "dish_id": 101,
+        "name": "Paneer Butter Masala",
+        "price": 220,
+        "quantity": 1
+      },
+      {
+        "dish_id": 102,
+        "name": "Butter Naan",
+        "price": 40,
+        "quantity": 2
+      }
+    ],
+    "item_count": 2,
+    "customer": {
+      "name": "End-to-End Architectural Tester",
+      "phone": "+91 9255501010",
+      "address": "Sector 62, Noida, Uttar Pradesh",
+      "instructions": ""
+    },
+    "payment": {
+      "method": "UPI",
+      "status": "PAID"
+    },
+    "pricing": {
+      "subtotal": 260.0,
+      "delivery_fee": 30.0,
+      "platform_fee": 5.0,
+      "gst": 13.0,
+      "total": 308.0
+    },
+    "delivery_partner": {
+      "name": "Amit Kumar",
+      "phone": "+91 98123 45678",
+      "vehicle": "Hero Splendor (HR-12-AB-4021)"
+    },
+    "timestamp": 1796106309.0325177,
+    "created_at": "2026-12-01T06:25:09.032453+00:00",
+    "estimated_delivery_mins": 30,
+    "current_status": "placed",
+    "stage": 1,
+    "status_text": "Order Placed & Acknowledged by Kitchen"
+  }
+}

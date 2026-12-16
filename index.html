@@ -1,0 +1,2912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>SadaHaq Food - Authentic Rohtak Restaurants</title>
+<script src="/assets/i18n-engine.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #C85A32;
+  --primary-dark: #A7421E;
+  --primary-light: #FBF0EB;
+  --gold: #D4AF37;
+  --gold-dark: #B8941F;
+  --gold-light: #FDF9EE;
+  --warm-cream: #FFF8F0;
+  --card-cream: #FFFDF9;
+  --border-cream: #F5EDE0;
+  --warm-brown: #2C1810;
+  --sub-brown: #5C4033;
+  --muted-brown: #8D7467;
+  --veg: #197D09;
+  --veg-bg: #EAF7E8;
+  --nonveg: #C85A32;
+  --nonveg-bg: #FDF0EB;
+  --border: #F0E3D3;
+  --bg: #FBF7F0;
+  --card-bg: #FFFDF9;
+  --star: #D4AF37;
+  --compliance-bg: #F4FAF2;
+  --compliance-border: #D1EBD0;
+  --shadow-sm: 0 2px 8px rgba(44, 24, 16, 0.05);
+  --shadow-md: 0 6px 18px rgba(44, 24, 16, 0.08);
+  --shadow-lg: 0 12px 28px rgba(44, 24, 16, 0.12);
+}
+
+* {box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent;}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg);
+  color: var(--warm-brown);
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+/* Swiggy App Shell (Responsive: Mobile 480px up to Desktop 1200px) */
+.mobile-app-shell {
+  width: 100%;
+  max-width: 1200px;
+  background: var(--card-cream);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow: 0 10px 40px rgba(44, 24, 16, 0.06);
+  padding-bottom: 84px;
+}
+
+/* ====================================================================
+   SWIGGY TOP NAVIGATION HEADER
+   ==================================================================== */
+.swiggy-header {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: var(--card-cream);
+  border-bottom: 1px solid var(--border-cream);
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 10px rgba(44, 24, 16, 0.04);
+}
+.swiggy-header-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.swiggy-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  text-decoration: none;
+}
+.swiggy-brand-icon {
+  width: 38px;
+  height: 38px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--gold) 100%);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  box-shadow: 0 4px 10px rgba(200, 90, 50, 0.25);
+}
+.swiggy-brand-title {
+  font-size: 19px;
+  font-weight: 900;
+  color: var(--warm-brown);
+  letter-spacing: -0.5px;
+}
+.swiggy-brand-title span {
+  color: var(--primary);
+}
+
+/* Swiggy Location Selector Button */
+.swiggy-location-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: var(--warm-cream);
+  border: 1px solid var(--border-cream);
+  border-radius: 24px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.swiggy-location-picker:hover {
+  background: #F7EAD7;
+  border-color: var(--gold);
+}
+.loc-pin {
+  font-size: 16px;
+  color: var(--primary);
+}
+.loc-details {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+  text-align: left;
+}
+.loc-city-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.loc-city {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--warm-brown);
+}
+.loc-caret {
+  font-size: 10px;
+  color: var(--primary);
+}
+.loc-state {
+  font-size: 11px;
+  color: var(--muted-brown);
+  white-space: nowrap;
+}
+
+/* Right Header Navigation */
+.swiggy-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Language Toggle Button (Rule 4 Contextual) */
+.lang-toggle-btn {
+  background: var(--warm-cream);
+  border: 1px solid var(--border-cream);
+  color: var(--warm-brown);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.lang-toggle-btn:hover {
+  background: #F7EAD7;
+  border-color: var(--gold);
+}
+
+.swiggy-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sub-brown);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.swiggy-nav-item:hover {
+  color: var(--primary);
+  background: var(--warm-cream);
+}
+.swiggy-cart-badge {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: #FFF;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(200, 90, 50, 0.25);
+  transition: transform 0.2s;
+}
+.swiggy-cart-badge:hover {
+  transform: translateY(-1px);
+}
+.cart-num {
+  background: rgba(255, 255, 255, 0.3);
+  padding: 2px 7px;
+  border-radius: 10px;
+  font-size: 11px;
+}
+
+/* ====================================================================
+   HERO PROMOTIONAL BANNERS CAROUSEL (SWIGGY STYLE)
+   "Any static info like 0% commission have as banners"
+   ==================================================================== */
+.swiggy-hero-banners {
+  padding: 16px 20px 8px 20px;
+  position: relative;
+}
+.banners-carousel-track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 8px;
+  scrollbar-width: none;
+}
+.banners-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+.banner-card {
+  flex: 0 0 320px;
+  scroll-snap-align: start;
+  border-radius: 16px;
+  padding: 18px 20px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 140px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+.banner-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Specific Card Themes */
+.card-commission {
+  background: linear-gradient(135deg, #2C1810 0%, #4A2618 100%);
+  color: #FFF8F0;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+}
+.card-commission .b-badge {
+  background: var(--gold);
+  color: #2C1810;
+}
+.card-commission .b-cta {
+  background: var(--primary);
+  color: #FFF;
+}
+
+.card-fairness {
+  background: linear-gradient(135deg, #197D09 0%, #146307 100%);
+  color: #FFF;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.card-fairness .b-badge {
+  background: rgba(255, 255, 255, 0.25);
+  color: #FFF;
+}
+.card-fairness .b-cta {
+  background: var(--gold);
+  color: #2C1810;
+}
+
+.card-speed {
+  background: linear-gradient(135deg, #C85A32 0%, #A7421E 100%);
+  color: #FFF;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.card-speed .b-badge {
+  background: #FFF;
+  color: #C85A32;
+}
+.card-speed .b-cta {
+  background: #FFF8F0;
+  color: #2C1810;
+}
+
+.card-compliance {
+  background: linear-gradient(135deg, #FFF8F0 0%, #F5EDE0 100%);
+  color: var(--warm-brown);
+  border: 1px solid var(--gold);
+}
+.card-compliance .b-badge {
+  background: var(--veg);
+  color: #FFF;
+}
+.card-compliance .b-cta {
+  background: var(--primary);
+  color: #FFF;
+}
+
+.b-badge {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  display: inline-block;
+  margin-bottom: 8px;
+  width: fit-content;
+  text-transform: uppercase;
+}
+.b-title {
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+.b-sub {
+  font-size: 12px;
+  line-height: 1.3;
+  opacity: 0.9;
+  margin-bottom: 12px;
+}
+.b-action-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.b-cta {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: opacity 0.2s;
+}
+.b-cta:hover {
+  opacity: 0.9;
+}
+.b-icon-corner {
+  font-size: 28px;
+  opacity: 0.8;
+}
+
+/* Banner Dots */
+.banner-dots-wrap {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+.b-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--border);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.b-dot.active {
+  width: 22px;
+  background: var(--primary);
+}
+
+/* ====================================================================
+   SWIGGY LOCATION SELECTOR MODAL & DRAWER
+   ==================================================================== */
+.loc-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(44, 24, 16, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 999;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 60px;
+  animation: fadeIn 0.2s ease;
+}
+.loc-modal-overlay.active {
+  display: flex;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.loc-modal-box {
+  background: var(--card-cream);
+  border: 1px solid var(--border-cream);
+  border-radius: 20px;
+  width: 90%;
+  max-width: 580px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(44, 24, 16, 0.25);
+  overflow: hidden;
+  animation: slideDown 0.25s ease;
+}
+@keyframes slideDown {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.loc-modal-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-cream);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.loc-modal-title {
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--warm-brown);
+}
+.loc-modal-sub {
+  font-size: 12px;
+  color: var(--muted-brown);
+}
+.loc-close-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--sub-brown);
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+.loc-close-btn:hover {
+  background: var(--warm-cream);
+}
+.loc-search-box {
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border-cream);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--warm-cream);
+}
+.loc-search-box input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--warm-brown);
+  outline: none;
+}
+.loc-modal-body {
+  padding: 16px 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+.loc-all-haryana {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: var(--warm-cream);
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  cursor: pointer;
+  margin-bottom: 14px;
+  transition: all 0.2s ease;
+}
+.loc-all-haryana:hover {
+  background: #F7EAD7;
+  border-color: var(--primary);
+}
+.loc-all-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.loc-all-star {
+  font-size: 22px;
+}
+.loc-all-text strong {
+  font-size: 14px;
+  display: block;
+  color: var(--warm-brown);
+}
+.loc-all-text span {
+  font-size: 11px;
+  color: var(--muted-brown);
+}
+.loc-count-pill {
+  background: var(--primary);
+  color: #FFF;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 12px;
+}
+
+.loc-grid-title {
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--muted-brown);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+.loc-districts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 8px;
+}
+.loc-district-card {
+  padding: 10px 12px;
+  background: var(--card-cream);
+  border: 1px solid var(--border-cream);
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: all 0.2s ease;
+}
+.loc-district-card:hover {
+  border-color: var(--primary);
+  background: var(--warm-cream);
+  transform: translateY(-1px);
+}
+.loc-district-card.active {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+.loc-d-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--warm-brown);
+}
+.loc-d-count {
+  font-size: 11px;
+  color: var(--muted-brown);
+}
+
+/* ====================================================================
+   WHAT'S ON YOUR MIND? (SWIGGY CUISINE CIRCLES)
+   ==================================================================== */
+.swiggy-section {
+  padding: 16px 20px 8px 20px;
+}
+.swiggy-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.swiggy-section-title {
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--warm-brown);
+  letter-spacing: -0.3px;
+}
+.m-cuisine-row {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scrollbar-width: none;
+}
+.m-cuisine-row::-webkit-scrollbar {
+  display: none;
+}
+.m-c-item {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  width: 76px;
+}
+.m-c-img {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid transparent;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-sm);
+  background: var(--warm-cream);
+}
+.m-c-item:hover .m-c-img {
+  transform: scale(1.05);
+}
+.m-c-item.active .m-c-img {
+  border-color: var(--primary);
+  box-shadow: 0 4px 12px rgba(200, 90, 50, 0.3);
+}
+.m-c-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.m-c-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--sub-brown);
+  text-align: center;
+}
+.m-c-item.active .m-c-label {
+  color: var(--primary);
+  font-weight: 800;
+}
+
+/* ====================================================================
+   TOP RESTAURANT CHAINS (HORIZONTAL SCROLLER)
+   ==================================================================== */
+.top-chains-track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+  scrollbar-width: none;
+}
+.top-chains-track::-webkit-scrollbar {
+  display: none;
+}
+.top-chain-card {
+  flex: 0 0 240px;
+  background: var(--card-cream);
+  border: 1px solid var(--border-cream);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.top-chain-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.top-chain-img-wrap {
+  width: 100%;
+  height: 140px;
+  position: relative;
+  background: var(--warm-cream);
+}
+.top-chain-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.chain-offer-tag {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(44, 24, 16, 0.9) 0%, transparent 100%);
+  color: #FFF;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 8px 10px 4px 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+.top-chain-body {
+  padding: 10px 12px;
+}
+.top-chain-name {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--warm-brown);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 4px;
+}
+.top-chain-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+.rating-pill {
+  background: var(--veg);
+  color: #FFF;
+  font-weight: 800;
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.top-chain-cuisines {
+  font-size: 11px;
+  color: var(--muted-brown);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.top-chain-locality {
+  font-size: 11px;
+  color: var(--sub-brown);
+  margin-top: 2px;
+}
+
+/* ====================================================================
+   MAIN SEARCH & FILTER BAR
+   ==================================================================== */
+.m-search-wrap {
+  margin: 12px 20px;
+  padding: 10px 16px;
+  background: var(--warm-cream);
+  border: 1px solid var(--border-cream);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+}
+.m-search-wrap input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--warm-brown);
+  outline: none;
+}
+.m-filter-bar {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 0 20px 12px 20px;
+  scrollbar-width: none;
+}
+.m-filter-bar::-webkit-scrollbar {
+  display: none;
+}
+.m-pill {
+  padding: 6px 14px;
+  background: var(--card-cream);
+  border: 1px solid var(--border-cream);
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--sub-brown);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+.m-pill:hover {
+  background: var(--warm-cream);
+  border-color: var(--gold);
+}
+.m-pill.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #FFF;
+}
+.m-pill.veg.active {
+  background: var(--veg);
+  border-color: var(--veg);
+  color: #FFF;
+}
+
+/* ====================================================================
+   MAIN RESTAURANT GRID (SWIGGY CARDS)
+   ==================================================================== */
+.m-res-list {
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
+}
+.m-res-card {
+  background: var(--card-cream);
+  border: 1px solid var(--border-cream);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+}
+.m-res-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--gold);
+}
+.m-res-img {
+  width: 100%;
+  height: 160px;
+  position: relative;
+  background: var(--warm-cream);
+  overflow: hidden;
+}
+.m-res-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+.m-res-card:hover .m-res-img img {
+  transform: scale(1.03);
+}
+.m-res-offer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(44, 24, 16, 0.95) 0%, rgba(44, 24, 16, 0.6) 60%, transparent 100%);
+  color: #FFF;
+  font-size: 12px;
+  font-weight: 900;
+  padding: 14px 12px 6px 12px;
+  letter-spacing: 0.3px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.offer-tag-pill {
+  background: var(--gold);
+  color: #2C1810;
+  font-size: 10px;
+  font-weight: 900;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.m-res-content {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+.m-res-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.m-res-name {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--warm-brown);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+.m-res-rating {
+  background: var(--veg);
+  color: #FFF;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.m-res-cuisine {
+  font-size: 12px;
+  color: var(--muted-brown);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.m-res-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  color: var(--sub-brown);
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border-cream);
+}
+
+/* ====================================================================
+   FLOATING BOTTOM CART BAR (SWIGGY STYLE)
+   ==================================================================== */
+.swiggy-bottom-cart-bar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%) translateY(100%);
+  width: 100%;
+  max-width: 600px;
+  z-index: 500;
+  padding: 10px 16px;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.swiggy-bottom-cart-bar.visible {
+  transform: translateX(-50%) translateY(0);
+}
+.cart-bar-inner {
+  background: linear-gradient(135deg, var(--veg) 0%, var(--veg-dark) 100%);
+  color: #FFF;
+  border-radius: 14px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 8px 24px rgba(25, 125, 9, 0.35);
+  cursor: pointer;
+}
+.cart-bar-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.cart-bar-count {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+.cart-bar-sub {
+  font-size: 11px;
+  opacity: 0.9;
+}
+.cart-bar-btn {
+  font-size: 14px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 6px 14px;
+  border-radius: 10px;
+}
+
+/* Stepper and other views styling */
+.order-stepper-bar {
+  padding: 10px 20px;
+  background: var(--warm-cream);
+  border-bottom: 1px solid var(--border-cream);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.stepper-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--sub-brown);
+}
+.stepper-dots {
+  display: flex;
+  gap: 4px;
+}
+.step-dot {
+  flex: 1;
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+}
+.step-dot.active {
+  background: var(--primary);
+}
+.step-dot.completed {
+  background: var(--veg);
+}
+
+.m-view {
+  display: none;
+}
+.m-view.active {
+  display: block;
+}
+
+/* Menu items view (Swiggy styling) */
+#view-restaurant-menu {
+  padding: 16px 20px;
+}
+.res-detail-header-card {
+  background: var(--card-cream);
+  border: 1px solid var(--border-cream);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+}
+.menu-category-section {
+  margin-bottom: 24px;
+}
+.menu-cat-title {
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--warm-brown);
+  margin-bottom: 12px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--border-cream);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.menu-items-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.menu-item-card {
+  background: var(--card-cream);
+  border: 1px solid var(--border-cream);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease;
+}
+.menu-item-card:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+.item-info {
+  flex: 1;
+}
+.item-veg-badge {
+  font-size: 10px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+.item-name {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--warm-brown);
+  margin-bottom: 4px;
+}
+.item-price {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+.item-desc {
+  font-size: 12px;
+  color: var(--muted-brown);
+  line-height: 1.3;
+}
+.item-action-wrap {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.item-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  object-fit: cover;
+  background: var(--warm-cream);
+}
+.item-add-btn-wrap {
+  position: absolute;
+  bottom: -8px;
+}
+.btn-swiggy-add {
+  background: var(--card-cream);
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 900;
+  padding: 5px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(200, 90, 50, 0.2);
+  transition: all 0.2s ease;
+}
+.btn-swiggy-add:hover {
+  background: var(--primary);
+  color: #FFF;
+}
+.qty-stepper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--primary);
+  color: #FFF;
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 4px 10px rgba(200, 90, 50, 0.25);
+}
+.qty-btn {
+  background: none;
+  border: none;
+  color: #FFF;
+  font-weight: 900;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+/* Compliance Card in Menu */
+.compliance-box {
+  background: var(--compliance-bg);
+  border: 1px solid var(--compliance-border);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 14px;
+}
+.compliance-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  margin-top: 4px;
+  color: var(--sub-brown);
+}
+.compliance-val {
+  font-weight: 700;
+  text-align: right;
+  max-width: 65%;
+}
+
+/* Bottom Nav */
+.mobile-nav-bar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 1200px;
+  height: 64px;
+  background: var(--card-cream);
+  border-top: 1px solid var(--border-cream);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  z-index: 100;
+  box-shadow: 0 -4px 12px rgba(44, 24, 16, 0.05);
+}
+.nav-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  background: none;
+  border: none;
+  color: var(--muted-brown);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 6px 12px;
+}
+.nav-tab.active {
+  color: var(--primary);
+}
+.nav-icon {
+  font-size: 18px;
+}
+
+/* Forms & Buttons */
+.form-group {
+  margin-bottom: 12px;
+}
+.form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 4px;
+  color: var(--warm-brown);
+}
+.form-input {
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--warm-cream);
+  border: 1px solid var(--border-cream);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--warm-brown);
+}
+.btn-m-action {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: #FFF;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(200, 90, 50, 0.25);
+  transition: transform 0.2s;
+}
+.btn-m-action:hover {
+  transform: translateY(-1px);
+}
+.btn-m-secondary {
+  background: var(--warm-cream);
+  border: 1px solid var(--border-cream);
+  color: var(--sub-brown);
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Prominent Decent-Sized + ADD Button & Stepper */
+.m-dish-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  width: 110px;
+}
+.m-dish-thumb {
+  width: 110px;
+  height: 90px;
+  border-radius: 12px;
+  object-fit: cover;
+  background: var(--warm-cream);
+  border: 1px solid var(--border-cream);
+}
+.m-add-btn {
+  background: #FFFFFF;
+  color: var(--primary);
+  border: 2px solid var(--primary);
+  border-radius: 8px;
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(200, 90, 50, 0.2);
+  transition: all 0.2s ease;
+  min-width: 95px;
+  text-align: center;
+  display: inline-block;
+}
+.m-add-btn:hover {
+  background: var(--primary);
+  color: #FFFFFF;
+}
+.m-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--primary);
+  color: #FFFFFF;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(200, 90, 50, 0.25);
+  min-width: 95px;
+}
+.m-stepper button {
+  background: none;
+  border: none;
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 900;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.m-stepper button:hover {
+  background: var(--primary-dark);
+}
+.m-stepper span {
+  font-size: 14px;
+  font-weight: 900;
+  padding: 0 6px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="mobile-app-shell">
+  <!-- SWIGGY TOP NAVIGATION HEADER -->
+  <header class="swiggy-header">
+    <div class="swiggy-header-left">
+      <div class="swiggy-brand" onclick="switchView('view-explore')">
+        <div class="swiggy-brand-icon">🍽️</div>
+        <div class="swiggy-brand-title">Sada<span>Haq</span> Food</div>
+      </div>
+
+      <!-- Swiggy Location Selector Pill -->
+      <div class="swiggy-location-picker" onclick="openLocationModal()" title="Click to Change Delivery Location">
+        <span class="loc-pin">📍</span>
+        <div class="loc-details">
+          <div class="loc-city-wrap">
+            <span class="loc-city" id="headerCityName">Rohtak</span>
+            <span class="loc-caret">▾</span>
+          </div>
+          <span class="loc-state" id="headerStateName">Haryana, India</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="swiggy-header-right">
+      <!-- Language Switch Button (Rule 4 compliant) -->
+      <div id="topLanguageCardContainer">
+        <div id="topLanguageCard"></div>
+      </div>
+
+      <div class="swiggy-nav-item" onclick="document.getElementById('mSearchInput').focus()">
+        <span>🔍</span>
+        <span class="nav-text" style="display:none">Search</span>
+      </div>
+
+<!-- Top cart icon removed per user instruction -->
+    </div>
+  </header>
+
+  <!-- Step Progression Bar -->
+  <div class="order-stepper-bar" id="stepperBar">
+    <div class="stepper-header">
+      <span id="stepperStepName">Step 1: Select Dishes</span>
+      <span id="stepperStepNumber">1 / 5</span>
+    </div>
+    <div class="stepper-dots">
+      <div class="step-dot active" id="sdot-1"></div>
+      <div class="step-dot" id="sdot-2"></div>
+      <div class="step-dot" id="sdot-3"></div>
+      <div class="step-dot" id="sdot-4"></div>
+      <div class="step-dot" id="sdot-5"></div>
+    </div>
+  </div>
+
+  <!-- SWIGGY HERO PROMOTIONAL BANNERS CAROUSEL -->
+  <div class="swiggy-hero-banners">
+    <div class="banners-carousel-track" id="bannerTrack">
+      <!-- Banner 1: 0% Commission Direct Restaurant Prices -->
+      <div class="banner-card card-commission" onclick="scrollToRestaurants()">
+        <div>
+          <div class="b-badge">0% Commission</div>
+          <div class="b-title">Direct Restaurant Prices</div>
+          <div class="b-sub">Pay exact restaurant menu rates • 0% aggregator markups.</div>
+        </div>
+        <div class="b-action-row">
+          <button class="b-cta">Order Direct ➔</button>
+          <span class="b-icon-corner">🏷️</span>
+        </div>
+      </div>
+
+      <!-- Banner 2: Zero Platform Fee -->
+      <div class="banner-card card-fairness" onclick="scrollToRestaurants()">
+        <div>
+          <div class="b-badge">Zero Platform Fee</div>
+          <div class="b-title">100% Value to Restaurants</div>
+          <div class="b-sub">Every rupee goes directly to local Haryana cooks & delivery partners.</div>
+        </div>
+        <div class="b-action-row">
+          <button class="b-cta">Support Local ➔</button>
+          <span class="b-icon-corner">🤝</span>
+        </div>
+      </div>
+
+      <!-- Banner 3: Lightning Fast Delivery -->
+      <div class="banner-card card-speed" onclick="scrollToRestaurants()">
+        <div>
+          <div class="b-badge">Lightning Fast</div>
+          <div class="b-title">Hot & Fresh in 25–35 Mins</div>
+          <div class="b-sub">Direct GPS dispatch via Saathi local cooperative fleet.</div>
+        </div>
+        <div class="b-action-row">
+          <button class="b-cta">Order Now ➔</button>
+          <span class="b-icon-corner">⚡</span>
+        </div>
+      </div>
+
+      <!-- Banner 4: 100% FSSAI Certified -->
+      <div class="banner-card card-compliance" onclick="scrollToRestaurants()">
+        <div>
+          <div class="b-badge">Govt Verified</div>
+          <div class="b-title">FSSAI Certified Restaurants</div>
+          <div class="b-sub">Consumer Protection (E-Commerce) Rules 2025 compliant.</div>
+        </div>
+        <div class="b-action-row">
+          <button class="b-cta">View Certified ➔</button>
+          <span class="b-icon-corner">🛡️</span>
+        </div>
+      </div>
+    </div>
+    <div class="banner-dots-wrap" id="bannerDots">
+      <span class="b-dot active" onclick="goToBanner(0)"></span>
+      <span class="b-dot" onclick="goToBanner(1)"></span>
+      <span class="b-dot" onclick="goToBanner(2)"></span>
+      <span class="b-dot" onclick="goToBanner(3)"></span>
+    </div>
+  </div>
+
+  <!-- VIEW 1: EXPLORE LOCAL RESTAURANTS (STEP 1) -->
+  <section class="m-view active" id="view-explore">
+    <div class="m-search-wrap">
+      <span>🔍</span>
+      <input type="text" id="mSearchInput" placeholder="Search dishes, cuisines or restaurants..." oninput="onMobileSearch(this.value)">
+    </div>
+
+    <!-- What's on your mind? (Swiggy Cuisine Circle Scroller) -->
+    <div class="swiggy-section" style="padding-top:4px">
+      <div class="swiggy-section-header">
+        <h2 class="swiggy-section-title">What's on your mind?</h2>
+      </div>
+      <div class="m-cuisine-row" id="mCuisineRow"></div>
+    </div>
+
+    <!-- Top Restaurant Chains in Active District -->
+    <div class="swiggy-section" id="topChainsSection">
+      <div class="swiggy-section-header">
+        <h2 class="swiggy-section-title" id="topChainsTitle">Top Restaurant Chains</h2>
+      </div>
+      <div class="top-chains-track" id="topChainsTrack"></div>
+    </div>
+
+    <!-- Main Restaurants with Online Delivery in Active District -->
+    <div class="swiggy-section">
+      <div class="swiggy-section-header">
+        <h2 class="swiggy-section-title" id="mResCountTitle">Restaurants in Rohtak</h2>
+      </div>
+      
+      <!-- Filter Chips -->
+      <div class="m-filter-bar">
+        <button class="m-pill veg" id="vegFilter" onclick="toggleMobileVeg(this)">🌱 Pure Veg</button>
+        <button class="m-pill" id="ratingFilter" onclick="toggleMobileRating(this)">★ 4.0+ Rating</button>
+        <button class="m-pill" id="fastFilter" onclick="toggleMobileFast(this)">⚡ &le;30 mins</button>
+        <button class="m-pill" id="sortFilter" onclick="togglePriceSort(this)">₹ Price</button>
+      </div>
+
+      <!-- Restaurant Grid -->
+      <div class="m-res-list" id="mRestaurantList"></div>
+    </div>
+  </section>
+  </section>
+
+  <!-- VIEW 1.2: INLINE RESTAURANT MENU (NO POPUP!) -->
+  <section class="m-view" id="view-restaurant-menu">
+    <button class="btn-m-secondary" onclick="switchView('view-explore')" style="margin-bottom:10px">← Back to Local Restaurants</button>
+
+      <div class="compliance-grid">
+        <div class="compliance-row">
+          <span class="compliance-label">Legal Entity Name:</span>
+          <span class="compliance-val" id="mEcomLegalName">Restaurant Hospitality & Food Services</span>
+        </div>
+        <div class="compliance-row">
+          <span class="compliance-label">FSSAI License No:</span>
+          <span class="compliance-val">
+            <span class="fssai-pill">🛡️ <strong id="mEcomFssai">10824015000001</strong></span>
+          </span>
+        </div>
+        <div class="compliance-row">
+          <span class="compliance-label">Registered Address:</span>
+          <span class="compliance-val" id="mEcomAddress">Model Town, Rohtak, Haryana 124001, India</span>
+        </div>
+        <div class="compliance-row">
+          <span class="compliance-label">Country of Origin:</span>
+          <span class="compliance-val" id="mEcomCountry">India (Haryana)</span>
+        </div>
+        <div class="compliance-row">
+          <span class="compliance-label">Grievance Redressal:</span>
+          <span class="compliance-val" id="mEcomGrievance">
+            <span id="mEcomOfficerName">Aman Deep (FBO Owner & Grievance Officer)</span> • 
+            <a id="mEcomGrievanceEmailLink" href="mailto:amandeepa@mail.sadahaq.org" style="color:var(--primary);text-decoration:none;font-weight:800">
+              <span id="mEcomGrievanceEmail">amandeepa@mail.sadahaq.org</span>
+            </a>
+          </span>
+        </div>
+        <div class="compliance-row">
+          <span class="compliance-label">Support Contact:</span>
+          <span class="compliance-val" id="mEcomSupport">
+            📞 <a id="mEcomSupportPhoneLink" href="tel:+919255501010" style="color:inherit;text-decoration:none;font-weight:800"><span id="mEcomSupportPhone">+91 9255501010</span></a> • 
+            <a id="mEcomSupportEmailLink" href="mailto:care@sadahaq.org" style="color:var(--primary);text-decoration:none;font-weight:800"><span id="mEcomSupportEmail">care@sadahaq.org</span></a>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Communication & Contact Channels -->
+    <div class="channel-bar" id="mChannelBar">
+      <a class="channel-btn primary" id="btnTel" href="tel:+919255501010">
+        <span>📞</span>
+        <span>Call</span>
+      </a>
+      <a class="channel-btn" id="btnSms" href="sms:+919255501010">
+        <span>💬</span>
+        <span>SMS</span>
+      </a>
+      <a class="channel-btn" id="btnWa" href="https://wa.me/919255501010" target="_blank" style="color:#059669">
+        <span>🟢</span>
+        <span>WhatsApp</span>
+      </a>
+      <button class="channel-btn chat" onclick="openChatDrawer()">
+        <span>💬</span>
+        <span>Live Chat</span>
+      </button>
+      <button class="channel-btn voice" onclick="initiateCall('voice')">
+        <span>🎙️</span>
+        <span>Voice Call</span>
+      </button>
+      <button class="channel-btn video" onclick="initiateCall('video')">
+        <span>📹</span>
+        <span>Video Call</span>
+      </button>
+    </div>
+
+    <!-- Restaurant Hero -->
+    <div class="m-res-hero">
+      <h2 id="mDetailName">Restaurant</h2>
+      <div class="m-res-hero-meta" id="mDetailMeta">Cuisine • Locality</div>
+      <div style="font-size:12px;font-weight:700;color:var(--slate)" id="mDetailDelivery">⏱️ 25–35 min • Direct Restaurant Pricing</div>
+    </div>
+
+    <div style="font-size:13px;font-weight:800;margin:12px 0 8px">Menu Dishes</div>
+    <div class="m-dish-list" id="mDishList"></div>
+
+    <!-- RESTAURANT METADATA & E-COMMERCE DISCLOSURES (AT BOTTOM AFTER DISHES) -->
+    <!-- E-COMMERCE RULES 2025 MANDATORY SELLER DISCLOSURES CARD -->
+    <div class="compliance-box" id="mComplianceCard">
+      <div class="compliance-box-header">
+        <span style="font-weight:900;font-size:11px;color:var(--dark)">📜 E-Commerce Rules 2025 Mandatory Disclosures</span>
+        <div class="compliance-header-actions">
+          <span class="compliance-badge">Verified FBO</span>
+          <button class="fbo-edit-btn" onclick="openSellerConfigModal()">⚙️ FBO Edit</button>
+        </div>
+      </div>
+  </section>
+
+  <!-- VIEW 2: CART & REVIEW (STEP 2) -->
+  <section class="m-view" id="view-cart">
+    <h3 style="font-size:16px;font-weight:800;margin-bottom:12px">Step 2: Review Selected Dishes</h3>
+    <div id="cartItemsList"></div>
+
+    <div class="form-group" style="margin-top:14px">
+      <label>Cooking Notes (Optional)</label>
+      <input type="text" class="form-input" id="cookNotes" placeholder="e.g. Less spicy, extra onions">
+    </div>
+
+    <div class="bill-card">
+      <div class="bill-line"><span>Items Subtotal</span><span id="billSubtotal">₹0.00</span></div>
+      <div class="bill-line"><span>Delivery Fee</span><span>₹30.00</span></div>
+      <div class="bill-line"><span>Platform Convenience Fee</span><span>₹5.00</span></div>
+      <div class="bill-line"><span>Govt Taxes & GST (5%)</span><span id="billGst">₹0.00</span></div>
+      <div class="bill-line total"><span>Estimated Order Value</span><span id="billGrandTotal">₹0.00</span></div>
+    </div>
+
+    <button class="btn-m-action" onclick="proceedToAddress()">Proceed to Delivery Details (Step 3) ➔</button>
+    <button class="btn-m-secondary" onclick="switchView('view-explore')">+ Add More Items</button>
+  </section>
+
+  <!-- VIEW 3: DELIVERY DETAILS (STEP 3) -->
+  <section class="m-view" id="view-address">
+    <h3 style="font-size:16px;font-weight:800;margin-bottom:12px">Step 3: Delivery Details</h3>
+    
+    <div class="form-group">
+      <label>Your Name *</label>
+      <input type="text" class="form-input" id="custName" value="Rohit Sharma" placeholder="Full name">
+    </div>
+
+    <!-- Phone input with static +91 badge and strictly 10 integer digits -->
+    <div class="form-group">
+      <label>Mobile Number (+91) *</label>
+      <div class="phone-input-wrap">
+        <span class="phone-prefix">+91</span>
+        <input type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" class="form-input-phone" id="custPhone" value="9812045678" placeholder="10-digit mobile number" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)">
+      </div>
+      <div style="font-size:10px;color:var(--muted);margin-top:2px">Enter 10 digits only. +91 is already prefixed.</div>
+    </div>
+
+    <div class="form-group">
+      <label>Delivery Address in Rohtak *</label>
+      <input type="text" class="form-input" id="custAddress" value="House 42, Model Town, Rohtak" placeholder="House no, colony, Rohtak">
+    </div>
+
+    <div class="form-group">
+      <label>Landmark</label>
+      <input type="text" class="form-input" id="custLandmark" value="Near Gandhi Mandir" placeholder="Nearby landmark">
+    </div>
+
+    <button class="btn-m-action" onclick="proceedToPayment()">Proceed to Confirmation (Step 4) ➔</button>
+    <button class="btn-m-secondary" onclick="switchView('view-cart')">← Back to Cart</button>
+  </section>
+
+  <!-- VIEW 4: PAYMENT SELECTION (STEP 4) -->
+  <section class="m-view" id="view-payment">
+    <h3 style="font-size:16px;font-weight:800;margin-bottom:12px">Step 4: Select Preferred Payment</h3>
+
+    <div class="pay-option selected" onclick="selectPay(this, 'UPI')">
+      <span>⚡</span>
+      <div>
+        <div style="font-size:13px;font-weight:800">UPI (Google Pay / PhonePe / Paytm)</div>
+        <div style="font-size:11px;color:var(--muted)">Zero convenience charges</div>
+      </div>
+    </div>
+
+    <div class="pay-option" onclick="selectPay(this, 'COD')">
+      <span>💵</span>
+      <div>
+        <div style="font-size:13px;font-weight:800">Cash on Delivery (COD)</div>
+        <div style="font-size:11px;color:var(--muted)">Pay at doorstep on food delivery</div>
+      </div>
+    </div>
+
+    <div class="bill-card" style="margin-top:14px">
+      <div class="bill-line total"><span>Total Test Order Value</span><span id="payTotalAmount">₹0.00</span></div>
+      <div style="font-size:11px;color:#92400E;margin-top:6px;font-weight:600">
+        ℹ️ Note: This is an interest preview order. No real payment is deducted.
+      </div>
+    </div>
+
+    <button class="btn-m-action" onclick="placeTestOrder()">
+      <span>📋 Record My Interest & Place Test Order</span>
+    </button>
+    <button class="btn-m-secondary" onclick="switchView('view-address')">← Back to Address</button>
+  </section>
+
+  <!-- VIEW 5: THANK YOU & LIVE ORDER CONFIRMATION (STEP 5) -->
+  <section class="m-view" id="view-tracker">
+    <div class="thanks-card">
+      <div class="thanks-icon">🎉</div>
+      <div class="coming-soon-badge" style="background:#197D09;color:#fff">✅ ORDER CONFIRMED</div>
+      <h2 class="thanks-title">Your Order Has Been Placed!</h2>
+      <p class="thanks-sub">
+        Your direct restaurant order has been sent to the restaurant. The restaurant is preparing your meal with authentic ingredients and zero surge fees!
+      </p>
+
+      <div class="order-summary-box">
+        <h4>📋 Confirmed Order Details</h4>
+        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px">
+          <span>Reference ID:</span>
+          <strong id="finalOrderId" style="color:var(--primary)">ORD-ROH-000000</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px">
+          <span>Restaurant:</span>
+          <strong id="finalResName">Restaurant</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px">
+          <span>Delivery Destination:</span>
+          <strong id="finalAddress">Model Town, Rohtak</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:12px">
+          <span>Estimated Bill:</span>
+          <strong id="finalTotal">₹0.00</strong>
+        </div>
+      </div>
+
+      <div style="background:#FFFFFF;border-radius:12px;padding:12px;border:1px solid var(--border);font-size:12px;color:var(--slate);line-height:1.4">
+        ✨ <strong>Live Delivery Status:</strong><br>
+        Restaurant has acknowledged your order. Our local Saathi delivery partner will deliver hot food directly to your doorstep.
+      </div>
+    </div>
+
+    <button class="btn-m-action" onclick="switchView('view-explore')">
+      Explore More Local Restaurants
+    </button>
+  </section>
+
+  <!-- FBO / SELLER CONFIGURATION MODAL -->
+  <div class="seller-modal" id="sellerModal">
+    <div class="seller-modal-card">
+      <div class="seller-modal-header">
+        <div>
+          <div style="font-weight:900;font-size:14px" id="sellerModalTitle">⚙️ FBO / Seller Settings</div>
+          <div style="font-size:11px;color:var(--muted)">Update seller contact & compliance details</div>
+        </div>
+        <button onclick="closeSellerConfigModal()" style="background:none;border:none;font-size:18px;font-weight:900;cursor:pointer">✕</button>
+      </div>
+      <div>
+        <!-- Phone with +91 fixed badge and 10 integer digits -->
+        <div class="form-group">
+          <label>Support Phone Number (📞)</label>
+          <div class="phone-input-wrap">
+            <span class="phone-prefix">+91</span>
+            <input type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" class="form-input-phone" id="cfgSupportPhone" placeholder="10-digit mobile number" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)">
+          </div>
+          <div style="font-size:10px;color:var(--muted);margin-top:2px">Enter 10 digits only. +91 is already prefixed.</div>
+        </div>
+
+        <div class="form-group">
+          <label>Support Email Address (✉️)</label>
+          <input type="email" class="form-input" id="cfgSupportEmail" placeholder="care@restaurant.sadahaq.org">
+          <div style="font-size:10px;color:var(--muted);margin-top:2px">Default: care@{slug}.sadahaq.org</div>
+        </div>
+
+        <div class="form-group">
+          <label>Grievance Contact Email</label>
+          <input type="email" class="form-input" id="cfgGrievanceEmail" placeholder="grievance@restaurant.sadahaq.org">
+          <div style="font-size:10px;color:var(--muted);margin-top:2px">Default: grievance@{slug}.sadahaq.org</div>
+        </div>
+
+        <!-- Grievance Redressal Officer: Option between Owner/Manager and Platform Nodal Officer -->
+        <div class="form-group">
+          <label>Grievance Redressal Authority</label>
+          <div style="display:flex;gap:12px;margin:6px 0 8px">
+            <label style="font-size:11px;font-weight:700;display:flex;align-items:center;gap:5px;cursor:pointer">
+              <input type="radio" name="officerType" id="optOwnerOfficer" checked onchange="toggleOfficerType()">
+              <span>Restaurant Owner / Manager</span>
+            </label>
+            <label style="font-size:11px;font-weight:700;display:flex;align-items:center;gap:5px;cursor:pointer">
+              <input type="radio" name="officerType" id="optPlatformOfficer" onchange="toggleOfficerType()">
+              <span>Platform Officer (Rajesh Verma)</span>
+            </label>
+          </div>
+          <div id="ownerOfficerBox">
+            <input type="text" class="form-input" id="cfgOfficerName" placeholder="Enter Owner/Manager Name" oninput="previewOfficerEmail(this.value)">
+          </div>
+          <div style="font-size:11px;color:#059669;font-weight:700;margin-top:6px;background:#F0FDF4;padding:8px 10px;border-radius:8px;border:1px solid #BBF7D0">
+            Published SadaHaq Email (<span style="font-size:9px">firstlastfirstchar@mail.sadahaq.org</span>):<br>
+            <span id="cfgOfficerEmailPreview" style="color:var(--primary);font-weight:900">amandeepa@mail.sadahaq.org</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Legal Entity Name</label>
+          <input type="text" class="form-input" id="cfgLegalName" placeholder="Restaurant Hospitality & Food Services">
+        </div>
+
+        <div class="form-group">
+          <label>Registered Business Address</label>
+          <input type="text" class="form-input" id="cfgAddress" placeholder="Model Town, Rohtak, Haryana 124001, India">
+        </div>
+
+        <button class="btn-m-action" onclick="saveSellerConfig()" style="margin-top:12px">
+          💾 Save & Publish Seller Changes
+        </button>
+        <button class="btn-m-secondary" onclick="resetSellerConfigDefaults()">
+          🔄 Reset to Defaults
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- OPEN SOURCE CHAT DRAWER MODAL -->
+  <div class="chat-drawer" id="chatDrawer">
+    <div class="chat-drawer-header">
+      <div>
+        <div style="font-weight:800;font-size:13px" id="chatTitle">Restaurant Desk</div>
+        <div style="display:flex;gap:6px;align-items:center;margin-top:2px">
+          <span class="chat-user-badge" id="chatUserBadge">You: cust_12345</span>
+          <span class="chat-user-badge" id="chatResBadge">Restaurant: res_101</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button onclick="initiateCall('voice')" style="background:none;border:none;color:#FFFFFF;font-size:16px;cursor:pointer">🎙️</button>
+        <button onclick="initiateCall('video')" style="background:none;border:none;color:#FFFFFF;font-size:16px;cursor:pointer">📹</button>
+        <button onclick="closeChatDrawer()" style="background:none;border:none;color:#FFFFFF;font-size:18px;font-weight:900;cursor:pointer">✕</button>
+      </div>
+    </div>
+    
+    <div class="chat-body" id="chatMessages">
+      <!-- Dynamic Messages -->
+    </div>
+
+    <div class="chat-chips">
+      <span class="chat-chip" onclick="sendQuickMessage('Is my order being prepared?')">⏱️ Is order prepared?</span>
+      <span class="chat-chip" onclick="sendQuickMessage('Please make it less spicy')">🌶️ Make it less spicy</span>
+      <span class="chat-chip" onclick="sendQuickMessage('Please pack extra chutney & cutlery')">🍴 Extra chutney</span>
+      <span class="chat-chip" onclick="sendQuickMessage('Connecting for order status')">📞 Contact restaurant</span>
+    </div>
+
+    <div class="chat-footer">
+      <input type="text" id="chatInput" placeholder="Type a message to restaurant..." onkeydown="if(event.key==='Enter') sendChatMessage()">
+      <button onclick="sendChatMessage()">Send</button>
+    </div>
+  </div>
+
+  <!-- OPEN SOURCE CALL OVERLAY (VOICE / VIDEO) -->
+  <div class="call-overlay" id="callOverlay">
+    <div class="call-header">
+      <div>
+        <div style="font-weight:800;font-size:13px" id="callTitle">Connecting Call...</div>
+        <div style="font-size:10px;color:#94A3B8" id="callSubtitle">Open Source WebRTC Service</div>
+      </div>
+      <span style="font-size:10px;background:#059669;color:#FFFFFF;padding:2px 8px;border-radius:12px">Active Room</span>
+    </div>
+    <div class="call-frame-wrap" id="callFrameWrap">
+      <!-- WebRTC IFrame inserted here -->
+    </div>
+    <div class="call-controls">
+      <button class="call-end-btn" onclick="endCall()">
+        <span>🛑</span>
+        <span>End Call</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="mobile-nav-bar">
+    <button class="nav-tab active" id="tab-explore" onclick="switchView('view-explore')">
+      <svg fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
+      <span>Explore</span>
+    </button>
+    <button class="nav-tab" id="tab-cart" onclick="switchView('view-cart')">
+      <svg fill="currentColor" viewBox="0 0 20 20"><path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.74-2.96A1 1 0 004.568 0H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/></svg>
+      <span>Cart (<strong id="tabCartCount">0</strong>)</span>
+    </button>
+  </nav>
+</div>
+
+<script>
+// Open Source User Session Management
+let currentUserId = localStorage.getItem('sadahaq_user_id');
+if (!currentUserId) {
+  currentUserId = 'cust_rohtak_' + Math.floor(100000 + Math.random() * 900000);
+  localStorage.setItem('sadahaq_user_id', currentUserId);
+}
+
+// Global State
+let RESTAURANTS = [];
+let MENUS = {};
+let cart = {}; 
+let currentView = 'view-explore';
+let activeResId = null;
+let selectedPayMethod = 'UPI';
+
+const FALLBACK_DISH = 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&q=80';
+
+// Helper: Extract strictly 10 digits
+function extract10Digits(val) {
+  if (!val) return '9255501010';
+  const digits = String(val).replace(/\D/g, '');
+  if (digits.length >= 12 && digits.startsWith('91')) return digits.slice(2, 12);
+  if (digits.length > 10) return digits.slice(-10);
+  return digits.padStart(10, '0');
+}
+
+// Calculate SadaHaq Grievance Officer Email: firstlastfirstchar@mail.sadahaq.org
+function calculateSadahaqOfficerEmail(officerName) {
+  if (!officerName) return 'rajeshvermar@mail.sadahaq.org';
+  const clean = officerName.replace(/\(.*?\)/g, '').trim();
+  const parts = clean.split(/\s+/).filter(Boolean);
+  if (parts.length >= 2) {
+    const first = parts[0].toLowerCase().replace(/[^a-z]/g, '');
+    const last = parts[parts.length - 1].toLowerCase().replace(/[^a-z]/g, '');
+    const firstchar = first ? first[0] : 'r';
+    return `${first}${last}${firstchar}@mail.sadahaq.org`;
+  } else if (parts.length === 1) {
+    const first = parts[0].toLowerCase().replace(/[^a-z]/g, '');
+    return `${first}${first[0]}@mail.sadahaq.org`;
+  }
+  return 'rajeshvermar@mail.sadahaq.org';
+}
+
+function previewOfficerEmail(val) {
+  document.getElementById('cfgOfficerEmailPreview').textContent = calculateSadahaqOfficerEmail(val);
+}
+
+function toggleOfficerType() {
+  const isPlatform = document.getElementById('optPlatformOfficer').checked;
+  const nameInput = document.getElementById('cfgOfficerName');
+  const box = document.getElementById('ownerOfficerBox');
+  if (isPlatform) {
+    nameInput.value = 'Rajesh Verma (Platform Nodal Grievance Redressal Officer)';
+    previewOfficerEmail('Rajesh Verma');
+    box.style.display = 'none';
+  } else {
+    box.style.display = 'block';
+    const r = RESTAURANTS.find(item => item.id === activeResId);
+    nameInput.value = (r && r.ecommerce_compliance && !r.ecommerce_compliance.grievance_officer.includes('Rajesh Verma')) 
+      ? r.ecommerce_compliance.grievance_officer 
+      : 'Aman Deep (FBO Owner & Grievance Officer)';
+    previewOfficerEmail(nameInput.value);
+  }
+}
+
+// Register Customer on Open Source Chat Service
+async function registerUserOnChatService() {
+  try {
+    await fetch('/api/chat/register', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        user_id: currentUserId,
+        user_name: document.getElementById('custName') ? document.getElementById('custName').value : 'Rohit Sharma',
+        role: 'customer'
+      })
+    });
+  } catch (e) {
+    console.warn("Chat registration background check:", e);
+  }
+}
+
+
+// ====================================================================
+// SWIGGY LOCATION & DISTRICT ENGINE
+// ====================================================================
+let ACTIVE_DISTRICT = localStorage.getItem('sadahaq_food_district') || 'Rohtak';
+let ALL_DISTRICTS_SUMMARY = {};
+let priceSortAsc = false;
+
+function openLocationModal() {
+  buildLocationModalGrid();
+  document.getElementById('locationModalOverlay').classList.add('active');
+  document.getElementById('locSearchInput').value = '';
+  document.getElementById('locSearchInput').focus();
+}
+
+function closeLocationModal(e) {
+  if (e && e.target !== e.currentTarget && !e.target.classList.contains('loc-close-btn')) return;
+  document.getElementById('locationModalOverlay').classList.remove('active');
+}
+
+function selectDistrict(district) {
+  ACTIVE_DISTRICT = district;
+  localStorage.setItem('sadahaq_food_district', district);
+  
+  // Update header text
+  document.getElementById('headerCityName').textContent = district;
+  document.getElementById('headerStateName').textContent = district === 'All Haryana' ? 'Haryana State' : 'Haryana, India';
+  
+  // Close modal
+  document.getElementById('locationModalOverlay').classList.remove('active');
+  
+  // Apply filters
+  applyAllFilters();
+  
+  // Scroll to top
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function buildLocationModalGrid() {
+  // Aggregate districts from RESTAURANTS
+  ALL_DISTRICTS_SUMMARY = {};
+  RESTAURANTS.forEach(r => {
+    const d = r.district || r.city || 'Rohtak';
+    ALL_DISTRICTS_SUMMARY[d] = (ALL_DISTRICTS_SUMMARY[d] || 0) + 1;
+  });
+  
+  document.getElementById('modalAllCount').textContent = `${RESTAURANTS.length} Restaurants`;
+  renderLocationGrid(ALL_DISTRICTS_SUMMARY);
+}
+
+function renderLocationGrid(summaryObj) {
+  const grid = document.getElementById('modalDistrictsGrid');
+  const sortedDistricts = Object.keys(summaryObj).sort((a,b) => summaryObj[b] - summaryObj[a]);
+  
+  grid.innerHTML = sortedDistricts.map(d => {
+    const isActive = d.toLowerCase() === ACTIVE_DISTRICT.toLowerCase();
+    return `
+      <div class="loc-district-card ${isActive ? 'active' : ''}" onclick="selectDistrict('${d}')">
+        <span class="loc-d-name">${d}</span>
+        <span class="loc-d-count">${summaryObj[d]} restaurants</span>
+      </div>
+    `;
+  }).join('');
+}
+
+function filterLocationList(query) {
+  const q = (query || '').toLowerCase().trim();
+  if (!q) {
+    renderLocationGrid(ALL_DISTRICTS_SUMMARY);
+    return;
+  }
+  const filtered = {};
+  Object.keys(ALL_DISTRICTS_SUMMARY).forEach(d => {
+    if (d.toLowerCase().includes(q)) {
+      filtered[d] = ALL_DISTRICTS_SUMMARY[d];
+    }
+  });
+  renderLocationGrid(filtered);
+}
+
+// ====================================================================
+// SWIGGY HERO BANNERS CAROUSEL CONTROLLER
+// ====================================================================
+let currentBannerIdx = 0;
+let bannerInterval = null;
+
+function initBannerCarousel() {
+  const track = document.getElementById('bannerTrack');
+  if (!track) return;
+  
+  track.addEventListener('scroll', () => {
+    const cardWidth = 336; // 320 + 16 gap
+    const idx = Math.round(track.scrollLeft / cardWidth);
+    updateBannerDots(idx);
+  });
+  
+  // Auto scroll every 5s
+  if (bannerInterval) clearInterval(bannerInterval);
+  bannerInterval = setInterval(() => {
+    currentBannerIdx = (currentBannerIdx + 1) % 4;
+    goToBanner(currentBannerIdx);
+  }, 5000);
+}
+
+function goToBanner(idx) {
+  currentBannerIdx = idx;
+  const track = document.getElementById('bannerTrack');
+  if (!track) return;
+  const cardWidth = 336;
+  track.scrollTo({left: idx * cardWidth, behavior: 'smooth'});
+  updateBannerDots(idx);
+}
+
+function updateBannerDots(idx) {
+  const dots = document.querySelectorAll('.b-dot');
+  dots.forEach((d, i) => {
+    if (i === idx) d.classList.add('active');
+    else d.classList.remove('active');
+  });
+}
+
+function scrollToRestaurants() {
+  const el = document.getElementById('mResCountTitle');
+  if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+
+function togglePriceSort(btn) {
+  priceSortAsc = !priceSortAsc;
+  btn.classList.toggle('active', priceSortAsc);
+  btn.textContent = priceSortAsc ? '₹ Price: Low to High' : '₹ Price';
+  applyAllFilters();
+}
+
+// ====================================================================
+// TOP RESTAURANT CHAINS RENDERER
+// ====================================================================
+function renderTopChains(list) {
+  const track = document.getElementById('topChainsTrack');
+  const section = document.getElementById('topChainsSection');
+  const title = document.getElementById('topChainsTitle');
+  
+  title.textContent = `Top Restaurant Chains in ${ACTIVE_DISTRICT}`;
+  
+  // Filter top rated chains in this district (rating >= 4.2)
+  const topList = list.filter(r => (r.rating || 0) >= 4.2).slice(0, 10);
+  
+  if (!topList.length) {
+    section.style.display = 'none';
+    return;
+  }
+  section.style.display = 'block';
+  
+  track.innerHTML = topList.map(r => `
+    <div class="top-chain-card" onclick="openMobileMenu(${r.id})">
+      <div class="top-chain-img-wrap">
+        <img src="${r.cover_image}" alt="${r.name}" loading="lazy">
+        <div class="chain-offer-tag">0% Commission • Direct</div>
+      </div>
+      <div class="top-chain-body">
+        <div class="top-chain-name">${r.name}</div>
+        <div class="top-chain-meta">
+          <span class="rating-pill">★ ${(r.rating || 4.2).toFixed(1)}</span>
+          <span style="font-weight:700">• ${r.delivery_time || '25-30 min'}</span>
+        </div>
+        <div class="top-chain-cuisines">${r.cuisine_str || 'North Indian, Fast Food'}</div>
+        <div class="top-chain-locality">📍 ${r.locality || r.district || 'Rohtak'}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// INIT
+async function initMobileApp() {
+  registerUserOnChatService();
+  try {
+    const resResp = await fetch('/data/restaurants.json')
+      .then(r => r.json())
+      .catch(() => fetch('/api/restaurants').then(r => r.json()).then(d => d.restaurants || d));
+    RESTAURANTS = resResp || [];
+    RESTAURANTS.forEach(r => {
+      if (!r.cover_image) r.cover_image = r.image_url || 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80';
+      if (!r.district && r.city) {
+        const c = r.city.toLowerCase().replace('_', ' ');
+        r.district = c.charAt(0).toUpperCase() + c.slice(1);
+      }
+      if (!r.delivery_time) r.delivery_time = '25–35 min';
+      if (!r.minimum_order) r.minimum_order = 100;
+    });
+  } catch(e) {
+    console.error("Data load failed:", e);
+  }
+
+  // Set initial location from localStorage
+  ACTIVE_DISTRICT = localStorage.getItem('sadahaq_food_district') || 'Rohtak';
+  const cityEl = document.getElementById('headerCityName');
+  if (cityEl) cityEl.textContent = ACTIVE_DISTRICT;
+  const stateEl = document.getElementById('headerStateName');
+  if (stateEl) stateEl.textContent = ACTIVE_DISTRICT === 'All Haryana' ? 'Haryana State' : 'Haryana, India';
+
+  initBannerCarousel();
+  renderCuisineCircles();
+  applyAllFilters();
+  updateGlobalCartCounters();
+}
+
+// NAVIGATION
+function switchView(viewId) {
+  currentView = viewId;
+  document.querySelectorAll('.m-view').forEach(v => v.classList.remove('active'));
+  const el = document.getElementById(viewId);
+  if (el) el.classList.add('active');
+
+  // Update tabs
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  if (viewId === 'view-explore' || viewId === 'view-restaurant-menu') {
+    document.getElementById('tab-explore').classList.add('active');
+  } else if (viewId === 'view-cart' || viewId === 'view-address' || viewId === 'view-payment') {
+    document.getElementById('tab-cart').classList.add('active');
+  }
+
+  // Update Stepper
+  updateStepper(viewId);
+
+  // Render specific views
+  if (viewId === 'view-cart') renderCartView();
+  if (viewId === 'view-payment') renderPaymentTotal();
+
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function updateStepper(viewId) {
+  const steps = {
+    'view-explore': {step: 1, name: 'Step 1: Select Dishes'},
+    'view-restaurant-menu': {step: 1, name: 'Step 1: Select Dishes'},
+    'view-cart': {step: 2, name: 'Step 2: Review Cart'},
+    'view-address': {step: 3, name: 'Step 3: Delivery Details'},
+    'view-payment': {step: 4, name: 'Step 4: Select Payment'},
+    'view-tracker': {step: 5, name: 'Step 5: Confirmation'}
+  };
+  const cur = steps[viewId] || {step: 1, name: 'Step 1: Select Dishes'};
+  document.getElementById('stepperStepName').textContent = cur.name;
+  document.getElementById('stepperStepNumber').textContent = `${cur.step} / 5`;
+
+  for (let i = 1; i <= 5; i++) {
+    const dot = document.getElementById(`sdot-${i}`);
+    dot.className = 'step-dot';
+    if (i < cur.step) dot.classList.add('completed');
+    else if (i === cur.step) dot.classList.add('active');
+  }
+}
+
+// CUISINE CIRCLES
+function renderCuisineCircles() {
+  const cats = [
+    {name: 'All', img: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=200&q=80'},
+    {name: 'Thali', img: 'https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?w=200&q=80'},
+    {name: 'Paneer', img: 'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=200&q=80'},
+    {name: 'Biryani', img: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=200&q=80'},
+    {name: 'Naan & Roti', img: 'https://images.unsplash.com/photo-1626074353765-517a681e40be?w=200&q=80'},
+    {name: 'Sweets', img: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=200&q=80'},
+    {name: 'Chaat', img: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=200&q=80'}
+  ];
+
+  const row = document.getElementById('mCuisineRow');
+  row.innerHTML = cats.map(c => `
+    <div class="m-c-item ${c.name === 'All' ? 'active' : ''}" onclick="filterByCuisine('${c.name}', this)">
+      <div class="m-c-img"><img src="${c.img}" alt="${c.name}" loading="lazy"></div>
+      <span class="m-c-label">${c.name}</span>
+    </div>
+  `).join('');
+}
+
+let activeCuisineFilter = 'All';
+function filterByCuisine(cuisine, el) {
+  document.querySelectorAll('.m-c-item').forEach(i => i.classList.remove('active'));
+  if (el) el.classList.add('active');
+  activeCuisineFilter = cuisine;
+  applyAllFilters();
+}
+
+// RESTAURANT LIST
+function renderRestaurants(list) {
+  const container = document.getElementById('mRestaurantList');
+  const countTitle = document.getElementById('mResCountTitle');
+  
+  countTitle.textContent = `${ACTIVE_DISTRICT === 'All Haryana' ? 'Restaurants across Haryana' : 'Restaurants in ' + ACTIVE_DISTRICT} (${list.length})`;
+
+  if (!list.length) {
+    container.innerHTML = `
+      <div style="grid-column:1/-1;text-align:center;padding:50px 20px;color:var(--muted-brown)">
+        <div style="font-size:36px;margin-bottom:8px">🍽️</div>
+        <div style="font-size:16px;font-weight:800;color:var(--warm-brown)">No restaurants found in ${ACTIVE_DISTRICT} matching criteria</div>
+        <div style="font-size:13px;margin-top:4px">Try selecting "All Haryana" or clearing your filters.</div>
+        <button class="btn-m-action" onclick="selectDistrict('All Haryana')" style="max-width:200px;margin:16px auto 0 auto">Show All Haryana</button>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = list.map(r => {
+    const vegBadge = r.is_pure_veg ? '<span style="color:var(--veg);font-weight:800;font-size:11px">🌱 Pure Veg • </span>' : '';
+    const ratingVal = (r.rating || 4.2).toFixed(1);
+    const loc = r.locality || r.district || 'Rohtak';
+    return `
+      <div class="m-res-card" onclick="openMobileMenu(${r.id})">
+        <div class="m-res-img">
+          <img src="${r.cover_image}" alt="${r.name}" loading="lazy">
+          <div class="m-res-offer">
+            <span>0% PLATFORM COMMISSION</span>
+            <span class="offer-tag-pill">DIRECT</span>
+          </div>
+        </div>
+        <div class="m-res-content">
+          <div class="m-res-row">
+            <h3 class="m-res-name" title="${r.name}">${r.name}</h3>
+            <div class="m-res-rating">★ ${ratingVal}</div>
+          </div>
+          <div class="m-res-cuisine">${vegBadge}${r.cuisine_str || 'North Indian'}</div>
+          <div class="m-res-meta">
+            <span>📍 ${loc}</span>
+            <span>⏱️ ${r.delivery_time || '25–35 min'}</span>
+            <span>🍽️ ${r.dish_count || 15} items</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// INLINE RESTAURANT MENU (NO POPUP!) WITH E-COMMERCE RULES 2025 DISCLOSURES
+async function openMobileMenu(resId) {
+  const r = RESTAURANTS.find(item => item.id === resId);
+  if (!r) return;
+  activeResId = resId;
+
+  // Basic Details
+  document.getElementById('mDetailName').textContent = r.name;
+  document.getElementById('mDetailMeta').textContent = `${r.cuisine_str} • 📍 ${r.locality || 'Rohtak'}`;
+  document.getElementById('mDetailDelivery').textContent = `⏱️ ${r.delivery_time || '25–35 min'} • Direct Local Restaurant`;
+
+  // E-Commerce Rules 2025 Disclosures
+  const slug = r.slug || `restaurant-${r.id}`;
+  const ecom = r.ecommerce_compliance || {
+    legal_entity_name: `${r.name} Hospitality & Food Services`,
+    fssai_lic_no: `10824015${r.id.toString().padStart(6, '0')}`,
+    registered_address: r.address || `${r.locality}, Rohtak, Haryana 124001, India`,
+    country_of_origin: 'India',
+    grievance_officer: 'Aman Deep (FBO Owner & Grievance Officer)',
+    grievance_officer_email: 'amandeepa@mail.sadahaq.org',
+    grievance_email: `grievance@${slug}.sadahaq.org`,
+    support_phone: '+91 9255501010',
+    support_email: `care@${slug}.sadahaq.org`
+  };
+
+  const sadahaqOfficerMail = ecom.grievance_officer_email || calculateSadahaqOfficerEmail(ecom.grievance_officer);
+
+  document.getElementById('mEcomLegalName').textContent = ecom.legal_entity_name;
+  document.getElementById('mEcomFssai').textContent = ecom.fssai_lic_no;
+  document.getElementById('mEcomAddress').textContent = ecom.registered_address;
+  document.getElementById('mEcomCountry').textContent = ecom.country_of_origin || 'India (Haryana)';
+  
+  // Published Official SadaHaq Officer Email
+  document.getElementById('mEcomOfficerName').textContent = ecom.grievance_officer;
+  document.getElementById('mEcomGrievanceEmail').textContent = sadahaqOfficerMail;
+  document.getElementById('mEcomGrievanceEmailLink').href = `mailto:${sadahaqOfficerMail}`;
+
+  // Support Contacts: Clean phone number with single +91 prefix
+  const tenDigits = extract10Digits(ecom.support_phone);
+  const formattedPhone = `+91 ${tenDigits}`;
+  const sEmail = ecom.support_email || `care@${slug}.sadahaq.org`;
+  
+  document.getElementById('mEcomSupportPhone').textContent = formattedPhone;
+  document.getElementById('mEcomSupportPhoneLink').href = `tel:+91${tenDigits}`;
+  document.getElementById('mEcomSupportEmail').textContent = sEmail;
+  document.getElementById('mEcomSupportEmailLink').href = `mailto:${sEmail}`;
+
+  // Communication Action Links
+  document.getElementById('btnTel').href = `tel:+91${tenDigits}`;
+  document.getElementById('btnSms').href = `sms:+91${tenDigits}?body=Hello%20${encodeURIComponent(r.name)},%20I%20have%20an%20inquiry%20regarding%20my%20order%20on%20SadaHaq`;
+  document.getElementById('btnWa').href = `https://wa.me/91${tenDigits}?text=Hello%20${encodeURIComponent(r.name)},%20inquiry%20from%20SadaHaq%20Food`;
+
+  // Menu dishes (lazy load if not already in memory)
+  if (!MENUS[resId]) {
+    try {
+      const mResp = await fetch(`/api/restaurants/${resId}/menu`).then(r => r.json());
+      if (mResp && mResp.categories) {
+        MENUS[resId] = mResp.categories;
+      }
+    } catch(e) {
+      console.warn("Lazy load menu failed:", e);
+    }
+  }
+  const menu = MENUS[resId] || {};
+  const list = document.getElementById('mDishList');
+
+  let html = '';
+  for (const cat in menu) {
+    html += `<div style="font-size:13px;font-weight:800;color:var(--dark);margin-top:8px">${cat} (${menu[cat].length})</div>`;
+    menu[cat].forEach(d => {
+      const key = `${resId}_${d.dish_id}`;
+      const qty = cart[key] ? cart[key].qty : 0;
+      const img = d.image_url || FALLBACK_DISH;
+      const vegDot = d.is_veg ? '<span style="color:var(--veg)">🟢</span>' : '<span style="color:var(--nonveg)">🔴</span>';
+
+      html += `
+        <div class="m-dish-card">
+          <div class="m-dish-left">
+            <div>${vegDot}</div>
+            <div class="m-dish-title">${d.name}</div>
+            <div class="m-dish-price">₹${d.price.toFixed(2)}</div>
+            ${d.description ? `<div class="m-dish-desc">${d.description}</div>` : ''}
+          </div>
+          <div class="m-dish-right">
+            <img class="m-dish-thumb" src="${img}" alt="${d.name}" loading="lazy" onerror="this.src='${FALLBACK_DISH}'">
+            <div id="m-btn-box-${resId}-${d.dish_id}">
+              ${renderMobileAddButton(resId, r.name, d.dish_id, d.name, d.price, qty)}
+            </div>
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  list.innerHTML = html;
+  switchView('view-restaurant-menu');
+}
+
+// ==========================================
+// FBO / SELLER CONFIGURATION MODAL & API
+// ==========================================
+function openSellerConfigModal() {
+  const r = RESTAURANTS.find(item => item.id === activeResId);
+  if (!r) return;
+
+  const slug = r.slug || `restaurant-${r.id}`;
+  const ecom = r.ecommerce_compliance || {};
+
+  document.getElementById('sellerModalTitle').textContent = `⚙️ FBO Settings: ${r.name}`;
+  
+  // Set 10-digit phone
+  document.getElementById('cfgSupportPhone').value = extract10Digits(ecom.support_phone);
+  document.getElementById('cfgSupportEmail').value = ecom.support_email || `care@${slug}.sadahaq.org`;
+  document.getElementById('cfgGrievanceEmail').value = ecom.grievance_email || `grievance@${slug}.sadahaq.org`;
+
+  // Determine officer choice
+  const officer = ecom.grievance_officer || '';
+  if (officer.includes('Rajesh Verma')) {
+    document.getElementById('optPlatformOfficer').checked = true;
+    document.getElementById('ownerOfficerBox').style.display = 'none';
+    document.getElementById('cfgOfficerName').value = 'Rajesh Verma (Platform Nodal Grievance Redressal Officer)';
+    previewOfficerEmail('Rajesh Verma');
+  } else {
+    document.getElementById('optOwnerOfficer').checked = true;
+    document.getElementById('ownerOfficerBox').style.display = 'block';
+    document.getElementById('cfgOfficerName').value = officer || `${r.name} Owner`;
+    previewOfficerEmail(document.getElementById('cfgOfficerName').value);
+  }
+
+  document.getElementById('cfgLegalName').value = ecom.legal_entity_name || `${r.name} Hospitality & Food Services`;
+  document.getElementById('cfgAddress').value = ecom.registered_address || r.address || 'Model Town, Rohtak, Haryana 124001, India';
+
+  document.getElementById('sellerModal').classList.add('active');
+}
+
+function closeSellerConfigModal() {
+  document.getElementById('sellerModal').classList.remove('active');
+}
+
+async function saveSellerConfig() {
+  const r = RESTAURANTS.find(item => item.id === activeResId);
+  if (!r) return;
+
+  const rawPhone = document.getElementById('cfgSupportPhone').value.replace(/\D/g, '').slice(0, 10);
+  const supportPhone = rawPhone ? `+91 ${rawPhone}` : '+91 9255501010';
+  const isPlatformOfficer = document.getElementById('optPlatformOfficer').checked;
+
+  const payload = {
+    support_phone: supportPhone,
+    support_email: document.getElementById('cfgSupportEmail').value.trim(),
+    grievance_email: document.getElementById('cfgGrievanceEmail').value.trim(),
+    use_platform_officer: isPlatformOfficer,
+    grievance_officer: isPlatformOfficer ? 'Rajesh Verma (Platform Nodal Grievance Redressal Officer)' : document.getElementById('cfgOfficerName').value.trim(),
+    legal_entity_name: document.getElementById('cfgLegalName').value.trim(),
+    registered_address: document.getElementById('cfgAddress').value.trim()
+  };
+
+  try {
+    const res = await fetch(`/api/restaurants/${activeResId}/seller-profile`, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (data.ecommerce_compliance) {
+      r.ecommerce_compliance = data.ecommerce_compliance;
+      r.phone = data.ecommerce_compliance.support_phone;
+      r.address = data.ecommerce_compliance.registered_address;
+    }
+  } catch (e) {
+    console.warn("Saving FBO config fallback to memory:", e);
+    r.ecommerce_compliance = Object.assign(r.ecommerce_compliance || {}, payload, {
+      grievance_officer_email: calculateSadahaqOfficerEmail(payload.grievance_officer)
+    });
+  }
+
+  closeSellerConfigModal();
+  openMobileMenu(activeResId);
+  alert("Seller configuration updated successfully!");
+}
+
+function resetSellerConfigDefaults() {
+  const r = RESTAURANTS.find(item => item.id === activeResId);
+  if (!r) return;
+  const slug = r.slug || `restaurant-${r.id}`;
+
+  document.getElementById('cfgSupportPhone').value = '9255501010';
+  document.getElementById('cfgSupportEmail').value = `care@${slug}.sadahaq.org`;
+  document.getElementById('cfgGrievanceEmail').value = `grievance@${slug}.sadahaq.org`;
+  
+  document.getElementById('optOwnerOfficer').checked = true;
+  document.getElementById('ownerOfficerBox').style.display = 'block';
+  document.getElementById('cfgOfficerName').value = `${r.name} Authorized Signatory`;
+  previewOfficerEmail(document.getElementById('cfgOfficerName').value);
+
+  document.getElementById('cfgLegalName').value = `${r.name} Hospitality & Food Services`;
+  document.getElementById('cfgAddress').value = r.address || 'Model Town, Rohtak, Haryana 124001, India';
+}
+
+function renderMobileAddButton(resId, resName, dishId, name, price, qty) {
+  if (qty > 0) {
+    return `
+      <div class="m-stepper">
+        <button onclick="changeMobileQty(${resId}, '${escapeQ(resName)}', ${dishId}, '${escapeQ(name)}', ${price}, -1)">−</button>
+        <span>${qty}</span>
+        <button onclick="changeMobileQty(${resId}, '${escapeQ(resName)}', ${dishId}, '${escapeQ(name)}', ${price}, 1)">+</button>
+      </div>
+    `;
+  }
+  return `
+    <button class="m-add-btn" onclick="changeMobileQty(${resId}, '${escapeQ(resName)}', ${dishId}, '${escapeQ(name)}', ${price}, 1)">
+      + ADD
+    </button>
+  `;
+}
+
+function escapeQ(str) {
+  return (str || '').replace(/'/g, "\\'");
+}
+
+function changeMobileQty(resId, resName, dishId, name, price, delta) {
+  const key = `${resId}_${dishId}`;
+  if (!cart[key]) {
+    cart[key] = {resId, resName, dishId, name, price, qty: 0};
+  }
+  cart[key].qty += delta;
+  if (cart[key].qty <= 0) {
+    delete cart[key];
+  }
+
+  const box = document.getElementById(`m-btn-box-${resId}-${dishId}`);
+  if (box) {
+    const curQty = cart[key] ? cart[key].qty : 0;
+    box.innerHTML = renderMobileAddButton(resId, resName, dishId, name, price, curQty);
+  }
+
+  updateGlobalCartCounters();
+}
+
+function updateGlobalCartCounters() {
+  let count = 0;
+  let total = 0;
+  const currentCart = (typeof cart !== 'undefined' ? cart : {});
+  Object.keys(currentCart).forEach(k => {
+    count += currentCart[k].qty;
+    total += currentCart[k].qty * (currentCart[k].price || 0);
+  });
+  
+  const el = document.getElementById('cartCountHeader');
+  if (el) el.textContent = count;
+  
+  const tabEl = document.getElementById('cartCountTab');
+  if (tabEl) tabEl.textContent = count;
+
+  // Swiggy Floating Bottom Cart Bar
+  const bar = document.getElementById('swiggyCartBar');
+  const barText = document.getElementById('cartBarCountText');
+  if (bar) {
+    if (count > 0 && currentView === 'view-explore' || currentView === 'view-restaurant-menu') {
+      bar.classList.add('visible');
+      if (barText) barText.textContent = `${count} ITEM${count > 1 ? 'S' : ''} | ₹${total.toFixed(0)}`;
+    } else {
+      bar.classList.remove('visible');
+    }
+  }
+}
+
+// STEP 2: CART VIEW
+function renderCartView() {
+  const items = Object.values(cart);
+  const list = document.getElementById('cartItemsList');
+
+  if (!items.length) {
+    list.innerHTML = `
+      <div style="text-align:center;padding:40px 10px;color:var(--muted)">
+        <div style="font-size:42px">🛒</div>
+        <p style="font-weight:700;margin-top:8px">Your cart is empty</p>
+        <button class="btn-m-action" onclick="switchView('view-explore')" style="margin-top:14px">Browse Local Restaurants</button>
+      </div>
+    `;
+    document.getElementById('billSubtotal').textContent = '₹0.00';
+    document.getElementById('billGst').textContent = '₹0.00';
+    document.getElementById('billGrandTotal').textContent = '₹0.00';
+    return;
+  }
+
+  list.innerHTML = items.map(it => `
+    <div class="cart-item-row">
+      <div>
+        <div style="font-size:13px;font-weight:800">${it.name}</div>
+        <div style="font-size:11px;color:var(--muted)">${it.resName} • ₹${it.price.toFixed(2)}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="m-stepper">
+          <button onclick="changeMobileQty(${it.resId}, '${escapeQ(it.resName)}', ${it.dishId}, '${escapeQ(it.name)}', ${it.price}, -1); renderCartView()">−</button>
+          <span>${it.qty}</span>
+          <button onclick="changeMobileQty(${it.resId}, '${escapeQ(it.resName)}', ${it.dishId}, '${escapeQ(it.name)}', ${it.price}, 1); renderCartView()">+</button>
+        </div>
+        <div style="font-size:13px;font-weight:800;width:60px;text-align:right">₹${(it.price*it.qty).toFixed(2)}</div>
+      </div>
+    </div>
+  `).join('');
+
+  const sub = items.reduce((s, it) => s + (it.price * it.qty), 0);
+  const delivery = 30.0;
+  const platform = 5.0;
+  const gst = Math.round(sub * 0.05 * 100) / 100;
+  const grand = sub + delivery + platform + gst;
+
+  document.getElementById('billSubtotal').textContent = `₹${sub.toFixed(2)}`;
+  document.getElementById('billGst').textContent = `₹${gst.toFixed(2)}`;
+  document.getElementById('billGrandTotal').textContent = `₹${grand.toFixed(2)}`;
+}
+
+function proceedToAddress() {
+  if (Object.keys(cart).length === 0) {
+    alert("Please add at least one dish to proceed!");
+    return;
+  }
+  switchView('view-address');
+}
+
+function proceedToPayment() {
+  const name = document.getElementById('custName').value.trim();
+  const phone = document.getElementById('custPhone').value.trim();
+  const addr = document.getElementById('custAddress').value.trim();
+
+  if (!name || phone.length !== 10 || !addr) {
+    alert("Please enter a valid Name, 10-digit Mobile Number, and Delivery Address!");
+    return;
+  }
+  switchView('view-payment');
+}
+
+function selectPay(el, method) {
+  document.querySelectorAll('.pay-option').forEach(p => p.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedPayMethod = method;
+}
+
+function renderPaymentTotal() {
+  const items = Object.values(cart);
+  const sub = items.reduce((s, it) => s + (it.price * it.qty), 0);
+  const grand = sub + 30.0 + 5.0 + (sub * 0.05);
+  document.getElementById('payTotalAmount').textContent = `₹${grand.toFixed(2)}`;
+}
+
+// STEP 4 -> 5: PLACE TEST ORDER & RECORD INTEREST
+async function placeTestOrder() {
+  const items = Object.values(cart);
+  if (!items.length) return;
+
+  const firstRes = items[0];
+  const custDigits = document.getElementById('custPhone').value.replace(/\D/g, '').slice(0, 10);
+  const payload = {
+    restaurant_id: firstRes.resId,
+    restaurant_name: firstRes.resName,
+    customer_name: document.getElementById('custName').value.trim(),
+    customer_phone: `+91 ${custDigits}`,
+    delivery_address: document.getElementById('custAddress').value.trim(),
+    instructions: document.getElementById('cookNotes').value.trim(),
+    payment_method: selectedPayMethod,
+    items: items,
+    order_type: "TEST_INTEREST_ORDER"
+  };
+
+  let orderId = "ORD-ROH-" + Math.floor(100000 + Math.random() * 900000);
+  let grandTotal = document.getElementById('payTotalAmount').textContent;
+
+  try {
+    const res = await fetch('/api/orders', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (data.order) {
+      orderId = data.order.order_id;
+      grandTotal = `₹${data.order.pricing.total.toFixed(2)}`;
+    }
+  } catch(e) {
+    console.warn("Backend save logged", e);
+  }
+
+  // Populate Thank You & Coming Soon Details
+  document.getElementById('finalOrderId').textContent = orderId;
+  document.getElementById('finalResName').textContent = firstRes.resName;
+  document.getElementById('finalAddress').textContent = payload.delivery_address;
+  document.getElementById('finalTotal').textContent = grandTotal;
+
+  // Clear cart
+  cart = {};
+  updateGlobalCartCounters();
+  switchView('view-tracker');
+}
+
+// ==========================================
+// OPEN SOURCE CHAT & MESSAGING SERVICE
+// ==========================================
+let chatRefreshTimer = null;
+
+async function openChatDrawer() {
+  const r = RESTAURANTS.find(item => item.id === activeResId) || RESTAURANTS[0];
+  const resUserId = `res_rohtak_${r.id}`;
+
+  document.getElementById('chatTitle').textContent = `${r.name} (Restaurant Desk)`;
+  document.getElementById('chatUserBadge').textContent = `You: ${currentUserId}`;
+  document.getElementById('chatResBadge').textContent = `Restaurant: ${resUserId}`;
+  document.getElementById('chatDrawer').classList.add('active');
+
+  await loadChatMessages();
+  if (chatRefreshTimer) clearInterval(chatRefreshTimer);
+  chatRefreshTimer = setInterval(loadChatMessages, 5000);
+}
+
+function closeChatDrawer() {
+  document.getElementById('chatDrawer').classList.remove('active');
+  if (chatRefreshTimer) {
+    clearInterval(chatRefreshTimer);
+    chatRefreshTimer = null;
+  }
+}
+
+async function loadChatMessages() {
+  const r = RESTAURANTS.find(item => item.id === activeResId) || RESTAURANTS[0];
+  const resUserId = `res_rohtak_${r.id}`;
+  const container = document.getElementById('chatMessages');
+
+  try {
+    const res = await fetch(`/api/chat/messages?user_id=${encodeURIComponent(currentUserId)}&res_id=${encodeURIComponent(resUserId)}`);
+    const data = await res.json();
+    const messages = data.messages || [];
+
+    if (!messages.length) {
+      container.innerHTML = `
+        <div style="text-align:center;padding:24px 10px;color:var(--muted);font-size:11px">
+          💬 Connected directly with <strong>${r.name}</strong> restaurant desk.<br>
+          Send your queries regarding dishes, order preparations, or customizations!
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = messages.map(m => {
+      const isCust = m.sender_type === 'user' || m.sender_id === currentUserId;
+      const timeStr = m.timestamp ? new Date(m.timestamp).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) : '';
+      return `
+        <div class="chat-msg ${isCust ? 'customer' : 'restaurant'}">
+          <div style="font-size:10px;font-weight:800;opacity:0.85;margin-bottom:2px">${m.sender_name || (isCust ? 'You' : r.name)}</div>
+          <div>${m.text}</div>
+          <div class="chat-msg-time">${timeStr}</div>
+        </div>
+      `;
+    }).join('');
+    container.scrollTop = container.scrollHeight;
+  } catch (e) {
+    console.warn("Chat load failed:", e);
+  }
+}
+
+async function sendChatMessage() {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  await postChatMessage(text);
+}
+
+function sendQuickMessage(text) {
+  postChatMessage(text);
+}
+
+async function postChatMessage(text) {
+  const r = RESTAURANTS.find(item => item.id === activeResId) || RESTAURANTS[0];
+  const resUserId = `res_rohtak_${r.id}`;
+  const custName = document.getElementById('custName') ? document.getElementById('custName').value : 'Rohit Sharma';
+
+  try {
+    const res = await fetch('/api/chat/send', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        user_id: currentUserId,
+        res_id: resUserId,
+        sender_type: 'user',
+        sender_name: custName,
+        message: text
+      })
+    });
+    await res.json();
+    await loadChatMessages();
+  } catch (e) {
+    console.warn("Message send error:", e);
+  }
+}
+
+// ==========================================
+// OPEN SOURCE VOICE / VIDEO CALL SERVICE (WebRTC)
+// ==========================================
+async function initiateCall(callType) {
+  const r = RESTAURANTS.find(item => item.id === activeResId) || RESTAURANTS[0];
+  const resUserId = `res_rohtak_${r.id}`;
+
+  document.getElementById('callTitle').textContent = `${callType.toUpperCase()} Call with ${r.name}`;
+  document.getElementById('callSubtitle').textContent = `User: ${currentUserId} • Restaurant: ${resUserId}`;
+  
+  try {
+    const res = await fetch('/api/chat/call/initiate', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        call_type: callType,
+        user_id: currentUserId,
+        res_id: resUserId
+      })
+    });
+    const data = await res.json();
+
+    const roomUrl = data.room_url || `https://meet.jit.si/sadahaq-${callType}-${r.id}-${currentUserId}#config.prejoinPageEnabled=false`;
+    
+    const frameWrap = document.getElementById('callFrameWrap');
+    frameWrap.innerHTML = `
+      <iframe src="${roomUrl}" allow="camera; microphone; fullscreen; display-capture" style="width:100%;height:100%;border:none;"></iframe>
+    `;
+
+    document.getElementById('callOverlay').classList.add('active');
+  } catch (e) {
+    alert("Could not start call room. Please verify network connection.");
+  }
+}
+
+function endCall() {
+  const frameWrap = document.getElementById('callFrameWrap');
+  frameWrap.innerHTML = '';
+  document.getElementById('callOverlay').classList.remove('active');
+}
+
+// SEARCH & FILTERS
+function onMobileSearch(query) {
+  applyAllFilters();
+}
+
+function toggleMobileVeg(btn) {
+  btn.classList.toggle('active');
+  applyAllFilters();
+}
+
+function toggleMobileRating(btn) {
+  btn.classList.toggle('active');
+  applyAllFilters();
+}
+
+function toggleMobileFast(btn) {
+  btn.classList.toggle('active');
+  applyAllFilters();
+}
+
+function applyAllFilters() {
+  let list = RESTAURANTS.slice();
+
+  // 1. District Filter (Strict location isolation)
+  if (ACTIVE_DISTRICT && ACTIVE_DISTRICT !== 'All Haryana') {
+    const targetD = ACTIVE_DISTRICT.toLowerCase();
+    list = list.filter(r => {
+      const d = (r.district || r.city || '').toLowerCase();
+      return d === targetD;
+    });
+  }
+
+  // 2. Search
+  const searchEl = document.getElementById('mSearchInput');
+  const q = searchEl ? searchEl.value.trim().toLowerCase() : '';
+  if (q) {
+    list = list.filter(r =>
+      (r.name || '').toLowerCase().includes(q) ||
+      (r.cuisine_str || '').toLowerCase().includes(q) ||
+      (r.locality || '').toLowerCase().includes(q) ||
+      (r.district || '').toLowerCase().includes(q)
+    );
+  }
+
+  // 3. Cuisine
+  if (activeCuisineFilter && activeCuisineFilter !== 'All') {
+    const c = activeCuisineFilter.toLowerCase();
+    list = list.filter(r => (r.cuisine_str || '').toLowerCase().includes(c));
+  }
+
+  // 4. Veg Only
+  const vegBtn = document.getElementById('vegFilter');
+  if (vegBtn && vegBtn.classList.contains('active')) {
+    list = list.filter(r => r.is_pure_veg);
+  }
+
+  // 5. Rating 4.0+
+  const ratingBtn = document.getElementById('ratingFilter');
+  if (ratingBtn && ratingBtn.classList.contains('active')) {
+    list = list.filter(r => (r.rating || 0) >= 4.0);
+  }
+
+  // 6. Fast Delivery <= 30 mins
+  const fastBtn = document.getElementById('fastFilter');
+  if (fastBtn && fastBtn.classList.contains('active')) {
+    list = list.filter(r => {
+      const dt = (r.delivery_time || '').toLowerCase();
+      return dt.includes('20') || dt.includes('25') || dt.includes('30');
+    });
+  }
+
+  // 7. Price Sorting
+  if (priceSortAsc) {
+    list.sort((a,b) => (a.minimum_order || 100) - (b.minimum_order || 100));
+  }
+
+  renderTopChains(list);
+  renderRestaurants(list);
+}
+
+document.addEventListener('DOMContentLoaded', initMobileApp);
+</script>
+  <script src="/embed/sadahaq-reels.js" defer></script>
+  <script src="/embed/sadahaq-voice.js" defer></script>
+
+<!-- SWIGGY LOCATION SELECTOR MODAL -->
+<div class="loc-modal-overlay" id="locationModalOverlay" onclick="closeLocationModal(event)">
+  <div class="loc-modal-box" onclick="event.stopPropagation()">
+    <div class="loc-modal-header">
+      <div>
+        <div class="loc-modal-title">Select Delivery Location</div>
+        <div class="loc-modal-sub">Choose your city or district in Haryana</div>
+      </div>
+      <button class="loc-close-btn" onclick="closeLocationModal()">✕</button>
+    </div>
+
+    <div class="loc-search-box">
+      <span>🔍</span>
+      <input type="text" id="locSearchInput" placeholder="Search city or district (e.g. Rohtak, Gurugram)..." oninput="filterLocationList(this.value)">
+    </div>
+
+    <div class="loc-modal-body">
+      <!-- Quick All Haryana Option -->
+      <div class="loc-all-haryana" onclick="selectDistrict('All Haryana')">
+        <div class="loc-all-left">
+          <span class="loc-all-star">⭐</span>
+          <div class="loc-all-text">
+            <strong>All Haryana</strong>
+            <span>Browse restaurants across all 23 districts</span>
+          </div>
+        </div>
+        <span class="loc-count-pill" id="modalAllCount">1,323</span>
+      </div>
+
+      <div class="loc-grid-title">Popular Haryana Districts</div>
+      <div class="loc-districts-grid" id="modalDistrictsGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- SWIGGY FLOATING BOTTOM CART BAR -->
+<div class="swiggy-bottom-cart-bar" id="swiggyCartBar">
+  <div class="cart-bar-inner" onclick="switchView('view-cart')">
+    <div class="cart-bar-info">
+      <span class="cart-bar-count" id="cartBarCountText">0 ITEMS | ₹0</span>
+      <span class="cart-bar-sub">🎉 0% Platform Fee • Direct Restaurant Price</span>
+    </div>
+    <div class="cart-bar-btn">
+      <span>VIEW CART</span>
+      <span>➔</span>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
