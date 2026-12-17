@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#311042"/>
+      <stop offset="50%" stop-color="#581C87"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="320" rx="24" fill="url(#bg5)"/>
+  <circle cx="1100" cy="60" r="160" fill="rgba(255,255,255,0.08)"/>
+  <circle cx="100" cy="280" r="140" fill="rgba(255,255,255,0.06)"/>
+  <text x="60" y="95" font-size="52">🏛️📜</text>
+  <text x="1030" y="95" font-size="52">⚖️🇮🇳</text>
+  <rect x="300" y="28" width="600" height="38" rx="19" fill="rgba(0,0,0,0.28)" stroke="#FBBF24" stroke-width="1.5"/>
+  <text x="600" y="53" text-anchor="middle" fill="#FBBF24" font-family="Inter, Noto Sans Devanagari, sans-serif" font-size="17" font-weight="800">🏛️ OFFICIAL GATEWAY • sarkarharyana.sadahaq.online</text>
+  <text x="600" y="130" text-anchor="middle" fill="#FFFFFF" font-family="Poppins, Inter, Noto Sans Devanagari, sans-serif" font-size="38" font-weight="900">Sarkar Haryana Portal — All Government & Statutory Services</text>
+  <text x="600" y="182" text-anchor="middle" fill="rgba(255,255,255,0.92)" font-family="Inter, Noto Sans Devanagari, sans-serif" font-size="21" font-weight="600">41+ State Departments • 22 District DC Portals • Online RTI, CM Window & Jamabandi</text>
+  
+        <g transform="translate(60, 235)">
+          <rect width="250" height="44" rx="22" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
+          <text x="125" y="28" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Noto Sans Devanagari, sans-serif" font-size="18" font-weight="800">🏛️ Online RTI</text>
+        </g>
+        <g transform="translate(330, 235)">
+          <rect width="250" height="44" rx="22" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
+          <text x="125" y="28" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Noto Sans Devanagari, sans-serif" font-size="18" font-weight="800">🌾 Jamabandi Land</text>
+        </g>
+        <g transform="translate(600, 235)">
+          <rect width="250" height="44" rx="22" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
+          <text x="125" y="28" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Noto Sans Devanagari, sans-serif" font-size="18" font-weight="800">📢 CM Window</text>
+        </g>
+        <g transform="translate(870, 235)">
+          <rect width="250" height="44" rx="22" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
+          <text x="125" y="28" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Noto Sans Devanagari, sans-serif" font-size="18" font-weight="800">🏢 41+ Govt Depts</text>
+        </g>
+</svg>

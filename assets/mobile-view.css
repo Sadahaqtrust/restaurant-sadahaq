@@ -1,0 +1,110 @@
+/* =========================================================================
+   SadaHaq.online — Mandatory Mobile Viewport Engine (Mobile Browser on Desktop)
+   Theme Palette Compliance: Warm Cream (#FFF8F0/#FFFDF9), Warm Brown (#2C1810), Gold (#D4AF37)
+   Standard Mobile Browser Viewport Width: 412px (Standard Android / Pixel / Galaxy)
+   ========================================================================= */
+
+:root {
+  --sh-mobile-max-w: 412px;
+  --sh-btn-w: 76px !important;
+  --sh-btn-h: 32px !important;
+}
+
+/* Force mobile container on desktop screens wider than standard mobile viewport (412px) */
+@media (min-width: 413px) {
+  html {
+    background-color: #2C1810 !important;
+    min-height: 100vh !important;
+    overflow-x: hidden !important;
+  }
+
+  body {
+    max-width: var(--sh-mobile-max-w) !important;
+    width: 100% !important;
+    min-height: 100vh !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    position: relative !important;
+    box-shadow: 0 0 50px rgba(44, 24, 16, 0.7), 0 0 0 1px #D4AF37 !important;
+    background-color: #FFFDF9 !important;
+    overflow-x: hidden !important;
+  }
+
+  /* Header & Sticky Elements */
+  header,
+  header.sticky,
+  .sticky {
+    max-width: var(--sh-mobile-max-w) !important;
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    left: 0 !important;
+    right: 0 !important;
+  }
+
+  /* Fixed accents, banners, ribbons, bottom bars */
+  .fixed,
+  [class*="fixed"] {
+    max-width: var(--sh-mobile-max-w);
+    left: 0 !important;
+    right: 0 !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  /* Fullscreen modals and backdrops */
+  #authModal,
+  #fullscreenReelModal,
+  [id*="Modal"],
+  [id*="modal"],
+  .modal,
+  .modal-backdrop {
+    max-width: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    margin: 0 !important;
+  }
+
+  #authModal > div,
+  #fullscreenReelModal > div,
+  [id*="Modal"] > div,
+  [id*="modal"] > div {
+    max-width: var(--sh-mobile-max-w) !important;
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  /* Header buttons forced to mobile dimensions */
+  .sh-header-btn {
+    width: 76px !important;
+    min-width: 76px !important;
+    max-width: 76px !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+    font-size: 11px !important;
+    padding: 0 4px !important;
+  }
+}
+
+/* Ensure mobile screens (<= 412px) fill the screen cleanly */
+@media (max-width: 412px) {
+  body {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+  }
+  .sh-header-btn {
+    width: 76px !important;
+    min-width: 76px !important;
+    max-width: 76px !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+    font-size: 11px !important;
+  }
+}

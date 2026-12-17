@@ -1,0 +1,12 @@
+{
+  "hosting": {
+    "site": "restaurant-sadahaq",
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "README.md"
+    ]
+  }
+}
