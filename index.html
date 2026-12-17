@@ -2211,13 +2211,15 @@ function renderRestaurants(list) {
     const vegBadge = r.is_pure_veg ? '<span style="color:var(--veg);font-weight:800;font-size:11px">🌱 Pure Veg • </span>' : '';
     const ratingVal = (r.rating || 4.2).toFixed(1);
     const loc = r.locality || r.district || 'Rohtak';
+    const isDedicated = r.id === 18941635 || (r.name && r.name.toLowerCase().includes('pizza wings'));
+    const offerBadge = isDedicated ? 'pizzawings.sadahaq.org ↗' : 'DIRECT';
     return `
       <div class="m-res-card" onclick="openMobileMenu(${r.id})">
         <div class="m-res-img">
           <img src="${r.cover_image}" alt="${r.name}" loading="lazy">
           <div class="m-res-offer">
             <span>0% PLATFORM COMMISSION</span>
-            <span class="offer-tag-pill">DIRECT</span>
+            <span class="offer-tag-pill">${offerBadge}</span>
           </div>
         </div>
         <div class="m-res-content">
@@ -2241,6 +2243,13 @@ function renderRestaurants(list) {
 async function openMobileMenu(resId) {
   const r = RESTAURANTS.find(item => item.id === resId);
   if (!r) return;
+
+  // Dedicated online shop subdomain flow (opens in new tab)
+  if (resId === 18941635 || (r.name && r.name.toLowerCase().includes('pizza wings'))) {
+    window.open('https://pizzawings.sadahaq.org', '_blank');
+    return;
+  }
+
   activeResId = resId;
 
   // Basic Details
@@ -2488,14 +2497,14 @@ function updateGlobalCartCounters() {
   const el = document.getElementById('cartCountHeader');
   if (el) el.textContent = count;
   
-  const tabEl = document.getElementById('cartCountTab');
+  const tabEl = document.getElementById('tabCartCount') || document.getElementById('cartCountTab');
   if (tabEl) tabEl.textContent = count;
 
   // Swiggy Floating Bottom Cart Bar
   const bar = document.getElementById('swiggyCartBar');
   const barText = document.getElementById('cartBarCountText');
   if (bar) {
-    if (count > 0 && currentView === 'view-explore' || currentView === 'view-restaurant-menu') {
+    if (count > 0 && (currentView === 'view-explore' || currentView === 'view-restaurant-menu')) {
       bar.classList.add('visible');
       if (barText) barText.textContent = `${count} ITEM${count > 1 ? 'S' : ''} | ₹${total.toFixed(0)}`;
     } else {

@@ -90,5 +90,317 @@
     "current_status": "placed",
     "stage": 1,
     "status_text": "Order Placed & Acknowledged by Kitchen"
+  },
+  "ORD_1797435942": {
+    "restaurant_id": 101,
+    "restaurant_name": "Gulab Sweets & Restaurant",
+    "customer_name": "Aman Sharma",
+    "customer_phone": "+91 9876500001",
+    "delivery_address": "Sector 14, Rohtak",
+    "items": [
+      {
+        "dishId": 1,
+        "name": "Special Thali",
+        "price": 180,
+        "qty": 1
+      }
+    ],
+    "payment_method": "COD",
+    "order_id": "ORD_1797435942",
+    "status": "Confirmed",
+    "saathi_broadcast": {
+      "lead_id": "3c1640a7-840c-4362-9dda-5e5762f92923",
+      "status": "BROADCAST",
+      "fare": 30.0,
+      "notified_partners": [
+        {
+          "saathi_id": "11111111-1111-1111-1111-111111111111",
+          "name": "Ravi Kumar",
+          "phone": "9876543210"
+        },
+        {
+          "saathi_id": "22222222-2222-2222-2222-222222222222",
+          "name": "Amit Singh",
+          "phone": "9876543211"
+        },
+        {
+          "saathi_id": "33333333-3333-3333-3333-333333333333",
+          "name": "Suresh Yadav",
+          "phone": "9876543212"
+        },
+        {
+          "saathi_id": "44444444-4444-4444-4444-444444444444",
+          "name": "Priya Sharma",
+          "phone": "9876543213"
+        },
+        {
+          "saathi_id": "55555555-5555-5555-5555-555555555555",
+          "name": "Deepak Verma",
+          "phone": "9876543214"
+        }
+      ],
+      "channels": [
+        "saathi:broadcast",
+        "broadcast:zone:rohtak"
+      ]
+    }
+  },
+  "ORD-ROH-678508": {
+    "order_id": "ORD-ROH-678508",
+    "restaurant_id": 18941635,
+    "restaurant_name": "Pizza Wings",
+    "items": [
+      {
+        "dish_id": 684,
+        "name": "Onion Pizza 7 Inch",
+        "price": 131.0,
+        "quantity": 2
+      },
+      {
+        "dish_id": 685,
+        "name": "Veg Burger",
+        "price": 89.0,
+        "quantity": 1
+      }
+    ],
+    "item_count": 2,
+    "customer": {
+      "name": "Deepak Sharma",
+      "phone": "+91 9812345678",
+      "address": "House No 45, Model Town, Rohtak, Haryana",
+      "instructions": ""
+    },
+    "payment": {
+      "method": "UPI",
+      "status": "PAID"
+    },
+    "pricing": {
+      "subtotal": 220.0,
+      "delivery_fee": 30.0,
+      "platform_fee": 5.0,
+      "gst": 11.0,
+      "total": 266.0
+    },
+    "delivery_partner": {
+      "name": "Amit Kumar",
+      "phone": "+91 98123 45678",
+      "vehicle": "Hero Splendor (HR-12-AB-4021)",
+      "network": "saathi.sadahaq.org",
+      "network_lead_id": "9d838990-3458-41c3-92ae-838db0453edd"
+    },
+    "saathi_broadcast": {
+      "lead_id": "9d838990-3458-41c3-92ae-838db0453edd",
+      "status": "BROADCAST",
+      "fare": 30.0,
+      "notified_partners": [
+        {
+          "saathi_id": "11111111-1111-1111-1111-111111111111",
+          "name": "Ravi Kumar",
+          "phone": "9876543210"
+        },
+        {
+          "saathi_id": "22222222-2222-2222-2222-222222222222",
+          "name": "Amit Singh",
+          "phone": "9876543211"
+        },
+        {
+          "saathi_id": "33333333-3333-3333-3333-333333333333",
+          "name": "Suresh Yadav",
+          "phone": "9876543212"
+        },
+        {
+          "saathi_id": "44444444-4444-4444-4444-444444444444",
+          "name": "Priya Sharma",
+          "phone": "9876543213"
+        },
+        {
+          "saathi_id": "55555555-5555-5555-5555-555555555555",
+          "name": "Deepak Verma",
+          "phone": "9876543214"
+        }
+      ],
+      "channels": [
+        "saathi:broadcast",
+        "broadcast:zone:rohtak"
+      ]
+    },
+    "timestamp": 1797479678.532607,
+    "created_at": "2026-12-17T03:54:38Z",
+    "estimated_delivery_mins": 30,
+    "current_status": "preparing",
+    "stage": 2,
+    "status_text": "Kitchen is preparing your fresh Pizzas"
+  },
+  "ORD-ROH-893389": {
+    "order_id": "ORD-ROH-893389",
+    "restaurant_id": 18941635,
+    "restaurant_name": "Pizza Wings",
+    "items": [
+      {
+        "dish_id": 684,
+        "name": "Onion Pizza 7 Inch",
+        "price": 131.0,
+        "quantity": 1
+      },
+      {
+        "dish_id": 690,
+        "name": "Garlic Breadsticks",
+        "price": 99.0,
+        "quantity": 2
+      }
+    ],
+    "item_count": 2,
+    "customer": {
+      "name": "Rohit Verma",
+      "phone": "+91 9876543210",
+      "address": "Flat 302, Green Valley Apartments, Sheela Bypass, Rohtak",
+      "instructions": ""
+    },
+    "payment": {
+      "method": "COD",
+      "status": "PENDING_COD"
+    },
+    "pricing": {
+      "subtotal": 230.0,
+      "delivery_fee": 30.0,
+      "platform_fee": 5.0,
+      "gst": 11.5,
+      "total": 276.5
+    },
+    "delivery_partner": {
+      "name": "Amit Kumar",
+      "phone": "+91 98123 45678",
+      "vehicle": "Hero Splendor (HR-12-AB-4021)",
+      "network": "saathi.sadahaq.org",
+      "network_lead_id": "12865b6c-e19e-4559-b837-e828f2ecd3ea"
+    },
+    "saathi_broadcast": {
+      "lead_id": "12865b6c-e19e-4559-b837-e828f2ecd3ea",
+      "status": "BROADCAST",
+      "fare": 30.0,
+      "notified_partners": [
+        {
+          "saathi_id": "11111111-1111-1111-1111-111111111111",
+          "name": "Ravi Kumar",
+          "phone": "9876543210"
+        },
+        {
+          "saathi_id": "22222222-2222-2222-2222-222222222222",
+          "name": "Amit Singh",
+          "phone": "9876543211"
+        },
+        {
+          "saathi_id": "33333333-3333-3333-3333-333333333333",
+          "name": "Suresh Yadav",
+          "phone": "9876543212"
+        },
+        {
+          "saathi_id": "44444444-4444-4444-4444-444444444444",
+          "name": "Priya Sharma",
+          "phone": "9876543213"
+        },
+        {
+          "saathi_id": "55555555-5555-5555-5555-555555555555",
+          "name": "Deepak Verma",
+          "phone": "9876543214"
+        }
+      ],
+      "channels": [
+        "saathi:broadcast",
+        "broadcast:zone:rohtak"
+      ]
+    },
+    "timestamp": 1797479893.4100163,
+    "created_at": "2026-12-17T03:58:13Z",
+    "estimated_delivery_mins": 30,
+    "current_status": "preparing",
+    "stage": 2,
+    "status_text": "Kitchen is preparing your fresh Pizzas"
+  },
+  "ORD-ROH-959045": {
+    "order_id": "ORD-ROH-959045",
+    "restaurant_id": 18941635,
+    "restaurant_name": "Pizza Wings",
+    "items": [
+      {
+        "dish_id": 684,
+        "name": "Onion Pizza 7 Inch",
+        "price": 131,
+        "quantity": 1
+      },
+      {
+        "dish_id": 686,
+        "name": "Sweet Corn Pizza 7 Inch",
+        "price": 139,
+        "quantity": 1
+      }
+    ],
+    "item_count": 2,
+    "customer": {
+      "name": "Vikas Ahlawat",
+      "phone": "+91 9812054321",
+      "address": "House No 120, Sector 14, Rohtak, Haryana",
+      "instructions": ""
+    },
+    "payment": {
+      "method": "COD",
+      "status": "PENDING_COD"
+    },
+    "pricing": {
+      "subtotal": 270.0,
+      "delivery_fee": 30.0,
+      "platform_fee": 5.0,
+      "gst": 13.5,
+      "total": 318.5
+    },
+    "delivery_partner": {
+      "name": "Amit Kumar",
+      "phone": "+91 98123 45678",
+      "vehicle": "Hero Splendor (HR-12-AB-4021)",
+      "network": "saathi.sadahaq.org",
+      "network_lead_id": "6ae7ae46-5ac3-41bc-a5b4-cd2278802797"
+    },
+    "saathi_broadcast": {
+      "lead_id": "6ae7ae46-5ac3-41bc-a5b4-cd2278802797",
+      "status": "BROADCAST",
+      "fare": 30.0,
+      "notified_partners": [
+        {
+          "saathi_id": "11111111-1111-1111-1111-111111111111",
+          "name": "Ravi Kumar",
+          "phone": "9876543210"
+        },
+        {
+          "saathi_id": "22222222-2222-2222-2222-222222222222",
+          "name": "Amit Singh",
+          "phone": "9876543211"
+        },
+        {
+          "saathi_id": "33333333-3333-3333-3333-333333333333",
+          "name": "Suresh Yadav",
+          "phone": "9876543212"
+        },
+        {
+          "saathi_id": "44444444-4444-4444-4444-444444444444",
+          "name": "Priya Sharma",
+          "phone": "9876543213"
+        },
+        {
+          "saathi_id": "55555555-5555-5555-5555-555555555555",
+          "name": "Deepak Verma",
+          "phone": "9876543214"
+        }
+      ],
+      "channels": [
+        "saathi:broadcast",
+        "broadcast:zone:rohtak"
+      ]
+    },
+    "timestamp": 1797479959.0661132,
+    "created_at": "2026-12-17T03:59:19Z",
+    "estimated_delivery_mins": 30,
+    "current_status": "placed",
+    "stage": 1,
+    "status_text": "Order Confirmed & Acknowledged by Kitchen"
   }
 }
