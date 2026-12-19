@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>SadaHaq Food - Authentic Rohtak Restaurants</title>
 <script src="/assets/i18n-engine.js"></script>
+<script src="/static/sadahaq-erp-frameworks.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -3038,7 +3039,7 @@ function renderCartView() {
   document.getElementById('billGrandTotal').textContent = `₹${grand.toFixed(2)}`;
 }
 
-function applyCartCoupon(code) {
+async function applyCartCoupon(code) {
   const input = document.getElementById('cartCouponInput');
   const promoCode = (code || (input ? input.value : '')).trim().toUpperCase();
   const feedback = document.getElementById('cartCouponFeedback');
@@ -3049,6 +3050,29 @@ function applyCartCoupon(code) {
 
   appliedCartCoupon = promoCode;
   if (input) input.value = promoCode;
+
+  // Real-time verification with ERP Microservices Promotion Engine
+  if (window.SadahaqErpFrameworks && window.SadahaqErpFrameworks.PromoEngine) {
+    try {
+      const items = Object.values(cart);
+      const sub = items.reduce((s, it) => s + (it.price * it.qty), 0);
+      const isDineIn = (currentDiningMode === 'DINE_IN');
+      const erpResult = await window.SadahaqErpFrameworks.PromoEngine.applyPromotion(
+        'restaurant',
+        activeResId || 18937206,
+        sub,
+        promoCode,
+        isDineIn ? 'DINE_IN' : 'DELIVERY'
+      );
+      if (erpResult && erpResult.applied) {
+        currentOrderCalculation.discount = erpResult.discount;
+        currentOrderCalculation.coupon = promoCode;
+      }
+    } catch (e) {
+      console.warn("ERP PromoEngine fallback:", e);
+    }
+  }
+
   renderCartView();
 
   if (feedback) {
@@ -3976,6 +4000,20 @@ async function saveOwnerBizConfig() {
     });
   } catch (err) {
     console.warn("API seller-profile update failed, saved locally:", err);
+  }
+
+  // Persist directly to ERP Microservice Frameworks for cross-app reuse
+  if (window.SadahaqErpFrameworks) {
+    try {
+      await Promise.allSettled([
+        window.SadahaqErpFrameworks.PromoEngine.configurePromotions('restaurant', r.id, promotions),
+        window.SadahaqErpFrameworks.PaymentEngine.configurePaymentMethods('restaurant', r.id, payment_methods),
+        window.SadahaqErpFrameworks.InvoiceEngine.configureInvoiceTemplate('restaurant', r.id, invoice_template),
+        window.SadahaqErpFrameworks.OperationsEngine.configureOperations('restaurant', r.id, payload.offline_config)
+      ]);
+    } catch(err) {
+      console.warn("ERP Microservices framework sync warning:", err);
+    }
   }
 
   alert(`Business configurations, promotions, payment gateways, and GST invoice template saved and published for ${r.name}!`);

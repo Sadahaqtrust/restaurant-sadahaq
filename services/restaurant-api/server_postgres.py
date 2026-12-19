@@ -27,6 +27,12 @@ from psycopg2 import pool
 from psycopg2.extras import RealDictCursor
 import redis
 
+try:
+    import erp_frameworks as ef
+except Exception:
+    sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+    import erp_frameworks as ef
+
 PORT = 8095
 DATA_DIR = Path("/var/www/restaurant.sadahaq.org/data")
 DATA_DIR.mkdir(parents=True, exist_ok=True)
@@ -397,6 +403,35 @@ class RestaurantAPIHandler(BaseHTTPRequestHandler):
                 })
             finally:
                 pg_pool.putconn(conn)
+            return
+
+        # ERP Microservices Framework GET Endpoints (Shared across 300+ SadaHaq Apps)
+        if path == "/v1/erp/frameworks/catalog":
+            self._send_json(ef.get_frameworks_catalog())
+            return
+
+        if path == "/v1/erp/promotions":
+            app_id = query.get("app_id", ["food"])[0].strip()
+            merchant_id = query.get("merchant_id", ["18937206"])[0].strip()
+            self._send_json(ef.SadahaqPromotionEngine.get_promotions(app_id, merchant_id))
+            return
+
+        if path == "/v1/erp/payments/methods":
+            app_id = query.get("app_id", ["food"])[0].strip()
+            merchant_id = query.get("merchant_id", ["18937206"])[0].strip()
+            self._send_json(ef.SadahaqPaymentEngine.get_payment_methods(app_id, merchant_id))
+            return
+
+        if path == "/v1/erp/invoices/template":
+            app_id = query.get("app_id", ["food"])[0].strip()
+            merchant_id = query.get("merchant_id", ["18937206"])[0].strip()
+            self._send_json(ef.SadahaqInvoiceEngine.get_invoice_template(app_id, merchant_id))
+            return
+
+        if path == "/v1/erp/operations/status":
+            app_id = query.get("app_id", ["food"])[0].strip()
+            merchant_id = query.get("merchant_id", ["18937206"])[0].strip()
+            self._send_json(ef.SadahaqOperationsEngine.get_operations_status(app_id, merchant_id))
             return
 
         if path == "/districts":
@@ -1098,6 +1133,74 @@ class RestaurantAPIHandler(BaseHTTPRequestHandler):
             fbo_configs[rid_str] = payload
             with open(FBO_CONFIG_FILE, "w") as f: json.dump(fbo_configs, f)
             self._send_json({"status": "success", "restaurant_id": int(rid_str), "config": payload})
+            return
+
+        # ERP Microservices Framework POST Endpoints (Shared across 300+ SadaHaq Apps)
+        if path == "/v1/erp/promotions/apply":
+            app_id = payload.get("app_id", "food")
+            merchant_id = str(payload.get("merchant_id", "18937206"))
+            subtotal = float(payload.get("subtotal", 0.0))
+            code = payload.get("promo_code", "")
+            dining_mode = payload.get("dining_mode", "DELIVERY")
+            delivery_fee = float(payload.get("delivery_fee", 35.0))
+            packaging_fee = float(payload.get("packaging_fee", 15.0))
+            res = ef.SadahaqPromotionEngine.apply_promotion(app_id, merchant_id, subtotal, code, dining_mode, delivery_fee, packaging_fee)
+            status_code = 200 if res.get("valid") else 400
+            self._send_json(res, status=status_code)
+            return
+
+        if path == "/v1/erp/promotions/configure":
+            app_id = payload.get("app_id", "food")
+            merchant_id = str(payload.get("merchant_id", "18937206"))
+            res = ef.SadahaqPromotionEngine.configure_promotions(app_id, merchant_id, payload.get("promotions", payload))
+            self._send_json(res)
+            return
+
+        if path == "/v1/erp/payments/generate-upi-intent":
+            merchant_id = str(payload.get("merchant_id", "18937206"))
+            vpa = payload.get("vpa", "gulab.rohtak@upi")
+            payee_name = payload.get("payee_name", "Merchant")
+            amount = float(payload.get("amount", 0.0))
+            order_id = payload.get("order_id", f"ORD-{int(time.time())}")
+            note = payload.get("note", "Direct Merchant Order Payment")
+            res = ef.SadahaqPaymentEngine.generate_upi_intent(merchant_id, vpa, payee_name, amount, order_id, note)
+            self._send_json(res)
+            return
+
+        if path == "/v1/erp/payments/configure":
+            app_id = payload.get("app_id", "food")
+            merchant_id = str(payload.get("merchant_id", "18937206"))
+            res = ef.SadahaqPaymentEngine.configure_payment_methods(app_id, merchant_id, payload.get("payment_methods", payload))
+            self._send_json(res)
+            return
+
+        if path == "/v1/erp/invoices/generate":
+            app_id = payload.get("app_id", "food")
+            merchant_id = str(payload.get("merchant_id", "18937206"))
+            order_id = payload.get("order_id", f"ORD-{int(time.time())}")
+            items = payload.get("items", [])
+            cust_name = payload.get("customer_name", "Customer")
+            cust_phone = payload.get("customer_phone", "")
+            cust_addr = payload.get("customer_address", "")
+            discount = float(payload.get("discount_amount", 0.0))
+            packaging = float(payload.get("packaging_fee", 15.0))
+            delivery = float(payload.get("delivery_fee", 35.0))
+            res = ef.SadahaqInvoiceEngine.generate_gst_invoice(app_id, merchant_id, order_id, items, cust_name, cust_phone, cust_addr, discount, packaging, delivery)
+            self._send_json(res)
+            return
+
+        if path == "/v1/erp/invoices/configure":
+            app_id = payload.get("app_id", "food")
+            merchant_id = str(payload.get("merchant_id", "18937206"))
+            res = ef.SadahaqInvoiceEngine.configure_invoice_template(app_id, merchant_id, payload.get("template", payload))
+            self._send_json(res)
+            return
+
+        if path == "/v1/erp/operations/configure":
+            app_id = payload.get("app_id", "food")
+            merchant_id = str(payload.get("merchant_id", "18937206"))
+            res = ef.SadahaqOperationsEngine.configure_operations(app_id, merchant_id, payload.get("operations", payload))
+            self._send_json(res)
             return
 
         self._send_json({"status": "success", "received": payload})

@@ -402,5 +402,90 @@
     "current_status": "placed",
     "stage": 1,
     "status_text": "Order Confirmed & Acknowledged by Kitchen"
+  },
+  "ORD-ROH-730544": {
+    "order_id": "ORD-ROH-730544",
+    "restaurant_id": 18937206,
+    "restaurant_name": "Gulab Sweets and Restaurant",
+    "items": [
+      {
+        "resId": 18937206,
+        "resName": "Gulab Sweets and Restaurant",
+        "dishId": 1214,
+        "name": "Assorted Diwali Cookies Gift Pack",
+        "price": 570,
+        "qty": 1
+      }
+    ],
+    "item_count": 1,
+    "customer": {
+      "name": "Rohit Sharma",
+      "phone": "+91 9812045678",
+      "address": "Model Town, Rohtak, Haryana 124001",
+      "instructions": ""
+    },
+    "payment": {
+      "method": "UPI",
+      "status": "PAID"
+    },
+    "pricing": {
+      "subtotal": 570.0,
+      "delivery_fee": 30.0,
+      "platform_fee": 5.0,
+      "gst": 28.5,
+      "total": 633.5
+    },
+    "order_type": "DELIVERY",
+    "table_no": null,
+    "dining_notes": "",
+    "delivery_partner": {
+      "name": "Amit Kumar",
+      "phone": "+91 98123 45678",
+      "vehicle": "Hero Splendor (HR-12-AB-4021)",
+      "network": "saathi.sadahaq.org",
+      "network_lead_id": "d17e47d0-debf-4b06-bdca-8e0c41ed8ae9"
+    },
+    "saathi_broadcast": {
+      "lead_id": "d17e47d0-debf-4b06-bdca-8e0c41ed8ae9",
+      "status": "BROADCAST",
+      "fare": 30.0,
+      "notified_partners": [
+        {
+          "saathi_id": "11111111-1111-1111-1111-111111111111",
+          "name": "Ravi Kumar",
+          "phone": "9876543210"
+        },
+        {
+          "saathi_id": "22222222-2222-2222-2222-222222222222",
+          "name": "Amit Singh",
+          "phone": "9876543211"
+        },
+        {
+          "saathi_id": "33333333-3333-3333-3333-333333333333",
+          "name": "Suresh Yadav",
+          "phone": "9876543212"
+        },
+        {
+          "saathi_id": "44444444-4444-4444-4444-444444444444",
+          "name": "Priya Sharma",
+          "phone": "9876543213"
+        },
+        {
+          "saathi_id": "55555555-5555-5555-5555-555555555555",
+          "name": "Deepak Verma",
+          "phone": "9876543214"
+        }
+      ],
+      "channels": [
+        "saathi:broadcast",
+        "broadcast:zone:rohtak"
+      ]
+    },
+    "timestamp": 1797702730.6214223,
+    "created_at": "2026-12-19T17:52:10Z",
+    "estimated_delivery_mins": 30,
+    "current_status": "placed",
+    "stage": 1,
+    "status_text": "Order Confirmed & Acknowledged by Kitchen"
   }
 }
