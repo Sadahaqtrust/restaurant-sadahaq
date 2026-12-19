@@ -57,6 +57,64 @@
         "status": "vacant",
         "current_order_id": null
       }
+    ],
+    "18937206": [
+      {
+        "table_no": 1,
+        "capacity": 2,
+        "zone": "Main Hall",
+        "status": "reserved",
+        "current_order_id": null
+      },
+      {
+        "table_no": 2,
+        "capacity": 4,
+        "zone": "Main Hall",
+        "status": "vacant",
+        "current_order_id": null
+      },
+      {
+        "table_no": 3,
+        "capacity": 4,
+        "zone": "Main Hall",
+        "status": "occupied",
+        "current_order_id": "ORD-DINE-18937206-102"
+      },
+      {
+        "table_no": 4,
+        "capacity": 6,
+        "zone": "Family Lounge",
+        "status": "vacant",
+        "current_order_id": null
+      },
+      {
+        "table_no": 5,
+        "capacity": 6,
+        "zone": "Family Lounge",
+        "status": "reserved",
+        "current_order_id": null
+      },
+      {
+        "table_no": 6,
+        "capacity": 2,
+        "zone": "Window View",
+        "status": "vacant",
+        "current_order_id": null
+      },
+      {
+        "table_no": 7,
+        "capacity": 4,
+        "zone": "Terrace Garden",
+        "status": "vacant",
+        "current_order_id": null
+      },
+      {
+        "table_no": 8,
+        "capacity": 8,
+        "zone": "VIP Royal Suite",
+        "status": "vacant",
+        "current_order_id": null
+      }
     ]
   },
   "reservations": {
@@ -72,6 +130,20 @@
         "notes": "",
         "status": "CONFIRMED",
         "created_at": "2026-12-19T13:57:53Z"
+      }
+    ],
+    "18937206": [
+      {
+        "id": "RES-342029",
+        "guest_name": "Vijay",
+        "guest_phone": "+91 9812000000",
+        "table_no": 1,
+        "party_size": 2,
+        "date": "2026-12-20",
+        "time_slot": "19:30",
+        "notes": "",
+        "status": "CONFIRMED",
+        "created_at": "2026-12-19T14:59:02Z"
       }
     ]
   },

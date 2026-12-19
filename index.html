@@ -1342,6 +1342,39 @@ body {
     </div>
   </header>
 
+  <!-- TOP MARKETPLACE THEME SWITCHER & RESTAURANT MANAGEMENT RIBBON -->
+  <div class="top-marketplace-ribbon" style="background:#FFFDF9;border-bottom:1.5px solid #F0E3D3;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 2px 6px rgba(44,24,16,0.04);">
+    <!-- UI Brand Toggle: Swiggy vs Zomato vs SadaHaq Direct -->
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span style="font-size:11px;font-weight:800;color:#5C4033;text-transform:uppercase;letter-spacing:0.5px;">UI Mode:</span>
+      <button id="brandModeBtn_swiggy" onclick="setBrandMode('swiggy')" style="background:#FFF5EE;border:1.5px solid #FC8019;color:#FC8019;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:900;cursor:pointer;display:flex;align-items:center;gap:4px;transition:all 0.2s ease;">
+        <span>🟠</span><span>Swiggy UI</span>
+      </button>
+      <button id="brandModeBtn_zomato" onclick="setBrandMode('zomato')" style="background:#FFF0F1;border:1.5px solid #E23744;color:#E23744;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:900;cursor:pointer;display:flex;align-items:center;gap:4px;transition:all 0.2s ease;">
+        <span>🔴</span><span>Zomato UI</span>
+      </button>
+      <button id="brandModeBtn_sadahaq" onclick="setBrandMode('sadahaq')" style="background:#2C1810;border:1.5px solid #D4AF37;color:#D4AF37;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:900;cursor:pointer;display:flex;align-items:center;gap:4px;transition:all 0.2s ease;">
+        <span>🟤</span><span>SadaHaq Direct</span>
+      </button>
+    </div>
+
+    <!-- Restaurant Management / KDS & Dine-In QR Actions -->
+    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+      <button onclick="openDiningManagementModal()" style="background:#197D09;color:#FFF;border:none;padding:6px 14px;border-radius:8px;font-size:11px;font-weight:900;cursor:pointer;display:flex;align-items:center;gap:6px;box-shadow:0 2px 6px rgba(25,125,9,0.25);" title="Open Floor Tables, Kitchen Display System & Reservations">
+        <span>⚙️</span><span>Restaurant Manager & KDS</span>
+      </button>
+      <button onclick="changeDineInTable()" style="background:#FFF8F0;border:1px solid #D4AF37;color:#2C1810;padding:6px 12px;border-radius:8px;font-size:11px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:4px;" title="Set Active Dine-In Table">
+        <span>🍽️</span><span id="ribbonTableText">Dine-In Table: #1</span>
+      </button>
+      <button onclick="openTableReservationModal()" style="background:#FFF8F0;border:1px solid #D4AF37;color:#2C1810;padding:6px 12px;border-radius:8px;font-size:11px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:4px;" title="Book a Table at Rohtak Restaurants">
+        <span>📅</span><span>Book Table</span>
+      </button>
+      <a href="https://gulab.sadahaq.org" target="_blank" style="text-decoration:none;background:#FFFDF9;border:1px solid #C85A32;color:#C85A32;padding:6px 10px;border-radius:8px;font-size:11px;font-weight:800;display:flex;align-items:center;gap:4px;" title="Visit Gulab Sweets Dedicated Standalone Portal">
+        <span>🏪</span><span>Gulab Sweets Portal ➔</span>
+      </a>
+    </div>
+  </div>
+
   <!-- Step Progression Bar -->
   <div class="order-stepper-bar" id="stepperBar">
     <div class="stepper-header">
@@ -1896,6 +1929,41 @@ let cart = {};
 let currentView = 'view-explore';
 let activeResId = null;
 let selectedPayMethod = 'UPI';
+
+// Dynamic UI Brand Mode Switcher (Swiggy / Zomato / SadaHaq)
+function setBrandMode(mode) {
+  const root = document.documentElement;
+  localStorage.setItem('food_brand_mode', mode);
+  
+  const btnSwiggy = document.getElementById('brandModeBtn_swiggy');
+  const btnZomato = document.getElementById('brandModeBtn_zomato');
+  const btnSadahaq = document.getElementById('brandModeBtn_sadahaq');
+  
+  if (btnSwiggy) { btnSwiggy.style.background = '#FFF5EE'; btnSwiggy.style.color = '#FC8019'; }
+  if (btnZomato) { btnZomato.style.background = '#FFF0F1'; btnZomato.style.color = '#E23744'; }
+  if (btnSadahaq) { btnSadahaq.style.background = '#FFFDF9'; btnSadahaq.style.color = '#2C1810'; }
+  
+  if (mode === 'swiggy') {
+    root.style.setProperty('--primary', '#FC8019');
+    root.style.setProperty('--primary-dark', '#E26D0E');
+    root.style.setProperty('--primary-light', '#FFF5EE');
+    if (btnSwiggy) { btnSwiggy.style.background = '#FC8019'; btnSwiggy.style.color = '#FFF'; }
+    showToastNotification('Swiggy UI Mode Active (#FC8019)');
+  } else if (mode === 'zomato') {
+    root.style.setProperty('--primary', '#E23744');
+    root.style.setProperty('--primary-dark', '#CB202D');
+    root.style.setProperty('--primary-light', '#FFF0F1');
+    if (btnZomato) { btnZomato.style.background = '#E23744'; btnZomato.style.color = '#FFF'; }
+    showToastNotification('Zomato UI Mode Active (#E23744)');
+  } else {
+    root.style.setProperty('--primary', '#C85A32');
+    root.style.setProperty('--primary-dark', '#A7421E');
+    root.style.setProperty('--primary-light', '#FBF0EB');
+    if (btnSadahaq) { btnSadahaq.style.background = '#2C1810'; btnSadahaq.style.color = '#D4AF37'; }
+    showToastNotification('SadaHaq Direct Mode Active');
+  }
+}
+
 
 const FALLBACK_DISH = 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&q=80';
 
@@ -3094,6 +3162,8 @@ function setDiningMode(mode, tableNo) {
     if (btnDine) { btnDine.style.background = '#2C1810'; btnDine.style.color = '#FFFDF9'; }
     if (banner) banner.style.display = 'flex';
     if (tableText) tableText.textContent = `Dine-In Active: Table ${currentDineInTable}`;
+  const ribbonT = document.getElementById('ribbonTableText');
+  if (ribbonT) ribbonT.textContent = `Dine-In Table: #${currentDineInTable}`;
     showToastNotification(`🍽️ Dine-In Mode Active for Table #${currentDineInTable} (Zero Delivery Fee)`);
   } else {
     if (btnDel) { btnDel.style.background = '#2C1810'; btnDel.style.color = '#FFFDF9'; }
@@ -3171,7 +3241,8 @@ async function submitTableReservation() {
 }
 
 function openDiningManagementModal() {
-  const r = RESTAURANTS.find(item => item.id === activeResId) || RESTAURANTS[0];
+  const r = RESTAURANTS.find(item => item.id === activeResId) || RESTAURANTS.find(item => item.id === 18937206) || RESTAURANTS[0];
+  if (r && !activeResId) activeResId = r.id;
   const header = document.getElementById('mDiningResHeader');
   if (header && r) header.textContent = `${r.name} • Floor Layout, Table QR Ordering & Kitchen Display`;
   const modal = document.getElementById('mDiningManagementModal');
