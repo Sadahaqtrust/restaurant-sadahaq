@@ -1302,6 +1302,16 @@ body {
 
 </style>
   <script src="https://telemetry.sadahaq.org/tracker.js" async></script>
+
+<style>
+@media print {
+  body * { visibility: hidden !important; }
+  #mGstInvoiceModal, #mGstInvoiceModal * { visibility: visible !important; }
+  #mGstInvoiceModal { position: absolute !important; left: 0 !important; top: 0 !important; width: 100% !important; background: #fff !important; padding: 0 !important; }
+  .no-print { display: none !important; }
+}
+</style>
+
 </head>
 <body>
 
@@ -1634,9 +1644,27 @@ body {
       <input type="text" class="form-input" id="cookNotes" placeholder="e.g. Less spicy, extra onions">
     </div>
 
+    <!-- PROMOTIONS & DISCOUNTING FRAMEWORK -->
+    <div style="background:#FFFDF9;border:1.5px dashed #D4AF37;border-radius:10px;padding:12px;margin:12px 0;">
+      <div style="font-size:12px;font-weight:900;color:#2C1810;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span>🏷️</span><span>Promotions & Coupon Discounts</span>
+        </div>
+        <span id="activePromoBadge" style="font-size:10px;padding:2px 8px;border-radius:12px;background:#E5D5C5;color:#2C1810;font-weight:800;">Direct Savings</span>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <input type="text" id="cartCouponInput" placeholder="Enter coupon code" style="flex:1;padding:8px 10px;border-radius:6px;border:1px solid #D4AF37;font-size:12px;font-weight:800;text-transform:uppercase;">
+        <button type="button" onclick="applyCartCoupon()" style="background:#2C1810;color:#D4AF37;border:1px solid #D4AF37;border-radius:6px;padding:8px 14px;font-size:12px;font-weight:900;cursor:pointer;">Apply</button>
+      </div>
+      <div id="cartCouponFeedback" style="font-size:11px;margin-top:4px;font-weight:700;"></div>
+      <div id="cartAvailableCoupons" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;"></div>
+    </div>
+
     <div class="bill-card">
       <div class="bill-line"><span>Items Subtotal</span><span id="billSubtotal">₹0.00</span></div>
-      <div class="bill-line"><span>Delivery Fee</span><span>₹30.00</span></div>
+      <div class="bill-line" id="billDiscountRow" style="display:none;color:#197D09;font-weight:800;"><span>🏷️ Promo Discount (<span id="appliedCouponBadge"></span>)</span><span id="billDiscount">-₹0.00</span></div>
+      <div class="bill-line"><span>Delivery Fee</span><span id="billDeliveryFee">₹30.00</span></div>
+      <div class="bill-line"><span>Restaurant Packaging Charges</span><span id="billPackagingFee">₹15.00</span></div>
       <div class="bill-line"><span>Platform Convenience Fee</span><span>₹5.00</span></div>
       <div class="bill-line"><span>Govt Taxes & GST (5%)</span><span id="billGst">₹0.00</span></div>
       <div class="bill-line total"><span>Estimated Order Value</span><span id="billGrandTotal">₹0.00</span></div>
@@ -1683,31 +1711,45 @@ body {
   <section class="m-view" id="view-payment">
     <h3 style="font-size:16px;font-weight:800;margin-bottom:12px">Step 4: Select Preferred Payment</h3>
 
-    <div class="pay-option selected" onclick="selectPay(this, 'UPI')">
-      <span>⚡</span>
-      <div>
-        <div style="font-size:13px;font-weight:800">UPI (Google Pay / PhonePe / Paytm)</div>
-        <div style="font-size:11px;color:var(--muted)">Zero convenience charges</div>
+    <div id="paymentOptionsContainer">
+      <!-- Populated dynamically based on restaurant payment configs -->
+      <div class="pay-option selected" onclick="selectPay(this, 'UPI')">
+        <span>⚡</span>
+        <div>
+          <div style="font-size:13px;font-weight:800">UPI (Google Pay / PhonePe / Paytm / BHIM)</div>
+          <div style="font-size:11px;color:var(--muted)">Direct Merchant VPA: <span id="payUpiVpa">gulab.rohtak@upi</span></div>
+        </div>
       </div>
-    </div>
 
-    <div class="pay-option" onclick="selectPay(this, 'COD')">
-      <span>💵</span>
-      <div>
-        <div style="font-size:13px;font-weight:800">Cash on Delivery (COD)</div>
-        <div style="font-size:11px;color:var(--muted)">Pay at doorstep on food delivery</div>
+      <div class="pay-option" onclick="selectPay(this, 'COD')">
+        <span>💵</span>
+        <div>
+          <div style="font-size:13px;font-weight:800">Cash on Delivery (COD) / Pay at Restaurant</div>
+          <div style="font-size:11px;color:var(--muted)">Pay directly on food delivery or at counter</div>
+        </div>
+      </div>
+
+      <div class="pay-option" onclick="selectPay(this, 'CARD')">
+        <span>💳</span>
+        <div>
+          <div style="font-size:13px;font-weight:800">Credit / Debit Card & Netbanking</div>
+          <div style="font-size:11px;color:var(--muted)">Zero convenience fee direct merchant gateway</div>
+        </div>
       </div>
     </div>
 
     <div class="bill-card" style="margin-top:14px">
-      <div class="bill-line total"><span>Total Test Order Value</span><span id="payTotalAmount">₹0.00</span></div>
+      <div class="bill-line" id="payDiscountRow" style="display:none;color:#197D09;font-weight:800;">
+        <span>🏷️ Promo Discount Applied</span><span id="payDiscountAmount">-₹0.00</span>
+      </div>
+      <div class="bill-line total"><span>Total Order Payable</span><span id="payTotalAmount">₹0.00</span></div>
       <div style="font-size:11px;color:#92400E;margin-top:6px;font-weight:600">
-        ℹ️ Note: This is an interest preview order. No real payment is deducted.
+        ℹ️ Note: Direct restaurant order with zero middleman surcharge.
       </div>
     </div>
 
     <button class="btn-m-action" onclick="placeTestOrder()">
-      <span>📋 Record My Interest & Place Test Order</span>
+      <span>📋 Confirm & Place Order</span>
     </button>
     <button class="btn-m-secondary" onclick="switchView('view-address')">← Back to Address</button>
   </section>
@@ -1742,13 +1784,20 @@ body {
         </div>
       </div>
 
-      <div style="background:#FFFFFF;border-radius:12px;padding:12px;border:1px solid var(--border);font-size:12px;color:var(--slate);line-height:1.4">
+      <!-- Action: View & Print GST Tax Invoice -->
+      <div style="display:flex;gap:10px;margin-top:14px;">
+        <button class="btn-m-action" onclick="openGstInvoiceModal()" style="flex:1;background:#2C1810;color:#D4AF37;border:1.5px solid #D4AF37;padding:12px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:8px;">
+          <span>🧾</span><span>View & Print GST Tax Invoice</span>
+        </button>
+      </div>
+
+      <div style="background:#FFFFFF;border-radius:12px;padding:12px;border:1px solid var(--border);font-size:12px;color:var(--slate);line-height:1.4;margin-top:12px;">
         ✨ <strong>Live Delivery Status:</strong><br>
         Restaurant has acknowledged your order. Our local Saathi delivery partner will deliver hot food directly to your doorstep.
       </div>
     </div>
 
-    <button class="btn-m-action" onclick="switchView('view-explore')">
+    <button class="btn-m-action" onclick="switchView('view-explore')" style="margin-top:12px;">
       Explore More Local Restaurants
     </button>
   </section>
@@ -2377,7 +2426,6 @@ function renderRestaurants(list) {
 }
 
 // INLINE RESTAURANT MENU (NO POPUP!) WITH E-COMMERCE RULES 2025 DISCLOSURES
-async 
 function checkDirectRestaurantUrl(updateHistory) {
   const params = new URLSearchParams(window.location.search);
   const rId = params.get('r') || params.get('restaurant') || params.get('id');
@@ -2446,7 +2494,7 @@ function previewStoreStatus() {
   // Real-time preview helper
 }
 
-function openMobileMenu(resId, updateUrl = true) {
+async function openMobileMenu(resId, updateUrl = true) {
   if (updateUrl && window.history && window.history.pushState) {
     const currentParam = new URLSearchParams(window.location.search).get('r');
     if (currentParam != resId) {
@@ -2793,6 +2841,59 @@ function updateGlobalCartCounters() {
 }
 
 // STEP 2: CART VIEW
+
+// ==========================================
+// CART, PROMOTIONS, PAYMENT & GST TAX INVOICE
+// ==========================================
+let appliedCartCoupon = null;
+let lastConfirmedOrder = null;
+let currentOrderCalculation = {
+  subtotal: 0,
+  discount: 0,
+  delivery: 30.0,
+  packaging: 15.0,
+  platform: 5.0,
+  gst: 0,
+  grandTotal: 0
+};
+
+function getActiveRestaurantConfig() {
+  const items = Object.values(cart);
+  const rId = items.length > 0 ? items[0].resId : (activeResId || 18937206);
+  const r = RESTAURANTS.find(item => item.id === rId) || RESTAURANTS[0];
+  const stored = localStorage.getItem('fbo_config_' + r.id);
+  let config = {};
+  if (stored) {
+    try { config = JSON.parse(stored); } catch(e) {}
+  }
+  return {
+    restaurant: r,
+    promotions: config.promotions || {
+      welcome: { active: true, pct: 50, cap: 100, min: 199, code: 'WELCOME50' },
+      flat: { active: true, amt: 100, min: 499, code: 'FLAT100' },
+      free_del: { active: true, min: 299, code: 'FREEDEL' },
+      dine_in: { active: true, pct: 15, code: 'DINEIN15' },
+      custom: { code: 'ROHTAK20', val: 20, min: 300, cap: 120 }
+    },
+    payment_methods: config.payment_methods || {
+      upi: { active: true, vpa: (r.id === 18937206 ? 'gulab.rohtak@upi' : `${r.slug || 'order'}@upi`), name: r.name },
+      cod: { active: true },
+      card: { active: true },
+      split: { active: true }
+    },
+    invoice_template: config.invoice_template || {
+      legal_name: (r.ecommerce_compliance && r.ecommerce_compliance.legal_entity_name) || `${r.name} Food Services`,
+      gstin: (r.ecommerce_compliance && r.ecommerce_compliance.gstin) || '06AABCR1234F1Z5',
+      fssai: (r.ecommerce_compliance && r.ecommerce_compliance.fssai_lic_no) || '10821015000123',
+      cgst_pct: 2.5,
+      sgst_pct: 2.5,
+      packaging_fee: 15.0,
+      prefix: 'INV-ROH-',
+      footer: 'Thank you for ordering directly from our local Rohtak kitchen! Zero middleman commissions paid. Computer generated GST tax invoice.'
+    }
+  };
+}
+
 function renderCartView() {
   const items = Object.values(cart);
   const list = document.getElementById('cartItemsList');
@@ -2808,6 +2909,7 @@ function renderCartView() {
     document.getElementById('billSubtotal').textContent = '₹0.00';
     document.getElementById('billGst').textContent = '₹0.00';
     document.getElementById('billGrandTotal').textContent = '₹0.00';
+    appliedCartCoupon = null;
     return;
   }
 
@@ -2828,15 +2930,136 @@ function renderCartView() {
     </div>
   `).join('');
 
+  const biz = getActiveRestaurantConfig();
   const sub = items.reduce((s, it) => s + (it.price * it.qty), 0);
-  const delivery = 30.0;
+  const isDineIn = (currentDiningMode === 'DINE_IN');
+
+  // Available coupons pills rendering
+  const couponPills = [];
+  const promos = biz.promotions;
+  if (promos.welcome && promos.welcome.active) {
+    couponPills.push(`<span onclick="applyCartCoupon('WELCOME50')" style="background:#FFF8F0;border:1px solid #D4AF37;color:#2C1810;border-radius:14px;padding:3px 10px;font-size:11px;font-weight:800;cursor:pointer;">🏷️ WELCOME50 (${promos.welcome.pct}% OFF)</span>`);
+  }
+  if (promos.flat && promos.flat.active) {
+    couponPills.push(`<span onclick="applyCartCoupon('FLAT100')" style="background:#FFF8F0;border:1px solid #D4AF37;color:#2C1810;border-radius:14px;padding:3px 10px;font-size:11px;font-weight:800;cursor:pointer;">🏷️ FLAT100 (₹${promos.flat.amt} OFF)</span>`);
+  }
+  if (promos.free_del && promos.free_del.active && !isDineIn) {
+    couponPills.push(`<span onclick="applyCartCoupon('FREEDEL')" style="background:#FFF8F0;border:1px solid #D4AF37;color:#2C1810;border-radius:14px;padding:3px 10px;font-size:11px;font-weight:800;cursor:pointer;">🏷️ FREEDEL</span>`);
+  }
+  if (isDineIn && promos.dine_in && promos.dine_in.active) {
+    couponPills.push(`<span onclick="applyCartCoupon('DINEIN15')" style="background:#2C1810;border:1px solid #D4AF37;color:#D4AF37;border-radius:14px;padding:3px 10px;font-size:11px;font-weight:800;cursor:pointer;">🍽️ DINEIN15 (${promos.dine_in.pct}% OFF)</span>`);
+  }
+  if (promos.custom && promos.custom.code) {
+    couponPills.push(`<span onclick="applyCartCoupon('${promos.custom.code}')" style="background:#FFF8F0;border:1px solid #197D09;color:#197D09;border-radius:14px;padding:3px 10px;font-size:11px;font-weight:800;cursor:pointer;">✨ ${promos.custom.code}</span>`);
+  }
+
+  const couponsContainer = document.getElementById('cartAvailableCoupons');
+  if (couponsContainer) couponsContainer.innerHTML = couponPills.join('');
+
+  // Discount calculation
+  let discount = 0.0;
+  let delivery = isDineIn ? 0.0 : 30.0;
+  const packaging = isDineIn ? 0.0 : (biz.invoice_template.packaging_fee || 15.0);
   const platform = 5.0;
-  const gst = Math.round(sub * 0.05 * 100) / 100;
-  const grand = sub + delivery + platform + gst;
+
+  if (appliedCartCoupon) {
+    const code = appliedCartCoupon.toUpperCase();
+    if (code === 'WELCOME50' && promos.welcome) {
+      if (sub >= (promos.welcome.min || 199)) {
+        discount = Math.min((sub * (promos.welcome.pct || 50)) / 100.0, (promos.welcome.cap || 100));
+      } else {
+        appliedCartCoupon = null;
+        document.getElementById('cartCouponFeedback').textContent = `WELCOME50 requires minimum cart subtotal of ₹${promos.welcome.min}`;
+        document.getElementById('cartCouponFeedback').style.color = '#C85A32';
+      }
+    } else if (code === 'FLAT100' && promos.flat) {
+      if (sub >= (promos.flat.min || 499)) {
+        discount = (promos.flat.amt || 100.0);
+      } else {
+        appliedCartCoupon = null;
+        document.getElementById('cartCouponFeedback').textContent = `FLAT100 requires minimum cart subtotal of ₹${promos.flat.min}`;
+        document.getElementById('cartCouponFeedback').style.color = '#C85A32';
+      }
+    } else if (code === 'FREEDEL' && promos.free_del) {
+      delivery = 0.0;
+      discount = 30.0;
+    } else if (code === 'DINEIN15' && promos.dine_in) {
+      discount = (sub * (promos.dine_in.pct || 15)) / 100.0;
+    } else if (promos.custom && code === promos.custom.code.toUpperCase()) {
+      if (sub >= (promos.custom.min || 200)) {
+        discount = Math.min((sub * (promos.custom.val || 20)) / 100.0, (promos.custom.cap || 120));
+      }
+    }
+  }
+
+  // Auto Free Delivery above threshold
+  if (promos.free_del && promos.free_del.active && sub >= (promos.free_del.min || 299) && !isDineIn) {
+    delivery = 0.0;
+  }
+
+  const taxableSub = Math.max(0, sub - discount);
+  const gst = Math.round(taxableSub * 0.05 * 100) / 100;
+  const grand = taxableSub + delivery + packaging + platform + gst;
+
+  currentOrderCalculation = {
+    subtotal: sub,
+    discount: discount,
+    delivery: delivery,
+    packaging: packaging,
+    platform: platform,
+    gst: gst,
+    grandTotal: grand,
+    appliedCoupon: appliedCartCoupon
+  };
 
   document.getElementById('billSubtotal').textContent = `₹${sub.toFixed(2)}`;
+  const discRow = document.getElementById('billDiscountRow');
+  if (discRow) {
+    if (discount > 0) {
+      discRow.style.display = 'flex';
+      document.getElementById('appliedCouponBadge').textContent = appliedCartCoupon || 'PROMO';
+      document.getElementById('billDiscount').textContent = `−₹${discount.toFixed(2)}`;
+    } else {
+      discRow.style.display = 'none';
+    }
+  }
+
+  const elDeliv = document.getElementById('billDeliveryFee');
+  if (elDeliv) {
+    if (isDineIn) elDeliv.textContent = '₹0.00 (Dine-In)';
+    else if (delivery === 0.0) elDeliv.innerHTML = '<span style="text-decoration:line-through;color:#888;">₹30.00</span> <span style="color:#197D09;font-weight:900;">FREE</span>';
+    else elDeliv.textContent = '₹30.00';
+  }
+
+  const elPack = document.getElementById('billPackagingFee');
+  if (elPack) elPack.textContent = `₹${packaging.toFixed(2)}`;
+
   document.getElementById('billGst').textContent = `₹${gst.toFixed(2)}`;
   document.getElementById('billGrandTotal').textContent = `₹${grand.toFixed(2)}`;
+}
+
+function applyCartCoupon(code) {
+  const input = document.getElementById('cartCouponInput');
+  const promoCode = (code || (input ? input.value : '')).trim().toUpperCase();
+  const feedback = document.getElementById('cartCouponFeedback');
+  if (!promoCode) {
+    if (feedback) feedback.textContent = 'Please enter a coupon code!';
+    return;
+  }
+
+  appliedCartCoupon = promoCode;
+  if (input) input.value = promoCode;
+  renderCartView();
+
+  if (feedback) {
+    if (currentOrderCalculation.discount > 0) {
+      feedback.textContent = `✅ Coupon ${promoCode} applied successfully! You saved ₹${currentOrderCalculation.discount.toFixed(2)}`;
+      feedback.style.color = '#197D09';
+    } else if (appliedCartCoupon) {
+      feedback.textContent = `✅ Coupon ${promoCode} active!`;
+      feedback.style.color = '#197D09';
+    }
+  }
 }
 
 function proceedToAddress() {
@@ -2856,6 +3079,77 @@ function proceedToPayment() {
     alert("Please enter a valid Name, 10-digit Mobile Number, and Delivery Address!");
     return;
   }
+
+  const biz = getActiveRestaurantConfig();
+  const payMethods = biz.payment_methods;
+  const isDineIn = (currentDiningMode === 'DINE_IN');
+  const payContainer = document.getElementById('paymentOptionsContainer');
+
+  if (payContainer) {
+    const opts = [];
+    if (payMethods.upi && payMethods.upi.active) {
+      const vpa = payMethods.upi.vpa || 'gulab.rohtak@upi';
+      opts.push(`
+        <div class="pay-option ${selectedPayMethod === 'UPI' ? 'selected' : ''}" onclick="selectPay(this, 'UPI')">
+          <span>⚡</span>
+          <div>
+            <div style="font-size:13px;font-weight:800">Direct UPI (PhonePe / GPay / Paytm / BHIM)</div>
+            <div style="font-size:11px;color:var(--muted)">Merchant VPA: <strong style="color:#2C1810">${vpa}</strong></div>
+          </div>
+        </div>
+      `);
+    }
+    if (payMethods.cod && payMethods.cod.active) {
+      opts.push(`
+        <div class="pay-option ${selectedPayMethod === 'COD' ? 'selected' : ''}" onclick="selectPay(this, 'COD')">
+          <span>💵</span>
+          <div>
+            <div style="font-size:13px;font-weight:800">${isDineIn ? 'Pay at Counter / Cash' : 'Cash on Delivery (COD)'}</div>
+            <div style="font-size:11px;color:var(--muted)">${isDineIn ? 'Settle bill at physical cashier desk' : 'Pay in cash or UPI upon delivery'}</div>
+          </div>
+        </div>
+      `);
+    }
+    if (payMethods.card && payMethods.card.active) {
+      opts.push(`
+        <div class="pay-option ${selectedPayMethod === 'CARD' ? 'selected' : ''}" onclick="selectPay(this, 'CARD')">
+          <span>💳</span>
+          <div>
+            <div style="font-size:13px;font-weight:800">Credit / Debit Card & Netbanking</div>
+            <div style="font-size:11px;color:var(--muted)">Zero convenience fee direct merchant gateway</div>
+          </div>
+        </div>
+      `);
+    }
+    if (isDineIn && payMethods.split && payMethods.split.active) {
+      opts.push(`
+        <div class="pay-option ${selectedPayMethod === 'SPLIT' ? 'selected' : ''}" onclick="selectPay(this, 'SPLIT')">
+          <span>👥</span>
+          <div>
+            <div style="font-size:13px;font-weight:800">Split Bill with Dining Group</div>
+            <div style="font-size:11px;color:var(--muted)">Divide check equally across guests at Table #${currentDineInTable}</div>
+          </div>
+        </div>
+      `);
+    }
+    payContainer.innerHTML = opts.join('');
+  }
+
+  // Update payment amounts
+  const payTot = document.getElementById('payTotalAmount');
+  if (payTot) payTot.textContent = `₹${currentOrderCalculation.grandTotal.toFixed(2)}`;
+
+  const payDiscRow = document.getElementById('payDiscountRow');
+  const payDiscAmt = document.getElementById('payDiscountAmount');
+  if (payDiscRow && payDiscAmt) {
+    if (currentOrderCalculation.discount > 0) {
+      payDiscRow.style.display = 'flex';
+      payDiscAmt.textContent = `−₹${currentOrderCalculation.discount.toFixed(2)}`;
+    } else {
+      payDiscRow.style.display = 'none';
+    }
+  }
+
   switchView('view-payment');
 }
 
@@ -2866,10 +3160,8 @@ function selectPay(el, method) {
 }
 
 function renderPaymentTotal() {
-  const items = Object.values(cart);
-  const sub = items.reduce((s, it) => s + (it.price * it.qty), 0);
-  const grand = sub + 30.0 + 5.0 + (sub * 0.05);
-  document.getElementById('payTotalAmount').textContent = `₹${grand.toFixed(2)}`;
+  const payTot = document.getElementById('payTotalAmount');
+  if (payTot) payTot.textContent = `₹${currentOrderCalculation.grandTotal.toFixed(2)}`;
 }
 
 // STEP 4 -> 5: PLACE TEST ORDER & RECORD INTEREST
@@ -2880,6 +3172,8 @@ async function placeTestOrder() {
   const firstRes = items[0];
   const custDigits = document.getElementById('custPhone').value.replace(/\D/g, '').slice(0, 10);
   const isDineIn = (currentDiningMode === 'DINE_IN');
+  const biz = getActiveRestaurantConfig();
+
   const payload = {
     restaurant_id: firstRes.resId,
     restaurant_name: firstRes.resName,
@@ -2890,11 +3184,16 @@ async function placeTestOrder() {
     payment_method: selectedPayMethod,
     items: items,
     order_type: isDineIn ? "DINE_IN" : "DELIVERY",
-    table_no: isDineIn ? currentDineInTable : null
+    table_no: isDineIn ? currentDineInTable : null,
+    calculation: currentOrderCalculation,
+    promotions: {
+      applied_coupon: appliedCartCoupon,
+      discount_amount: currentOrderCalculation.discount
+    }
   };
 
   let orderId = "ORD-ROH-" + Math.floor(100000 + Math.random() * 900000);
-  let grandTotal = document.getElementById('payTotalAmount').textContent;
+  let grandTotal = `₹${currentOrderCalculation.grandTotal.toFixed(2)}`;
 
   try {
     const res = await fetch('/api/orders', {
@@ -2905,23 +3204,156 @@ async function placeTestOrder() {
     const data = await res.json();
     if (data.order) {
       orderId = data.order.order_id;
-      grandTotal = `₹${data.order.pricing.total.toFixed(2)}`;
+      if (data.order.pricing && data.order.pricing.total) {
+        grandTotal = `₹${data.order.pricing.total.toFixed(2)}`;
+      }
     }
   } catch(e) {
     console.warn("Backend save logged", e);
   }
 
-  // Populate Thank You & Coming Soon Details
+  // Populate Confirmed Details
   document.getElementById('finalOrderId').textContent = orderId;
   document.getElementById('finalResName').textContent = firstRes.resName;
   document.getElementById('finalAddress').textContent = payload.delivery_address;
   document.getElementById('finalTotal').textContent = grandTotal;
 
+  // Store last confirmed order for GST Tax Invoice generation
+  lastConfirmedOrder = {
+    order_id: orderId,
+    datetime: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' }),
+    customer: {
+      name: payload.customer_name,
+      phone: payload.customer_phone,
+      address: payload.delivery_address
+    },
+    restaurant: {
+      id: firstRes.resId,
+      name: firstRes.resName,
+      config: biz
+    },
+    items: items,
+    order_type: payload.order_type,
+    payment_method: selectedPayMethod,
+    calculation: currentOrderCalculation
+  };
+  localStorage.setItem('last_confirmed_order', JSON.stringify(lastConfirmedOrder));
+
   // Clear cart
   cart = {};
+  appliedCartCoupon = null;
   updateGlobalCartCounters();
   switchView('view-tracker');
 }
+
+// ==========================================
+// GST TAX INVOICE MODAL LOGIC
+// ==========================================
+function inrNumberToWords(num) {
+  const a = ['','One ','Two ','Three ','Four ','Five ','Six ','Seven ','Eight ','Nine ','Ten ','Eleven ','Twelve ','Thirteen ','Fourteen ','Fifteen ','Sixteen ','Seventeen ','Eighteen ','Nineteen '];
+  const b = ['', '', 'Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+  const n = Math.floor(num);
+  if (n === 0) return 'Rupees Zero Only';
+  function toWords(n) {
+    if (n < 20) return a[n];
+    if (n < 100) return b[Math.floor(n / 10)] + (n % 10 !== 0 ? ' ' + a[n % 10] : ' ');
+    if (n < 1000) return toWords(Math.floor(n / 100)) + 'Hundred ' + (n % 100 !== 0 ? 'and ' + toWords(n % 100) : '');
+    if (n < 100000) return toWords(Math.floor(n / 1000)) + 'Thousand ' + (n % 1000 !== 0 ? toWords(n % 1000) : '');
+    if (n < 10000000) return toWords(Math.floor(n / 100000)) + 'Lakh ' + (n % 100000 !== 0 ? toWords(n % 100000) : '');
+    return 'Large Amount ';
+  }
+  return 'Rupees ' + toWords(n).trim() + ' Only';
+}
+
+function openGstInvoiceModal() {
+  let order = lastConfirmedOrder;
+  if (!order) {
+    const raw = localStorage.getItem('last_confirmed_order');
+    if (raw) {
+      try { order = JSON.parse(raw); } catch(e) {}
+    }
+  }
+  if (!order) {
+    alert("No recent order found to generate tax invoice!");
+    return;
+  }
+
+  const r = order.restaurant;
+  const biz = r.config || getActiveRestaurantConfig();
+  const inv = biz.invoice_template || {};
+  const calc = order.calculation || {};
+
+  document.getElementById('invFboLegalName').textContent = inv.legal_name || r.name;
+  document.getElementById('invFboAddress').textContent = (r.ecommerce_compliance && r.ecommerce_compliance.registered_address) || 'Model Town, Rohtak, Haryana 124001';
+  document.getElementById('invFboGstin').textContent = inv.gstin || '06AABCR1234F1Z5';
+  document.getElementById('invFboFssai').textContent = inv.fssai || '10821015000123';
+  document.getElementById('invFboPhone').textContent = '+91 9355183000';
+  document.getElementById('invFboEmail').textContent = `care@${biz.restaurant.slug || 'gulab'}.sadahaq.org`;
+
+  document.getElementById('invNumber').textContent = (inv.prefix || 'INV-ROH-') + (order.order_id.replace('ORD-ROH-', ''));
+  document.getElementById('invDateTime').textContent = order.datetime || new Date().toLocaleString('en-IN');
+  document.getElementById('invOrderId').textContent = order.order_id;
+  document.getElementById('invOrderType').textContent = order.order_type === 'DINE_IN' ? 'In-Store Dining' : 'Doorstep Food Delivery';
+
+  document.getElementById('invCustName').textContent = order.customer.name || 'Valued Customer';
+  document.getElementById('invCustPhone').textContent = order.customer.phone || '+91 9812045678';
+  document.getElementById('invCustAddress').textContent = order.customer.address || 'Model Town, Rohtak';
+  document.getElementById('invPayMode').textContent = order.payment_method === 'UPI' ? 'Direct UPI (VPA Paid)' : (order.payment_method === 'COD' ? 'Cash on Delivery' : order.payment_method);
+
+  // Render Items Table
+  const tbody = document.getElementById('invItemsTableBody');
+  tbody.innerHTML = (order.items || []).map((it, idx) => `
+    <tr style="border-bottom:1px solid #E5D5C5;">
+      <td style="padding:8px;border:1px solid #E5D5C5;">${idx + 1}</td>
+      <td style="padding:8px;border:1px solid #E5D5C5;font-weight:700;">${it.name}</td>
+      <td style="padding:8px;border:1px solid #E5D5C5;text-align:center;color:#5C4033;">996331</td>
+      <td style="padding:8px;border:1px solid #E5D5C5;text-align:center;">${it.qty}</td>
+      <td style="padding:8px;border:1px solid #E5D5C5;text-align:right;">₹${it.price.toFixed(2)}</td>
+      <td style="padding:8px;border:1px solid #E5D5C5;text-align:right;font-weight:700;">₹${(it.price * it.qty).toFixed(2)}</td>
+    </tr>
+  `).join('');
+
+  const subtotal = calc.subtotal || 0;
+  const discount = calc.discount || 0;
+  const packaging = calc.packaging || 0;
+  const delivery = calc.delivery || 0;
+  const gst = calc.gst || (Math.round((subtotal - discount) * 0.05 * 100) / 100);
+  const halfGst = (gst / 2.0).toFixed(2);
+  const grand = calc.grandTotal || (subtotal - discount + packaging + delivery + gst + 5.0);
+
+  document.getElementById('invTaxableSub').textContent = `₹${subtotal.toFixed(2)}`;
+  const discRow = document.getElementById('invDiscountRow');
+  if (discRow) {
+    if (discount > 0) {
+      discRow.style.display = 'flex';
+      document.getElementById('invDiscountVal').textContent = `−₹${discount.toFixed(2)}`;
+    } else {
+      discRow.style.display = 'none';
+    }
+  }
+
+  document.getElementById('invPackagingVal').textContent = `₹${packaging.toFixed(2)}`;
+  document.getElementById('invDeliveryVal').textContent = delivery === 0 ? '₹0.00 (FREE)' : `₹${delivery.toFixed(2)}`;
+  document.getElementById('invCgstVal').textContent = `₹${halfGst}`;
+  document.getElementById('invSgstVal').textContent = `₹${halfGst}`;
+  document.getElementById('invGrandTotal').textContent = `₹${grand.toFixed(2)}`;
+  document.getElementById('invTotalInWords').textContent = inrNumberToWords(grand);
+
+  document.getElementById('invFooterTerms').innerHTML = `
+    <strong>Terms & Conditions:</strong><br>
+    ${inv.footer || 'Thank you for dining directly with us! Zero middleman commissions paid. Computer generated GST tax invoice.'}
+  `;
+  document.getElementById('invAuthSignatory').textContent = inv.legal_name || r.name;
+
+  const modal = document.getElementById('mGstInvoiceModal');
+  if (modal) modal.style.display = 'flex';
+}
+
+function closeGstInvoiceModal() {
+  const modal = document.getElementById('mGstInvoiceModal');
+  if (modal) modal.style.display = 'none';
+}
+
 
 // ==========================================
 // OPEN SOURCE CHAT & MESSAGING SERVICE
@@ -3147,7 +3579,8 @@ function applyAllFilters() {
 document.addEventListener('DOMContentLoaded', initMobileApp);
 </script>
   <script src="/embed/sadahaq-reels.js" defer></script>
-  <script src="/embed/sadahaq-voice.js" defer>
+  <script src="/embed/sadahaq-voice.js" defer></script>
+  <script>
 // ==========================================
 // END-TO-END RESTAURANT DINING & TABLE SYSTEM
 // ==========================================
@@ -3284,6 +3717,23 @@ function switchDiningTab(tab) {
   if (normTab === 'bizconfig') loadOwnerBizConfig();
 }
 
+
+function switchBizSubTab(subTab) {
+  const tabs = ['ops', 'promo', 'pay', 'invoice'];
+  tabs.forEach(t => {
+    const cap = t.charAt(0).toUpperCase() + t.slice(1);
+    const btn = document.getElementById('bizSubBtn' + cap);
+    const panel = document.getElementById('bizSubPanel' + cap);
+    if (t === subTab) {
+      if (panel) panel.style.display = 'block';
+      if (btn) { btn.style.background = '#2C1810'; btn.style.color = '#FFFDF9'; btn.style.border = 'none'; }
+    } else {
+      if (panel) panel.style.display = 'none';
+      if (btn) { btn.style.background = '#FFF8F0'; btn.style.color = '#2C1810'; btn.style.border = '1px solid #D4AF37'; }
+    }
+  });
+}
+
 function loadOwnerBizConfig() {
   const sel = document.getElementById('bizOwnerResSelect');
   if (sel && sel.options.length === 0) {
@@ -3296,7 +3746,14 @@ function loadOwnerBizConfig() {
   const slug = r.slug || `restaurant-${r.id}`;
   const ecom = r.ecommerce_compliance || {};
 
-  // Store status
+  // Load stored configs from localStorage or defaults
+  const storedRaw = localStorage.getItem('fbo_config_' + r.id);
+  let cfg = {};
+  if (storedRaw) {
+    try { cfg = JSON.parse(storedRaw); } catch(e) {}
+  }
+
+  // 1. Operations Panel
   const offlineRaw = localStorage.getItem('fbo_offline_' + r.id);
   let isOffline = false;
   let timings = r.timing || '10:00 AM – 11:00 PM (Mon–Sun)';
@@ -3326,7 +3783,7 @@ function loadOwnerBizConfig() {
   if (elNotice) elNotice.value = offlineNotice;
 
   const elPhone = document.getElementById('ownerBizPhone');
-  if (elPhone) elPhone.value = extract10Digits(ecom.support_phone || r.phone || '9255501010');
+  if (elPhone) elPhone.value = extract10Digits(ecom.support_phone || r.phone || '9355183000');
 
   const elSupEmail = document.getElementById('ownerBizSupportEmail');
   if (elSupEmail) elSupEmail.value = ecom.support_email || `care@${slug}.sadahaq.org`;
@@ -3348,6 +3805,54 @@ function loadOwnerBizConfig() {
     if (r.id === 18937206) elUrl.textContent = 'https://gulab.sadahaq.org/';
     else elUrl.textContent = `https://restaurants.sadahaq.org/?res=${slug}`;
   }
+
+  // 2. Promotions Panel
+  const promo = cfg.promotions || {};
+  const w = promo.welcome || { active: true, pct: 50, cap: 100, min: 199 };
+  if (document.getElementById('ownerBizPromoWelcome')) document.getElementById('ownerBizPromoWelcome').checked = w.active !== false;
+  if (document.getElementById('ownerBizWelcomePct')) document.getElementById('ownerBizWelcomePct').value = w.pct || 50;
+  if (document.getElementById('ownerBizWelcomeCap')) document.getElementById('ownerBizWelcomeCap').value = w.cap || 100;
+  if (document.getElementById('ownerBizWelcomeMin')) document.getElementById('ownerBizWelcomeMin').value = w.min || 199;
+
+  const fl = promo.flat || { active: true, amt: 100, min: 499 };
+  if (document.getElementById('ownerBizPromoFlat')) document.getElementById('ownerBizPromoFlat').checked = fl.active !== false;
+  if (document.getElementById('ownerBizFlatAmt')) document.getElementById('ownerBizFlatAmt').value = fl.amt || 100;
+  if (document.getElementById('ownerBizFlatMin')) document.getElementById('ownerBizFlatMin').value = fl.min || 499;
+
+  const fd = promo.free_del || { active: true, min: 299 };
+  if (document.getElementById('ownerBizPromoFreeDel')) document.getElementById('ownerBizPromoFreeDel').checked = fd.active !== false;
+  if (document.getElementById('ownerBizFreeDelMin')) document.getElementById('ownerBizFreeDelMin').value = fd.min || 299;
+
+  const di = promo.dine_in || { active: true, pct: 15 };
+  if (document.getElementById('ownerBizPromoDineIn')) document.getElementById('ownerBizPromoDineIn').checked = di.active !== false;
+  if (document.getElementById('ownerBizDineInPct')) document.getElementById('ownerBizDineInPct').value = di.pct || 15;
+
+  const cu = promo.custom || { code: 'ROHTAK20', val: 20, min: 300, cap: 120 };
+  if (document.getElementById('ownerBizCustomCode')) document.getElementById('ownerBizCustomCode').value = cu.code || 'ROHTAK20';
+  if (document.getElementById('ownerBizCustomVal')) document.getElementById('ownerBizCustomVal').value = cu.val || 20;
+  if (document.getElementById('ownerBizCustomMin')) document.getElementById('ownerBizCustomMin').value = cu.min || 300;
+  if (document.getElementById('ownerBizCustomCap')) document.getElementById('ownerBizCustomCap').value = cu.cap || 120;
+
+  // 3. Payment Methods Panel
+  const pay = cfg.payment_methods || {};
+  const upi = pay.upi || { active: true, vpa: (r.id === 18937206 ? 'gulab.rohtak@upi' : `${slug}@upi`), name: r.name };
+  if (document.getElementById('ownerBizPayUpi')) document.getElementById('ownerBizPayUpi').checked = upi.active !== false;
+  if (document.getElementById('ownerBizUpiVpa')) document.getElementById('ownerBizUpiVpa').value = upi.vpa;
+  if (document.getElementById('ownerBizUpiName')) document.getElementById('ownerBizUpiName').value = upi.name;
+
+  if (document.getElementById('ownerBizPayCod')) document.getElementById('ownerBizPayCod').checked = (pay.cod ? pay.cod.active !== false : true);
+  if (document.getElementById('ownerBizPayCard')) document.getElementById('ownerBizPayCard').checked = (pay.card ? pay.card.active !== false : true);
+  if (document.getElementById('ownerBizPaySplit')) document.getElementById('ownerBizPaySplit').checked = (pay.split ? pay.split.active !== false : true);
+
+  // 4. Invoice Template Panel
+  const inv = cfg.invoice_template || {};
+  if (document.getElementById('ownerBizInvGstin')) document.getElementById('ownerBizInvGstin').value = inv.gstin || ecom.gstin || '06AABCR1234F1Z5';
+  if (document.getElementById('ownerBizInvFssai')) document.getElementById('ownerBizInvFssai').value = inv.fssai || ecom.fssai_lic_no || '10821015000123';
+  if (document.getElementById('ownerBizInvCgst')) document.getElementById('ownerBizInvCgst').value = inv.cgst_pct || 2.5;
+  if (document.getElementById('ownerBizInvSgst')) document.getElementById('ownerBizInvSgst').value = inv.sgst_pct || 2.5;
+  if (document.getElementById('ownerBizInvPackaging')) document.getElementById('ownerBizInvPackaging').value = inv.packaging_fee || 15;
+  if (document.getElementById('ownerBizInvPrefix')) document.getElementById('ownerBizInvPrefix').value = inv.prefix || 'INV-ROH-';
+  if (document.getElementById('ownerBizInvFooter')) document.getElementById('ownerBizInvFooter').value = inv.footer || 'Thank you for dining directly with us! Zero middleman commissions paid. Computer generated GST tax invoice.';
 }
 
 function onOwnerSelectBizRes(resId) {
@@ -3360,7 +3865,7 @@ async function saveOwnerBizConfig() {
   if (!r) return;
 
   const rawPhone = (document.getElementById('ownerBizPhone').value || '').replace(/\D/g, '').slice(0, 10);
-  const supportPhone = rawPhone ? `+91 ${rawPhone}` : '+91 9255501010';
+  const supportPhone = rawPhone ? `+91 ${rawPhone}` : '+91 9355183000';
   const isOffline = document.getElementById('ownerBizOptOffline').checked;
   const timings = document.getElementById('ownerBizTimings').value.trim() || '10:00 AM – 11:00 PM';
   const deliveryTime = document.getElementById('ownerBizDeliveryTime').value.trim() || '25–35 min';
@@ -3371,6 +3876,69 @@ async function saveOwnerBizConfig() {
   const legalName = document.getElementById('ownerBizLegalName').value.trim();
   const address = document.getElementById('ownerBizAddress').value.trim();
 
+  // Promotions
+  const promotions = {
+    welcome: {
+      active: document.getElementById('ownerBizPromoWelcome').checked,
+      pct: parseFloat(document.getElementById('ownerBizWelcomePct').value) || 50,
+      cap: parseFloat(document.getElementById('ownerBizWelcomeCap').value) || 100,
+      min: parseFloat(document.getElementById('ownerBizWelcomeMin').value) || 199,
+      code: 'WELCOME50'
+    },
+    flat: {
+      active: document.getElementById('ownerBizPromoFlat').checked,
+      amt: parseFloat(document.getElementById('ownerBizFlatAmt').value) || 100,
+      min: parseFloat(document.getElementById('ownerBizFlatMin').value) || 499,
+      code: 'FLAT100'
+    },
+    free_del: {
+      active: document.getElementById('ownerBizPromoFreeDel').checked,
+      min: parseFloat(document.getElementById('ownerBizFreeDelMin').value) || 299,
+      code: 'FREEDEL'
+    },
+    dine_in: {
+      active: document.getElementById('ownerBizPromoDineIn').checked,
+      pct: parseFloat(document.getElementById('ownerBizDineInPct').value) || 15,
+      code: 'DINEIN15'
+    },
+    custom: {
+      code: (document.getElementById('ownerBizCustomCode').value.trim() || 'ROHTAK20').toUpperCase(),
+      val: parseFloat(document.getElementById('ownerBizCustomVal').value) || 20,
+      min: parseFloat(document.getElementById('ownerBizCustomMin').value) || 300,
+      cap: parseFloat(document.getElementById('ownerBizCustomCap').value) || 120
+    }
+  };
+
+  // Payment Methods
+  const payment_methods = {
+    upi: {
+      active: document.getElementById('ownerBizPayUpi').checked,
+      vpa: document.getElementById('ownerBizUpiVpa').value.trim() || 'gulab.rohtak@upi',
+      name: document.getElementById('ownerBizUpiName').value.trim() || r.name
+    },
+    cod: {
+      active: document.getElementById('ownerBizPayCod').checked
+    },
+    card: {
+      active: document.getElementById('ownerBizPayCard').checked
+    },
+    split: {
+      active: document.getElementById('ownerBizPaySplit').checked
+    }
+  };
+
+  // Invoice Template
+  const invoice_template = {
+    legal_name: legalName,
+    gstin: (document.getElementById('ownerBizInvGstin').value.trim() || '06AABCR1234F1Z5').toUpperCase(),
+    fssai: document.getElementById('ownerBizInvFssai').value.trim() || '10821015000123',
+    cgst_pct: parseFloat(document.getElementById('ownerBizInvCgst').value) || 2.5,
+    sgst_pct: parseFloat(document.getElementById('ownerBizInvSgst').value) || 2.5,
+    packaging_fee: parseFloat(document.getElementById('ownerBizInvPackaging').value) || 15.0,
+    prefix: document.getElementById('ownerBizInvPrefix').value.trim() || 'INV-ROH-',
+    footer: document.getElementById('ownerBizInvFooter').value.trim()
+  };
+
   const payload = {
     support_phone: supportPhone,
     support_email: supportEmail,
@@ -3378,6 +3946,11 @@ async function saveOwnerBizConfig() {
     grievance_officer: officerName,
     legal_entity_name: legalName,
     registered_address: address,
+    gstin: invoice_template.gstin,
+    fssai_lic_no: invoice_template.fssai,
+    promotions: promotions,
+    payment_methods: payment_methods,
+    invoice_template: invoice_template,
     offline_config: {
       is_offline: isOffline,
       store_status: isOffline ? 'offline' : 'online',
@@ -3393,6 +3966,7 @@ async function saveOwnerBizConfig() {
   r.ecommerce_compliance = Object.assign(r.ecommerce_compliance || {}, payload);
 
   localStorage.setItem('fbo_offline_' + r.id, JSON.stringify(payload.offline_config));
+  localStorage.setItem('fbo_config_' + r.id, JSON.stringify(payload));
 
   try {
     await fetch(`/api/restaurants/${r.id}/seller-profile`, {
@@ -3404,8 +3978,9 @@ async function saveOwnerBizConfig() {
     console.warn("API seller-profile update failed, saved locally:", err);
   }
 
-  alert(`Business configurations saved and published for ${r.name}!`);
+  alert(`Business configurations, promotions, payment gateways, and GST invoice template saved and published for ${r.name}!`);
 }
+
 
 async function loadDiningTables() {
   const rId = activeResId || 12480;
@@ -3769,10 +4344,10 @@ async function loadDiningReservations() {
     <!-- TAB 4: OWNER BUSINESS CONFIGURATION -->
     <div id="tabContentBizConfig" style="display:none;">
       <div style="background:#FFFDF9;border:1.5px solid #D4AF37;border-radius:12px;padding:16px;margin-bottom:16px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
           <div>
-            <div style="font-size:15px;font-weight:900;color:#2C1810;">🏪 Store Operational & Business Setup</div>
-            <div style="font-size:11px;color:#5C4033;">Configure store online/offline status, operating hours, contact info, and legal compliance</div>
+            <div style="font-size:16px;font-weight:900;color:#2C1810;">🏪 Store Operational & Business Setup</div>
+            <div style="font-size:11px;color:#5C4033;">Configure operational status, discounting frameworks, payment methods, and GST invoice templates per restaurant</div>
           </div>
           <div style="display:flex;align-items:center;gap:6px;">
             <label style="font-size:11px;font-weight:800;color:#2C1810;">Select Restaurant:</label>
@@ -3780,93 +4355,428 @@ async function loadDiningReservations() {
           </div>
         </div>
 
-        <!-- Store Operational Status -->
-        <div style="background:#FFF8F0;border:1px solid #D4AF37;border-radius:8px;padding:12px;margin-bottom:12px;">
-          <div style="font-size:12px;font-weight:900;color:#2C1810;margin-bottom:6px;">🏬 Store Operational Mode</div>
-          <div style="display:flex;gap:16px;margin:6px 0;flex-wrap:wrap;">
-            <label style="font-size:12px;font-weight:800;display:flex;align-items:center;gap:6px;cursor:pointer;">
-              <input type="radio" name="ownerBizStatus" id="ownerBizOptOnline" value="online" checked>
-              <span style="color:#197D09;">● Online (Accepting Orders & Delivery)</span>
-            </label>
-            <label style="font-size:12px;font-weight:800;display:flex;align-items:center;gap:6px;cursor:pointer;">
-              <input type="radio" name="ownerBizStatus" id="ownerBizOptOffline" value="offline">
-              <span style="color:#C85A32;">○ Offline Store (In-Store Dine-in Only)</span>
-            </label>
-          </div>
+        <!-- Sub-Tab Navigation Pills -->
+        <div style="display:flex;gap:6px;margin-bottom:16px;border-bottom:1.5px solid #E5D5C5;padding-bottom:8px;flex-wrap:wrap;">
+          <button id="bizSubBtnOps" onclick="switchBizSubTab('ops')" style="padding:6px 14px;border-radius:6px;border:none;font-size:12px;font-weight:900;cursor:pointer;background:#2C1810;color:#FFFDF9;">🏪 Operations</button>
+          <button id="bizSubBtnPromo" onclick="switchBizSubTab('promo')" style="padding:6px 14px;border-radius:6px;border:1px solid #D4AF37;font-size:12px;font-weight:800;cursor:pointer;background:#FFF8F0;color:#2C1810;">🏷️ Discounts & Promotions</button>
+          <button id="bizSubBtnPay" onclick="switchBizSubTab('pay')" style="padding:6px 14px;border-radius:6px;border:1px solid #D4AF37;font-size:12px;font-weight:800;cursor:pointer;background:#FFF8F0;color:#2C1810;">💳 Payment Gateways</button>
+          <button id="bizSubBtnInvoice" onclick="switchBizSubTab('invoice')" style="padding:6px 14px;border-radius:6px;border:1px solid #D4AF37;font-size:12px;font-weight:800;cursor:pointer;background:#FFF8F0;color:#2C1810;">🧾 Invoice & GST Template</button>
         </div>
 
-        <!-- Operating Hours & Notice -->
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
-          <div>
-            <label style="font-size:11px;font-weight:800;color:#2C1810;">Operating Hours / Timings</label>
-            <input type="text" id="ownerBizTimings" class="form-input" style="width:100%;padding:8px;border-radius:6px;border:1px solid #D4AF37;font-size:12px;margin-top:4px;" placeholder="10:00 AM – 11:00 PM (Mon–Sun)">
-          </div>
-          <div>
-            <label style="font-size:11px;font-weight:800;color:#2C1810;">Estimated Delivery Time (mins)</label>
-            <input type="text" id="ownerBizDeliveryTime" class="form-input" style="width:100%;padding:8px;border-radius:6px;border:1px solid #D4AF37;font-size:12px;margin-top:4px;" placeholder="25–35 min">
-          </div>
-        </div>
-
-        <div style="margin-bottom:12px;">
-          <label style="font-size:11px;font-weight:800;color:#2C1810;">Offline Customer Notice (shown when online orders paused)</label>
-          <input type="text" id="ownerBizOfflineNotice" class="form-input" style="width:100%;padding:8px;border-radius:6px;border:1px solid #D4AF37;font-size:12px;margin-top:4px;" placeholder="Physical outlet open for dining and takeaway. Online delivery ordering is paused.">
-        </div>
-
-        <!-- Contact & Legal Compliance -->
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
-          <div>
-            <label style="font-size:11px;font-weight:800;color:#2C1810;">Support Mobile Number (+91)</label>
-            <div style="display:flex;align-items:center;margin-top:4px;">
-              <span style="background:#E5D5C5;padding:8px 10px;border-radius:6px 0 0 6px;font-size:12px;font-weight:900;border:1px solid #D4AF37;border-right:none;">+91</span>
-              <input type="tel" id="ownerBizPhone" maxlength="10" style="flex:1;padding:8px;border-radius:0 6px 6px 0;border:1px solid #D4AF37;font-size:12px;" placeholder="10-digit mobile" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)">
+        <!-- SUB-PANEL 1: STORE OPERATIONS -->
+        <div id="bizSubPanelOps">
+          <!-- Store Operational Status -->
+          <div style="background:#FFF8F0;border:1px solid #D4AF37;border-radius:8px;padding:12px;margin-bottom:12px;">
+            <div style="font-size:12px;font-weight:900;color:#2C1810;margin-bottom:6px;">🏬 Store Operational Mode</div>
+            <div style="display:flex;gap:16px;margin:6px 0;flex-wrap:wrap;">
+              <label style="font-size:12px;font-weight:800;display:flex;align-items:center;gap:6px;cursor:pointer;">
+                <input type="radio" name="ownerBizStatus" id="ownerBizOptOnline" value="online" checked>
+                <span style="color:#197D09;">● Online (Accepting Orders & Delivery)</span>
+              </label>
+              <label style="font-size:12px;font-weight:800;display:flex;align-items:center;gap:6px;cursor:pointer;">
+                <input type="radio" name="ownerBizStatus" id="ownerBizOptOffline" value="offline">
+                <span style="color:#C85A32;">○ Offline Store (In-Store Dine-in Only)</span>
+              </label>
             </div>
           </div>
-          <div>
-            <label style="font-size:11px;font-weight:800;color:#2C1810;">Support Email (care@{slug}.sadahaq.org)</label>
-            <input type="email" id="ownerBizSupportEmail" class="form-input" style="width:100%;padding:8px;border-radius:6px;border:1px solid #D4AF37;font-size:12px;margin-top:4px;" placeholder="care@restaurant.sadahaq.org">
+
+          <!-- Operating Hours & Notice -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+            <div>
+              <label style="font-size:11px;font-weight:800;color:#2C1810;">Operating Hours / Timings</label>
+              <input type="text" id="ownerBizTimings" class="form-input" style="width:100%;padding:8px;border-radius:6px;border:1px solid #D4AF37;font-size:12px;margin-top:4px;" placeholder="10:00 AM – 11:00 PM (Mon–Sun)">
+            </div>
+            <div>
+              <label style="font-size:11px;font-weight:800;color:#2C1810;">Estimated Delivery Time (mins)</label>
+              <input type="text" id="ownerBizDeliveryTime" class="form-input" style="width:100%;padding:8px;border-radius:6px;border:1px solid #D4AF37;font-size:12px;margin-top:4px;" placeholder="25–35 min">
+            </div>
+          </div>
+
+          <div style="margin-bottom:12px;">
+            <label style="font-size:11px;font-weight:800;color:#2C1810;">Offline Customer Notice (shown when online orders paused)</label>
+            <input type="text" id="ownerBizOfflineNotice" class="form-input" style="width:100%;padding:8px;border-radius:6px;border:1px solid #D4AF37;font-size:12px;margin-top:4px;" placeholder="Physical outlet open for dining and takeaway. Online delivery ordering is paused.">
+          </div>
+
+          <!-- Contact & Legal Compliance -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+            <div>
+              <label style="font-size:11px;font-weight:800;color:#2C1810;">Support Mobile Number (+91)</label>
+              <div style="display:flex;align-items:center;margin-top:4px;">
+                <span style="background:#E5D5C5;padding:8px 10px;border-radius:6px 0 0 6px;font-size:12px;font-weight:900;border:1px solid #D4AF37;border-right:none;">+91</span>
+                <input type="tel" id="ownerBizPhone" maxlength="10" style="flex:1;padding:8px;border-radius:0 6px 6px 0;border:1px solid #D4AF37;font-size:12px;" placeholder="10-digit mobile" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)">
+              </div>
+            </div>
+            <div>
+              <label style="font-size:11px;font-weight:800;color:#2C1810;">Support Email (care@{slug}.sadahaq.org)</label>
+              <input type="email" id="ownerBizSupportEmail" class="form-input" style="width:100%;padding:8px;border-radius:6px;border:1px solid #D4AF37;font-size:12px;margin-top:4px;" placeholder="care@restaurant.sadahaq.org">
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+            <div>
+              <label style="font-size:11px;font-weight:800;color:#2C1810;">Grievance Email (grievance@{slug}.sadahaq.org)</label>
+              <input type="email" id="ownerBizGrievanceEmail" class="form-input" style="width:100%;padding:8px;border-radius:6px;border:1px solid #D4AF37;font-size:12px;margin-top:4px;" placeholder="grievance@restaurant.sadahaq.org">
+            </div>
+            <div>
+              <label style="font-size:11px;font-weight:800;color:#2C1810;">Grievance Officer Name</label>
+              <input type="text" id="ownerBizOfficerName" class="form-input" style="width:100%;padding:8px;border-radius:6px;border:1px solid #D4AF37;font-size:12px;margin-top:4px;" placeholder="Owner / Manager Authorized Officer">
+            </div>
+          </div>
+
+          <div style="margin-bottom:12px;">
+            <label style="font-size:11px;font-weight:800;color:#2C1810;">Legal Registered Entity Name</label>
+            <input type="text" id="ownerBizLegalName" class="form-input" style="width:100%;padding:8px;border-radius:6px;border:1px solid #D4AF37;font-size:12px;margin-top:4px;" placeholder="Restaurant Hospitality & Food Services">
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <label style="font-size:11px;font-weight:800;color:#2C1810;">Registered Business Address in Rohtak</label>
+            <input type="text" id="ownerBizAddress" class="form-input" style="width:100%;padding:8px;border-radius:6px;border:1px solid #D4AF37;font-size:12px;margin-top:4px;" placeholder="Address, Colony, Rohtak, Haryana 124001">
+          </div>
+
+          <!-- Storefront Deep Links -->
+          <div style="background:#FFFDF9;border:1px solid #197D09;border-radius:8px;padding:10px 12px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <div>
+              <div style="font-size:11px;font-weight:800;color:#197D09;">🔗 Customer Storefront URL:</div>
+              <div id="ownerBizStoreUrl" style="font-size:12px;font-weight:900;color:#2C1810;">https://restaurants.sadahaq.org/</div>
+            </div>
+            <button id="btnOpenStorefront" onclick="window.open(document.getElementById('ownerBizStoreUrl').textContent, '_blank')" style="background:#197D09;color:#fff;border:none;border-radius:6px;padding:6px 12px;font-size:11px;font-weight:800;cursor:pointer;">Launch Storefront ➔</button>
           </div>
         </div>
 
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
-          <div>
-            <label style="font-size:11px;font-weight:800;color:#2C1810;">Grievance Email (grievance@{slug}.sadahaq.org)</label>
-            <input type="email" id="ownerBizGrievanceEmail" class="form-input" style="width:100%;padding:8px;border-radius:6px;border:1px solid #D4AF37;font-size:12px;margin-top:4px;" placeholder="grievance@restaurant.sadahaq.org">
+        <!-- SUB-PANEL 2: DISCOUNTS & PROMOTIONS -->
+        <div id="bizSubPanelPromo" style="display:none;">
+          <div style="background:#FFF8F0;border:1px solid #D4AF37;border-radius:8px;padding:12px;margin-bottom:12px;">
+            <div style="font-size:13px;font-weight:900;color:#2C1810;margin-bottom:4px;">🏷️ Active Discounting Framework</div>
+            <div style="font-size:11px;color:#5C4033;">Configure promotional offers and discounts to reward direct customer ordering without 30% aggregator commissions.</div>
           </div>
-          <div>
-            <label style="font-size:11px;font-weight:800;color:#2C1810;">Grievance Officer Name</label>
-            <input type="text" id="ownerBizOfficerName" class="form-input" style="width:100%;padding:8px;border-radius:6px;border:1px solid #D4AF37;font-size:12px;margin-top:4px;" placeholder="Owner / Manager Authorized Officer">
+
+          <!-- Welcome Offer -->
+          <div style="border:1px solid #E5D5C5;border-radius:8px;padding:12px;margin-bottom:12px;background:#FFFDF9;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <label style="font-size:12px;font-weight:900;color:#2C1810;display:flex;align-items:center;gap:6px;cursor:pointer;">
+                <input type="checkbox" id="ownerBizPromoWelcome" checked>
+                <span>Welcome Discount (Coupon: WELCOME50)</span>
+              </label>
+              <span style="font-size:11px;padding:2px 8px;border-radius:12px;background:#197D09;color:#fff;font-weight:800;">50% OFF</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+              <div>
+                <label style="font-size:11px;color:#5C4033;font-weight:700;">Discount %</label>
+                <input type="number" id="ownerBizWelcomePct" class="form-input" style="width:100%;padding:6px;font-size:12px;margin-top:2px;" value="50">
+              </div>
+              <div>
+                <label style="font-size:11px;color:#5C4033;font-weight:700;">Max Discount Cap (₹)</label>
+                <input type="number" id="ownerBizWelcomeCap" class="form-input" style="width:100%;padding:6px;font-size:12px;margin-top:2px;" value="100">
+              </div>
+              <div>
+                <label style="font-size:11px;color:#5C4033;font-weight:700;">Min Order Value (₹)</label>
+                <input type="number" id="ownerBizWelcomeMin" class="form-input" style="width:100%;padding:6px;font-size:12px;margin-top:2px;" value="199">
+              </div>
+            </div>
+          </div>
+
+          <!-- Flat Discount Offer -->
+          <div style="border:1px solid #E5D5C5;border-radius:8px;padding:12px;margin-bottom:12px;background:#FFFDF9;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <label style="font-size:12px;font-weight:900;color:#2C1810;display:flex;align-items:center;gap:6px;cursor:pointer;">
+                <input type="checkbox" id="ownerBizPromoFlat" checked>
+                <span>Flat Value Discount (Coupon: FLAT100)</span>
+              </label>
+              <span style="font-size:11px;padding:2px 8px;border-radius:12px;background:#D4AF37;color:#2C1810;font-weight:800;">₹100 OFF</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div>
+                <label style="font-size:11px;color:#5C4033;font-weight:700;">Flat Discount Amount (₹)</label>
+                <input type="number" id="ownerBizFlatAmt" class="form-input" style="width:100%;padding:6px;font-size:12px;margin-top:2px;" value="100">
+              </div>
+              <div>
+                <label style="font-size:11px;color:#5C4033;font-weight:700;">Min Order Value (₹)</label>
+                <input type="number" id="ownerBizFlatMin" class="form-input" style="width:100%;padding:6px;font-size:12px;margin-top:2px;" value="499">
+              </div>
+            </div>
+          </div>
+
+          <!-- Free Delivery Threshold -->
+          <div style="border:1px solid #E5D5C5;border-radius:8px;padding:12px;margin-bottom:12px;background:#FFFDF9;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <label style="font-size:12px;font-weight:900;color:#2C1810;display:flex;align-items:center;gap:6px;cursor:pointer;">
+                <input type="checkbox" id="ownerBizPromoFreeDel" checked>
+                <span>Free Delivery Promotion (Coupon: FREEDEL)</span>
+              </label>
+              <span style="font-size:11px;padding:2px 8px;border-radius:12px;background:#197D09;color:#fff;font-weight:800;">FREE DELIVERY</span>
+            </div>
+            <div>
+              <label style="font-size:11px;color:#5C4033;font-weight:700;">Min Cart Value for Free Delivery (₹)</label>
+              <input type="number" id="ownerBizFreeDelMin" class="form-input" style="width:100%;padding:6px;font-size:12px;margin-top:2px;" value="299">
+            </div>
+          </div>
+
+          <!-- Dine-In Special Discount -->
+          <div style="border:1px solid #E5D5C5;border-radius:8px;padding:12px;margin-bottom:12px;background:#FFFDF9;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <label style="font-size:12px;font-weight:900;color:#2C1810;display:flex;align-items:center;gap:6px;cursor:pointer;">
+                <input type="checkbox" id="ownerBizPromoDineIn" checked>
+                <span>Dine-In Table QR Special Discount (Coupon: DINEIN15)</span>
+              </label>
+              <span style="font-size:11px;padding:2px 8px;border-radius:12px;background:#2C1810;color:#D4AF37;font-weight:800;">15% OFF</span>
+            </div>
+            <div>
+              <label style="font-size:11px;color:#5C4033;font-weight:700;">Dine-In Discount %</label>
+              <input type="number" id="ownerBizDineInPct" class="form-input" style="width:100%;padding:6px;font-size:12px;margin-top:2px;" value="15">
+            </div>
+          </div>
+
+          <!-- Custom Promotional Coupon Code -->
+          <div style="border:1px solid #E5D5C5;border-radius:8px;padding:12px;margin-bottom:12px;background:#FFFDF9;">
+            <div style="font-size:12px;font-weight:900;color:#2C1810;margin-bottom:8px;">✨ Custom Promo Coupon Builder</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px;">
+              <div>
+                <label style="font-size:11px;color:#5C4033;font-weight:700;">Coupon Code</label>
+                <input type="text" id="ownerBizCustomCode" class="form-input" style="width:100%;padding:6px;font-size:12px;margin-top:2px;text-transform:uppercase;" value="ROHTAK20">
+              </div>
+              <div>
+                <label style="font-size:11px;color:#5C4033;font-weight:700;">Discount Value (%)</label>
+                <input type="number" id="ownerBizCustomVal" class="form-input" style="width:100%;padding:6px;font-size:12px;margin-top:2px;" value="20">
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div>
+                <label style="font-size:11px;color:#5C4033;font-weight:700;">Min Order (₹)</label>
+                <input type="number" id="ownerBizCustomMin" class="form-input" style="width:100%;padding:6px;font-size:12px;margin-top:2px;" value="300">
+              </div>
+              <div>
+                <label style="font-size:11px;color:#5C4033;font-weight:700;">Max Discount Cap (₹)</label>
+                <input type="number" id="ownerBizCustomCap" class="form-input" style="width:100%;padding:6px;font-size:12px;margin-top:2px;" value="120">
+              </div>
+            </div>
           </div>
         </div>
 
-        <div style="margin-bottom:12px;">
-          <label style="font-size:11px;font-weight:800;color:#2C1810;">Legal Registered Entity Name</label>
-          <input type="text" id="ownerBizLegalName" class="form-input" style="width:100%;padding:8px;border-radius:6px;border:1px solid #D4AF37;font-size:12px;margin-top:4px;" placeholder="Restaurant Hospitality & Food Services">
-        </div>
-
-        <div style="margin-bottom:16px;">
-          <label style="font-size:11px;font-weight:800;color:#2C1810;">Registered Business Address in Rohtak</label>
-          <input type="text" id="ownerBizAddress" class="form-input" style="width:100%;padding:8px;border-radius:6px;border:1px solid #D4AF37;font-size:12px;margin-top:4px;" placeholder="Address, Colony, Rohtak, Haryana 124001">
-        </div>
-
-        <!-- Storefront Deep Links -->
-        <div style="background:#FFFDF9;border:1px solid #197D09;border-radius:8px;padding:10px 12px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-          <div>
-            <div style="font-size:11px;font-weight:800;color:#197D09;">🔗 Customer Storefront URL:</div>
-            <div id="ownerBizStoreUrl" style="font-size:12px;font-weight:900;color:#2C1810;">https://restaurants.sadahaq.org/</div>
+        <!-- SUB-PANEL 3: PAYMENT GATEWAYS -->
+        <div id="bizSubPanelPay" style="display:none;">
+          <div style="background:#FFF8F0;border:1px solid #D4AF37;border-radius:8px;padding:12px;margin-bottom:12px;">
+            <div style="font-size:13px;font-weight:900;color:#2C1810;margin-bottom:4px;">💳 Direct Restaurant Payment Methods</div>
+            <div style="font-size:11px;color:#5C4033;">Accept payments directly into your own merchant bank account or counter register with zero commission deduction.</div>
           </div>
-          <button id="btnOpenStorefront" onclick="window.open(document.getElementById('ownerBizStoreUrl').textContent, '_blank')" style="background:#197D09;color:#fff;border:none;border-radius:6px;padding:6px 12px;font-size:11px;font-weight:800;cursor:pointer;">Launch Storefront ➔</button>
+
+          <!-- UPI Gateway Settings -->
+          <div style="border:1px solid #E5D5C5;border-radius:8px;padding:12px;margin-bottom:12px;background:#FFFDF9;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <label style="font-size:12px;font-weight:900;color:#2C1810;display:flex;align-items:center;gap:6px;cursor:pointer;">
+                <input type="checkbox" id="ownerBizPayUpi" checked>
+                <span>Direct UPI / QR Gateway (PhonePe, GPay, Paytm, BHIM)</span>
+              </label>
+              <span style="font-size:11px;padding:2px 8px;border-radius:12px;background:#197D09;color:#fff;font-weight:800;">ACTIVE</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div>
+                <label style="font-size:11px;color:#5C4033;font-weight:700;">Merchant VPA / UPI ID</label>
+                <input type="text" id="ownerBizUpiVpa" class="form-input" style="width:100%;padding:6px;font-size:12px;margin-top:2px;" value="gulab.rohtak@upi">
+              </div>
+              <div>
+                <label style="font-size:11px;color:#5C4033;font-weight:700;">Merchant Display Name</label>
+                <input type="text" id="ownerBizUpiName" class="form-input" style="width:100%;padding:6px;font-size:12px;margin-top:2px;" value="Gulab Sweets & Restaurant">
+              </div>
+            </div>
+          </div>
+
+          <!-- Cash on Delivery / Counter -->
+          <div style="border:1px solid #E5D5C5;border-radius:8px;padding:12px;margin-bottom:12px;background:#FFFDF9;">
+            <label style="font-size:12px;font-weight:900;color:#2C1810;display:flex;align-items:center;gap:6px;cursor:pointer;">
+              <input type="checkbox" id="ownerBizPayCod" checked>
+              <span>Cash on Delivery (COD) / Pay at Restaurant Cashier</span>
+            </label>
+            <div style="font-size:11px;color:#5C4033;margin-top:4px;">
+              Allows customers to pay at doorstep upon food arrival or directly at the restaurant cashier counter.
+            </div>
+          </div>
+
+          <!-- Cards & Netbanking -->
+          <div style="border:1px solid #E5D5C5;border-radius:8px;padding:12px;margin-bottom:12px;background:#FFFDF9;">
+            <label style="font-size:12px;font-weight:900;color:#2C1810;display:flex;align-items:center;gap:6px;cursor:pointer;">
+              <input type="checkbox" id="ownerBizPayCard" checked>
+              <span>Credit / Debit Cards & Netbanking Direct Gateway</span>
+            </label>
+            <div style="font-size:11px;color:#5C4033;margin-top:4px;">
+              Enable direct card swipe / gateway checkout via local merchant POS terminal or bank portal.
+            </div>
+          </div>
+
+          <!-- Dine-In Split Bill -->
+          <div style="border:1px solid #E5D5C5;border-radius:8px;padding:12px;margin-bottom:12px;background:#FFFDF9;">
+            <label style="font-size:12px;font-weight:900;color:#2C1810;display:flex;align-items:center;gap:6px;cursor:pointer;">
+              <input type="checkbox" id="ownerBizPaySplit" checked>
+              <span>Dine-In Table Split Bill Option</span>
+            </label>
+            <div style="font-size:11px;color:#5C4033;margin-top:4px;">
+              Enables guests dining at physical tables to split the bill evenly or per seat before paying.
+            </div>
+          </div>
         </div>
 
-        <!-- Save Actions -->
-        <div style="display:flex;gap:10px;">
+        <!-- SUB-PANEL 4: INVOICE & GST TEMPLATE -->
+        <div id="bizSubPanelInvoice" style="display:none;">
+          <div style="background:#FFF8F0;border:1px solid #D4AF37;border-radius:8px;padding:12px;margin-bottom:12px;">
+            <div style="font-size:13px;font-weight:900;color:#2C1810;margin-bottom:4px;">🧾 FBO Legal & GST Tax Invoice Template</div>
+            <div style="font-size:11px;color:#5C4033;">Customize the legal header, GSTIN, FSSAI number, and tax breakdown for all printable and digital invoices.</div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+            <div>
+              <label style="font-size:11px;font-weight:800;color:#2C1810;">GSTIN (Goods & Services Tax ID)</label>
+              <input type="text" id="ownerBizInvGstin" class="form-input" style="width:100%;padding:8px;border-radius:6px;border:1px solid #D4AF37;font-size:12px;margin-top:4px;text-transform:uppercase;" value="06AABCR1234F1Z5" placeholder="e.g. 06AABCR1234F1Z5">
+            </div>
+            <div>
+              <label style="font-size:11px;font-weight:800;color:#2C1810;">FSSAI Food Safety License No.</label>
+              <input type="text" id="ownerBizInvFssai" class="form-input" style="width:100%;padding:8px;border-radius:6px;border:1px solid #D4AF37;font-size:12px;margin-top:4px;" value="10821015000123" placeholder="14-digit FSSAI License">
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px;">
+            <div>
+              <label style="font-size:11px;font-weight:800;color:#2C1810;">CGST Rate (%)</label>
+              <input type="number" step="0.1" id="ownerBizInvCgst" class="form-input" style="width:100%;padding:8px;border-radius:6px;border:1px solid #D4AF37;font-size:12px;margin-top:4px;" value="2.5">
+            </div>
+            <div>
+              <label style="font-size:11px;font-weight:800;color:#2C1810;">SGST Rate (%)</label>
+              <input type="number" step="0.1" id="ownerBizInvSgst" class="form-input" style="width:100%;padding:8px;border-radius:6px;border:1px solid #D4AF37;font-size:12px;margin-top:4px;" value="2.5">
+            </div>
+            <div>
+              <label style="font-size:11px;font-weight:800;color:#2C1810;">Packaging Charge (₹)</label>
+              <input type="number" id="ownerBizInvPackaging" class="form-input" style="width:100%;padding:8px;border-radius:6px;border:1px solid #D4AF37;font-size:12px;margin-top:4px;" value="15">
+            </div>
+          </div>
+
+          <div style="margin-bottom:12px;">
+            <label style="font-size:11px;font-weight:800;color:#2C1810;">Tax Invoice Number Prefix</label>
+            <input type="text" id="ownerBizInvPrefix" class="form-input" style="width:100%;padding:8px;border-radius:6px;border:1px solid #D4AF37;font-size:12px;margin-top:4px;" value="INV-ROH-">
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <label style="font-size:11px;font-weight:800;color:#2C1810;">Custom Invoice Footer & Terms</label>
+            <textarea id="ownerBizInvFooter" class="form-input" style="width:100%;padding:8px;border-radius:6px;border:1px solid #D4AF37;font-size:12px;margin-top:4px;height:60px;" placeholder="Terms and conditions printed at bottom of customer invoice">Thank you for dining directly with us! Zero middleman commissions paid. Computer generated GST tax invoice.</textarea>
+          </div>
+        </div>
+
+        <!-- Universal Save & Reload Actions -->
+        <div style="display:flex;gap:10px;margin-top:16px;">
           <button onclick="saveOwnerBizConfig()" style="flex:1;background:#2C1810;color:#D4AF37;border:1.5px solid #D4AF37;border-radius:8px;padding:12px;font-size:13px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;">
-            <span>💾</span><span>Save & Publish Business Settings</span>
+            <span>💾</span><span>Save & Publish All Business Settings</span>
           </button>
           <button onclick="loadOwnerBizConfig()" style="background:#FFF8F0;color:#2C1810;border:1px solid #D4AF37;border-radius:8px;padding:12px 18px;font-size:12px;font-weight:800;cursor:pointer;">
             <span>🔄 Reload</span>
           </button>
         </div>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- GST TAX INVOICE MODAL (A4 / Thermal Printable Format) -->
+<div id="mGstInvoiceModal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(44,24,16,0.75);z-index:999999;align-items:center;justify-content:center;padding:16px;">
+  <div style="background:#FFFDF9;border:2px solid #D4AF37;border-radius:16px;width:100%;max-width:680px;max-height:94vh;overflow-y:auto;padding:24px;box-shadow:0 12px 36px rgba(0,0,0,0.35);position:relative;font-family:'Plus Jakarta Sans',sans-serif;">
+    <button onclick="closeGstInvoiceModal()" class="no-print" style="position:absolute;top:16px;right:16px;background:none;border:none;font-size:22px;cursor:pointer;color:#2C1810;">✕</button>
+
+    <!-- Printable Header -->
+    <div style="text-align:center;border-bottom:2px solid #2C1810;padding-bottom:12px;margin-bottom:14px;">
+      <div style="font-size:11px;font-weight:900;letter-spacing:1px;color:#D4AF37;text-transform:uppercase;">FORM GST INV-1 • TAX INVOICE</div>
+      <div style="font-size:20px;font-weight:900;color:#2C1810;" id="invFboLegalName">Gulab Sweets & Restaurant</div>
+      <div style="font-size:12px;color:#5C4033;font-weight:700;" id="invFboAddress">NH 10 B-70, Sheela Bypass Chowk, Delhi Road, Rohtak, Haryana 124001</div>
+      <div style="font-size:11px;color:#2C1810;margin-top:4px;">
+        <strong>GSTIN:</strong> <span id="invFboGstin">06AABCR1234F1Z5</span> • <strong>FSSAI Lic No:</strong> <span id="invFboFssai">10821015000123</span>
+      </div>
+      <div style="font-size:11px;color:#5C4033;">
+        <strong>Helpline:</strong> <span id="invFboPhone">+91 9355183000</span> • <strong>Email:</strong> <span id="invFboEmail">care@gulab.sadahaq.org</span>
+      </div>
+    </div>
+
+    <!-- Invoice Metadata & Customer Info -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;background:#FFF8F0;border:1px solid #D4AF37;border-radius:8px;padding:12px;margin-bottom:14px;font-size:12px;">
+      <div>
+        <div><strong>Invoice No:</strong> <span id="invNumber">INV-ROH-2026-001</span></div>
+        <div><strong>Invoice Date:</strong> <span id="invDateTime">Dec 19, 2026 11:15 PM</span></div>
+        <div><strong>Order Ref ID:</strong> <span id="invOrderId">ORD-ROH-123456</span></div>
+        <div><strong>Order Mode:</strong> <span id="invOrderType">Delivery</span></div>
+      </div>
+      <div>
+        <div><strong>Billed To:</strong> <span id="invCustName">Rohit Sharma</span></div>
+        <div><strong>Mobile:</strong> <span id="invCustPhone">+91 9812045678</span></div>
+        <div><strong>Destination:</strong> <span id="invCustAddress">Model Town, Rohtak</span></div>
+        <div><strong>Payment Mode:</strong> <span id="invPayMode">UPI (Direct Merchant VPA)</span></div>
+      </div>
+    </div>
+
+    <!-- Itemized Billing Table -->
+    <table style="width:100%;border-collapse:collapse;font-size:12px;margin-bottom:14px;">
+      <thead>
+        <tr style="background:#2C1810;color:#FFFDF9;text-align:left;">
+          <th style="padding:8px;border:1px solid #2C1810;">#</th>
+          <th style="padding:8px;border:1px solid #2C1810;">Item Description</th>
+          <th style="padding:8px;border:1px solid #2C1810;text-align:center;">HSN/SAC</th>
+          <th style="padding:8px;border:1px solid #2C1810;text-align:center;">Qty</th>
+          <th style="padding:8px;border:1px solid #2C1810;text-align:right;">Rate</th>
+          <th style="padding:8px;border:1px solid #2C1810;text-align:right;">Taxable Amt</th>
+        </tr>
+      </thead>
+      <tbody id="invItemsTableBody">
+        <!-- Rendered items -->
+      </tbody>
+    </table>
+
+    <!-- Tax Breakdown & Calculation -->
+    <div style="background:#FFFDF9;border:1px solid #E5D5C5;border-radius:8px;padding:12px;margin-bottom:14px;font-size:12px;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+        <span>Item Taxable Subtotal</span><span id="invTaxableSub">₹0.00</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px;color:#197D09;font-weight:800;" id="invDiscountRow">
+        <span>Discount / Coupon Savings</span><span id="invDiscountVal">-₹0.00</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+        <span>Restaurant Packaging & Handling</span><span id="invPackagingVal">₹15.00</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+        <span>Delivery & Logistics Charges</span><span id="invDeliveryVal">₹30.00</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px;border-top:1px dashed #D4AF37;padding-top:4px;">
+        <span>Central GST (CGST @ 2.5%)</span><span id="invCgstVal">₹0.00</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+        <span>State GST (SGST @ 2.5%)</span><span id="invSgstVal">₹0.00</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+        <span>Platform Convenience Fee</span><span>₹5.00</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:900;border-top:2px solid #2C1810;padding-top:6px;margin-top:6px;color:#2C1810;">
+        <span>Net Total Payable (Incl. of All Taxes)</span><span id="invGrandTotal">₹0.00</span>
+      </div>
+      <div style="font-size:11px;color:#5C4033;font-style:italic;margin-top:4px;" id="invTotalInWords">
+        Amount in words: Rupees Zero Only
+      </div>
+    </div>
+
+    <!-- Legal Terms & Stamp -->
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid #D4AF37;padding-top:12px;font-size:11px;color:#5C4033;">
+      <div style="max-width:380px;" id="invFooterTerms">
+        <strong>Terms & Conditions:</strong><br>
+        1. Direct restaurant order processed with zero surge commission.<br>
+        2. FSSAI Licensed Food Service Provider. Contact support for any quality feedback.<br>
+        3. This is a computer-generated tax invoice and requires no physical signature.
+      </div>
+      <div style="text-align:right;">
+        <div style="color:#197D09;font-weight:900;font-size:13px;">✓ VALIDATED TAX INVOICE</div>
+        <div style="font-size:10px;color:#2C1810;margin-top:2px;">Authorized Signatory</div>
+        <div style="font-size:10px;color:#5C4033;" id="invAuthSignatory">Gulab Restaurant Rohtak</div>
+      </div>
+    </div>
+
+    <!-- Print & Close Controls -->
+    <div class="no-print" style="display:flex;gap:10px;margin-top:18px;">
+      <button onclick="window.print()" style="flex:1;background:#197D09;color:#fff;border:none;border-radius:8px;padding:12px;font-weight:900;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">
+        <span>🖨️</span><span>Print Tax Invoice / Download PDF</span>
+      </button>
+      <button onclick="closeGstInvoiceModal()" style="background:#FFF8F0;color:#2C1810;border:1px solid #D4AF37;border-radius:8px;padding:12px 20px;font-weight:800;font-size:13px;cursor:pointer;">
+        <span>✕ Close</span>
+      </button>
     </div>
   </div>
 </div>

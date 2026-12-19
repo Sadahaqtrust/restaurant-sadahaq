@@ -659,21 +659,26 @@ class RestaurantAPIHandler(BaseHTTPRequestHandler):
                 override = fbo_configs.get(rid_str, {})
                 ecom = res.get("ecommerce_compliance", {})
                 slug = res.get("slug", f"restaurant-{rid}")
+                cfg = {
+                    "support_phone": ecom.get("support_phone", res.get("phone")),
+                    "support_email": ecom.get("support_email", f"care@{slug}.sadahaq.org"),
+                    "grievance_email": ecom.get("grievance_email", f"grievance@{slug}.sadahaq.org"),
+                    "grievance_officer": ecom.get("grievance_officer", f"{res['name']} Kitchen Representative"),
+                    "grievance_officer_email": ecom.get("grievance_officer_email", f"grievance@{slug}.sadahaq.org"),
+                    "legal_entity_name": ecom.get("legal_entity_name", f"{res['name']} Hospitality & Food Services"),
+                    "registered_address": ecom.get("registered_address", res.get("address")),
+                    "fssai_lic_no": ecom.get("fssai_lic_no", f"10824015{rid % 1000000:06d}"),
+                    "gstin": ecom.get("gstin", f"06AABCR{rid % 10000:04d}F1Z5")
+                }
+                if override and isinstance(override, dict):
+                    cfg.update(override)
                 self._send_json({
                     "restaurant_id": rid,
                     "name": res["name"],
                     "slug": slug,
                     "is_seller_configured": bool(override),
-                    "config": {
-                        "support_phone": ecom.get("support_phone", res.get("phone")),
-                        "support_email": ecom.get("support_email", f"care@{slug}.sadahaq.org"),
-                        "grievance_email": ecom.get("grievance_email", f"grievance@{slug}.sadahaq.org"),
-                        "grievance_officer": ecom.get("grievance_officer", f"{res['name']} Kitchen Representative"),
-                        "grievance_officer_email": ecom.get("grievance_officer_email", f"grievance@{slug}.sadahaq.org"),
-                        "legal_entity_name": ecom.get("legal_entity_name", f"{res['name']} Hospitality & Food Services"),
-                        "registered_address": ecom.get("registered_address", res.get("address")),
-                        "fssai_lic_no": ecom.get("fssai_lic_no", f"10824015{rid % 1000000:06d}")
-                    },
+                    "config": cfg,
+                    "override": override or {},
                     "defaults": {
                         "platform_nodal_officer": "Rajesh Verma (Platform Nodal Grievance Redressal Officer)",
                         "platform_nodal_email": "rajeshvermar@mail.sadahaq.org"
