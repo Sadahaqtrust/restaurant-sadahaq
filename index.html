@@ -1360,8 +1360,11 @@ body {
 
     <!-- Restaurant Management / KDS & Dine-In QR Actions -->
     <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-      <button onclick="openDiningManagementModal()" style="background:#197D09;color:#FFF;border:none;padding:6px 14px;border-radius:8px;font-size:11px;font-weight:900;cursor:pointer;display:flex;align-items:center;gap:6px;box-shadow:0 2px 6px rgba(25,125,9,0.25);" title="Open Floor Tables, Kitchen Display System & Reservations">
-        <span>⚙️</span><span>Restaurant Manager & KDS</span>
+      <button onclick="openDiningManagementModal('bizconfig')" style="background:#2C1810;color:#D4AF37;border:1.5px solid #D4AF37;padding:6px 14px;border-radius:8px;font-size:11px;font-weight:900;cursor:pointer;display:flex;align-items:center;gap:6px;box-shadow:0 2px 6px rgba(0,0,0,0.25);" title="Restaurant Owner Panel: Configure Operating Hours, Online/Offline Status, Business Details & Dining">
+        <span>⚙️</span><span>Owner Panel & Business Config</span>
+      </button>
+      <button onclick="openDiningManagementModal('tables')" style="background:#197D09;color:#FFF;border:none;padding:6px 14px;border-radius:8px;font-size:11px;font-weight:900;cursor:pointer;display:flex;align-items:center;gap:6px;box-shadow:0 2px 6px rgba(25,125,9,0.25);" title="Open Floor Tables, Kitchen Display System & Reservations">
+        <span>🍽️</span><span>Tables & KDS</span>
       </button>
       <button onclick="changeDineInTable()" style="background:#FFF8F0;border:1px solid #D4AF37;color:#2C1810;padding:6px 12px;border-radius:8px;font-size:11px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:4px;" title="Set Active Dine-In Table">
         <span>🍽️</span><span id="ribbonTableText">Dine-In Table: #1</span>
@@ -1525,8 +1528,11 @@ body {
         <button onclick="openTableReservationModal()" style="padding:8px 12px;border-radius:8px;border:1px solid #D4AF37;background:#FFFDF9;color:#2C1810;font-weight:800;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:4px;">
           <span>📅</span><span>Book Table</span>
         </button>
-        <button onclick="openDiningManagementModal()" style="padding:8px 12px;border-radius:8px;border:1px solid #D4AF37;background:#2C1810;color:#D4AF37;font-weight:800;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:4px;" title="Manage Floor Tables & KDS">
-          <span>⚙️</span><span>Dining / KDS</span>
+        <button onclick="openDiningManagementModal('bizconfig')" style="padding:8px 12px;border-radius:8px;border:1.5px solid #D4AF37;background:#2C1810;color:#D4AF37;font-weight:800;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:4px;" title="Configure Restaurant Business Settings & Operations">
+          <span>⚙️</span><span>Owner Config</span>
+        </button>
+        <button onclick="openDiningManagementModal('tables')" style="padding:8px 12px;border-radius:8px;border:1px solid #197D09;background:#197D09;color:#FFF;font-weight:800;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:4px;" title="Manage Floor Tables & KDS">
+          <span>🍽️</span><span>Dining / KDS</span>
         </button>
       </div>
 
@@ -3240,14 +3246,18 @@ async function submitTableReservation() {
   }
 }
 
-function openDiningManagementModal() {
+function openDiningManagementModal(initialTab) {
   const r = RESTAURANTS.find(item => item.id === activeResId) || RESTAURANTS.find(item => item.id === 18937206) || RESTAURANTS[0];
   if (r && !activeResId) activeResId = r.id;
   const header = document.getElementById('mDiningResHeader');
-  if (header && r) header.textContent = `${r.name} • Floor Layout, Table QR Ordering & Kitchen Display`;
+  if (header && r) header.textContent = `${r.name} • Floor Layout, Table QR Ordering & Business Config`;
   const modal = document.getElementById('mDiningManagementModal');
   if (modal) modal.style.display = 'flex';
-  loadDiningTables();
+  if (initialTab) {
+    switchDiningTab(initialTab);
+  } else {
+    switchDiningTab('tables');
+  }
 }
 
 function closeDiningManagementModal() {
@@ -3256,10 +3266,11 @@ function closeDiningManagementModal() {
 }
 
 function switchDiningTab(tab) {
-  ['Tables', 'KDS', 'Reservations'].forEach(t => {
+  const normTab = (tab || 'tables').toLowerCase();
+  ['Tables', 'KDS', 'Reservations', 'BizConfig'].forEach(t => {
     const tabEl = document.getElementById(`tabContent${t}`);
     const btn = document.getElementById(`tabBtn${t}`);
-    if (t.toLowerCase() === tab) {
+    if (t.toLowerCase() === normTab) {
       if (tabEl) tabEl.style.display = 'block';
       if (btn) { btn.style.background = '#2C1810'; btn.style.color = '#FFFDF9'; }
     } else {
@@ -3267,9 +3278,133 @@ function switchDiningTab(tab) {
       if (btn) { btn.style.background = '#FFF8F0'; btn.style.color = '#2C1810'; }
     }
   });
-  if (tab === 'tables') loadDiningTables();
-  if (tab === 'kds') loadKdsTickets();
-  if (tab === 'reservations') loadDiningReservations();
+  if (normTab === 'tables') loadDiningTables();
+  if (normTab === 'kds') loadKdsTickets();
+  if (normTab === 'reservations') loadDiningReservations();
+  if (normTab === 'bizconfig') loadOwnerBizConfig();
+}
+
+function loadOwnerBizConfig() {
+  const sel = document.getElementById('bizOwnerResSelect');
+  if (sel && sel.options.length === 0) {
+    sel.innerHTML = RESTAURANTS.map(r => `<option value="${r.id}" ${r.id === activeResId ? 'selected' : ''}>${r.name}</option>`).join('');
+  }
+  const r = RESTAURANTS.find(item => item.id === (activeResId || 18937206)) || RESTAURANTS[0];
+  if (!r) return;
+
+  if (sel) sel.value = r.id;
+  const slug = r.slug || `restaurant-${r.id}`;
+  const ecom = r.ecommerce_compliance || {};
+
+  // Store status
+  const offlineRaw = localStorage.getItem('fbo_offline_' + r.id);
+  let isOffline = false;
+  let timings = r.timing || '10:00 AM – 11:00 PM (Mon–Sun)';
+  let offlineNotice = 'Physical outlet open for dining and takeaway. Online delivery ordering is paused.';
+  if (offlineRaw) {
+    try {
+      const parsed = JSON.parse(offlineRaw);
+      isOffline = !!parsed.is_offline;
+      if (parsed.timings) timings = parsed.timings;
+      if (parsed.offline_notice) offlineNotice = parsed.offline_notice;
+    } catch(e) {}
+  }
+  const optOnline = document.getElementById('ownerBizOptOnline');
+  const optOffline = document.getElementById('ownerBizOptOffline');
+  if (optOnline && optOffline) {
+    if (isOffline) optOffline.checked = true;
+    else optOnline.checked = true;
+  }
+
+  const elTimings = document.getElementById('ownerBizTimings');
+  if (elTimings) elTimings.value = timings;
+
+  const elDeliv = document.getElementById('ownerBizDeliveryTime');
+  if (elDeliv) elDeliv.value = r.delivery_time || '25–35 min';
+
+  const elNotice = document.getElementById('ownerBizOfflineNotice');
+  if (elNotice) elNotice.value = offlineNotice;
+
+  const elPhone = document.getElementById('ownerBizPhone');
+  if (elPhone) elPhone.value = extract10Digits(ecom.support_phone || r.phone || '9255501010');
+
+  const elSupEmail = document.getElementById('ownerBizSupportEmail');
+  if (elSupEmail) elSupEmail.value = ecom.support_email || `care@${slug}.sadahaq.org`;
+
+  const elGrievEmail = document.getElementById('ownerBizGrievanceEmail');
+  if (elGrievEmail) elGrievEmail.value = ecom.grievance_email || `grievance@${slug}.sadahaq.org`;
+
+  const elOfficer = document.getElementById('ownerBizOfficerName');
+  if (elOfficer) elOfficer.value = ecom.grievance_officer || `${r.name} Authorized Signatory`;
+
+  const elLegal = document.getElementById('ownerBizLegalName');
+  if (elLegal) elLegal.value = ecom.legal_entity_name || `${r.name} Food Services & Hospitality`;
+
+  const elAddress = document.getElementById('ownerBizAddress');
+  if (elAddress) elAddress.value = ecom.registered_address || r.address || 'Model Town, Rohtak, Haryana 124001';
+
+  const elUrl = document.getElementById('ownerBizStoreUrl');
+  if (elUrl) {
+    if (r.id === 18937206) elUrl.textContent = 'https://gulab.sadahaq.org/';
+    else elUrl.textContent = `https://restaurants.sadahaq.org/?res=${slug}`;
+  }
+}
+
+function onOwnerSelectBizRes(resId) {
+  activeResId = parseInt(resId, 10);
+  loadOwnerBizConfig();
+}
+
+async function saveOwnerBizConfig() {
+  const r = RESTAURANTS.find(item => item.id === (activeResId || 18937206)) || RESTAURANTS[0];
+  if (!r) return;
+
+  const rawPhone = (document.getElementById('ownerBizPhone').value || '').replace(/\D/g, '').slice(0, 10);
+  const supportPhone = rawPhone ? `+91 ${rawPhone}` : '+91 9255501010';
+  const isOffline = document.getElementById('ownerBizOptOffline').checked;
+  const timings = document.getElementById('ownerBizTimings').value.trim() || '10:00 AM – 11:00 PM';
+  const deliveryTime = document.getElementById('ownerBizDeliveryTime').value.trim() || '25–35 min';
+  const offlineNotice = document.getElementById('ownerBizOfflineNotice').value.trim() || 'Physical outlet open for dining and takeaway. Online delivery ordering is paused.';
+  const supportEmail = document.getElementById('ownerBizSupportEmail').value.trim();
+  const grievanceEmail = document.getElementById('ownerBizGrievanceEmail').value.trim();
+  const officerName = document.getElementById('ownerBizOfficerName').value.trim();
+  const legalName = document.getElementById('ownerBizLegalName').value.trim();
+  const address = document.getElementById('ownerBizAddress').value.trim();
+
+  const payload = {
+    support_phone: supportPhone,
+    support_email: supportEmail,
+    grievance_email: grievanceEmail,
+    grievance_officer: officerName,
+    legal_entity_name: legalName,
+    registered_address: address,
+    offline_config: {
+      is_offline: isOffline,
+      store_status: isOffline ? 'offline' : 'online',
+      timings: timings,
+      offline_notice: offlineNotice
+    }
+  };
+
+  r.phone = supportPhone;
+  r.address = address;
+  r.timing = timings;
+  r.delivery_time = deliveryTime;
+  r.ecommerce_compliance = Object.assign(r.ecommerce_compliance || {}, payload);
+
+  localStorage.setItem('fbo_offline_' + r.id, JSON.stringify(payload.offline_config));
+
+  try {
+    await fetch(`/api/restaurants/${r.id}/seller-profile`, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(payload)
+    });
+  } catch (err) {
+    console.warn("API seller-profile update failed, saved locally:", err);
+  }
+
+  alert(`Business configurations saved and published for ${r.name}!`);
 }
 
 async function loadDiningTables() {
@@ -3597,8 +3732,9 @@ async function loadDiningReservations() {
     </div>
 
     <!-- Navigation Tabs -->
-    <div style="display:flex;gap:8px;margin-bottom:18px;border-bottom:1px solid #E5D5C5;padding-bottom:8px;">
-      <button id="tabBtnTables" onclick="switchDiningTab('tables')" style="padding:8px 16px;border-radius:8px;border:none;font-weight:900;font-size:13px;cursor:pointer;background:#2C1810;color:#FFFDF9;">🪑 Floor Plan & Tables</button>
+    <div style="display:flex;gap:8px;margin-bottom:18px;border-bottom:1px solid #E5D5C5;padding-bottom:8px;flex-wrap:wrap;">
+      <button id="tabBtnBizConfig" onclick="switchDiningTab('bizconfig')" style="padding:8px 16px;border-radius:8px;border:none;font-weight:900;font-size:13px;cursor:pointer;background:#2C1810;color:#FFFDF9;">🏪 Business & Store Settings</button>
+      <button id="tabBtnTables" onclick="switchDiningTab('tables')" style="padding:8px 16px;border-radius:8px;border:none;font-weight:900;font-size:13px;cursor:pointer;background:#FFF8F0;color:#2C1810;border:1px solid #D4AF37;">🪑 Floor Plan & Tables</button>
       <button id="tabBtnKDS" onclick="switchDiningTab('kds')" style="padding:8px 16px;border-radius:8px;border:none;font-weight:900;font-size:13px;cursor:pointer;background:#FFF8F0;color:#2C1810;border:1px solid #D4AF37;">🍳 Kitchen Display (KDS)</button>
       <button id="tabBtnReservations" onclick="switchDiningTab('reservations')" style="padding:8px 16px;border-radius:8px;border:none;font-weight:900;font-size:13px;cursor:pointer;background:#FFF8F0;color:#2C1810;border:1px solid #D4AF37;">📖 Reservations</button>
     </div>
@@ -3628,6 +3764,109 @@ async function loadDiningReservations() {
         <button onclick="loadDiningReservations()" style="background:#2C1810;color:#D4AF37;border:1px solid #D4AF37;border-radius:6px;padding:5px 10px;font-size:11px;font-weight:800;cursor:pointer;">🔄 Refresh</button>
       </div>
       <div id="mReservationsList" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+
+    <!-- TAB 4: OWNER BUSINESS CONFIGURATION -->
+    <div id="tabContentBizConfig" style="display:none;">
+      <div style="background:#FFFDF9;border:1.5px solid #D4AF37;border-radius:12px;padding:16px;margin-bottom:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+          <div>
+            <div style="font-size:15px;font-weight:900;color:#2C1810;">🏪 Store Operational & Business Setup</div>
+            <div style="font-size:11px;color:#5C4033;">Configure store online/offline status, operating hours, contact info, and legal compliance</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <label style="font-size:11px;font-weight:800;color:#2C1810;">Select Restaurant:</label>
+            <select id="bizOwnerResSelect" onchange="onOwnerSelectBizRes(this.value)" style="padding:6px 10px;border-radius:6px;border:1.5px solid #D4AF37;background:#FFF;font-size:12px;font-weight:800;color:#2C1810;"></select>
+          </div>
+        </div>
+
+        <!-- Store Operational Status -->
+        <div style="background:#FFF8F0;border:1px solid #D4AF37;border-radius:8px;padding:12px;margin-bottom:12px;">
+          <div style="font-size:12px;font-weight:900;color:#2C1810;margin-bottom:6px;">🏬 Store Operational Mode</div>
+          <div style="display:flex;gap:16px;margin:6px 0;flex-wrap:wrap;">
+            <label style="font-size:12px;font-weight:800;display:flex;align-items:center;gap:6px;cursor:pointer;">
+              <input type="radio" name="ownerBizStatus" id="ownerBizOptOnline" value="online" checked>
+              <span style="color:#197D09;">● Online (Accepting Orders & Delivery)</span>
+            </label>
+            <label style="font-size:12px;font-weight:800;display:flex;align-items:center;gap:6px;cursor:pointer;">
+              <input type="radio" name="ownerBizStatus" id="ownerBizOptOffline" value="offline">
+              <span style="color:#C85A32;">○ Offline Store (In-Store Dine-in Only)</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Operating Hours & Notice -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+          <div>
+            <label style="font-size:11px;font-weight:800;color:#2C1810;">Operating Hours / Timings</label>
+            <input type="text" id="ownerBizTimings" class="form-input" style="width:100%;padding:8px;border-radius:6px;border:1px solid #D4AF37;font-size:12px;margin-top:4px;" placeholder="10:00 AM – 11:00 PM (Mon–Sun)">
+          </div>
+          <div>
+            <label style="font-size:11px;font-weight:800;color:#2C1810;">Estimated Delivery Time (mins)</label>
+            <input type="text" id="ownerBizDeliveryTime" class="form-input" style="width:100%;padding:8px;border-radius:6px;border:1px solid #D4AF37;font-size:12px;margin-top:4px;" placeholder="25–35 min">
+          </div>
+        </div>
+
+        <div style="margin-bottom:12px;">
+          <label style="font-size:11px;font-weight:800;color:#2C1810;">Offline Customer Notice (shown when online orders paused)</label>
+          <input type="text" id="ownerBizOfflineNotice" class="form-input" style="width:100%;padding:8px;border-radius:6px;border:1px solid #D4AF37;font-size:12px;margin-top:4px;" placeholder="Physical outlet open for dining and takeaway. Online delivery ordering is paused.">
+        </div>
+
+        <!-- Contact & Legal Compliance -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+          <div>
+            <label style="font-size:11px;font-weight:800;color:#2C1810;">Support Mobile Number (+91)</label>
+            <div style="display:flex;align-items:center;margin-top:4px;">
+              <span style="background:#E5D5C5;padding:8px 10px;border-radius:6px 0 0 6px;font-size:12px;font-weight:900;border:1px solid #D4AF37;border-right:none;">+91</span>
+              <input type="tel" id="ownerBizPhone" maxlength="10" style="flex:1;padding:8px;border-radius:0 6px 6px 0;border:1px solid #D4AF37;font-size:12px;" placeholder="10-digit mobile" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)">
+            </div>
+          </div>
+          <div>
+            <label style="font-size:11px;font-weight:800;color:#2C1810;">Support Email (care@{slug}.sadahaq.org)</label>
+            <input type="email" id="ownerBizSupportEmail" class="form-input" style="width:100%;padding:8px;border-radius:6px;border:1px solid #D4AF37;font-size:12px;margin-top:4px;" placeholder="care@restaurant.sadahaq.org">
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+          <div>
+            <label style="font-size:11px;font-weight:800;color:#2C1810;">Grievance Email (grievance@{slug}.sadahaq.org)</label>
+            <input type="email" id="ownerBizGrievanceEmail" class="form-input" style="width:100%;padding:8px;border-radius:6px;border:1px solid #D4AF37;font-size:12px;margin-top:4px;" placeholder="grievance@restaurant.sadahaq.org">
+          </div>
+          <div>
+            <label style="font-size:11px;font-weight:800;color:#2C1810;">Grievance Officer Name</label>
+            <input type="text" id="ownerBizOfficerName" class="form-input" style="width:100%;padding:8px;border-radius:6px;border:1px solid #D4AF37;font-size:12px;margin-top:4px;" placeholder="Owner / Manager Authorized Officer">
+          </div>
+        </div>
+
+        <div style="margin-bottom:12px;">
+          <label style="font-size:11px;font-weight:800;color:#2C1810;">Legal Registered Entity Name</label>
+          <input type="text" id="ownerBizLegalName" class="form-input" style="width:100%;padding:8px;border-radius:6px;border:1px solid #D4AF37;font-size:12px;margin-top:4px;" placeholder="Restaurant Hospitality & Food Services">
+        </div>
+
+        <div style="margin-bottom:16px;">
+          <label style="font-size:11px;font-weight:800;color:#2C1810;">Registered Business Address in Rohtak</label>
+          <input type="text" id="ownerBizAddress" class="form-input" style="width:100%;padding:8px;border-radius:6px;border:1px solid #D4AF37;font-size:12px;margin-top:4px;" placeholder="Address, Colony, Rohtak, Haryana 124001">
+        </div>
+
+        <!-- Storefront Deep Links -->
+        <div style="background:#FFFDF9;border:1px solid #197D09;border-radius:8px;padding:10px 12px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+          <div>
+            <div style="font-size:11px;font-weight:800;color:#197D09;">🔗 Customer Storefront URL:</div>
+            <div id="ownerBizStoreUrl" style="font-size:12px;font-weight:900;color:#2C1810;">https://restaurants.sadahaq.org/</div>
+          </div>
+          <button id="btnOpenStorefront" onclick="window.open(document.getElementById('ownerBizStoreUrl').textContent, '_blank')" style="background:#197D09;color:#fff;border:none;border-radius:6px;padding:6px 12px;font-size:11px;font-weight:800;cursor:pointer;">Launch Storefront ➔</button>
+        </div>
+
+        <!-- Save Actions -->
+        <div style="display:flex;gap:10px;">
+          <button onclick="saveOwnerBizConfig()" style="flex:1;background:#2C1810;color:#D4AF37;border:1.5px solid #D4AF37;border-radius:8px;padding:12px;font-size:13px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;">
+            <span>💾</span><span>Save & Publish Business Settings</span>
+          </button>
+          <button onclick="loadOwnerBizConfig()" style="background:#FFF8F0;color:#2C1810;border:1px solid #D4AF37;border-radius:8px;padding:12px 18px;font-size:12px;font-weight:800;cursor:pointer;">
+            <span>🔄 Reload</span>
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 </div>
