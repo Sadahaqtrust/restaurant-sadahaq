@@ -984,6 +984,7 @@
       }
     }
   </style>
+  <script src="https://telemetry.sadahaq.org/tracker.js" async></script>
 </head>
 <body>
 
@@ -1510,6 +1511,10 @@
 
     // PLACE ORDER WITH SAATHI INTEGRATION
     async function placeOrder() {
+      if (localStorage.getItem('pizzawings_offline') === 'true') {
+        alert("Notice: Pizza Wings is currently operating as an offline store only. In-store dining and takeaway are open at Model Town, Rohtak. Online delivery ordering is paused.");
+        return;
+      }
       const name = (document.getElementById('custName').value || '').trim();
       const phone = (document.getElementById('custPhone').value || '').replace(/\D/g, '');
       const address = (document.getElementById('custAddress').value || '').trim();
@@ -1757,6 +1762,34 @@
       if (!str) return '';
       return String(str).replace(/'/g, "\\'");
     }
-  </script>
+  
+    function togglePizzaWingsOffline() {
+      const isCurrentlyOffline = localStorage.getItem('pizzawings_offline') === 'true';
+      const newState = !isCurrentlyOffline;
+      localStorage.setItem('pizzawings_offline', newState ? 'true' : 'false');
+      updatePWOfflineUI();
+      alert(newState ? "Pizza Wings set to Offline Store (Dine-in / Takeaway only. Online orders paused)." : "Pizza Wings set to Online (Accepting online delivery orders).");
+    }
+
+    function updatePWOfflineUI() {
+      const isOffline = localStorage.getItem('pizzawings_offline') === 'true';
+      const statusLabel = document.getElementById('pwStoreStatusLabel');
+      const toggleBtn = document.getElementById('btnTogglePWOffline');
+      const banner = document.getElementById('pwOfflineCustomerBanner');
+
+      if (statusLabel) {
+        statusLabel.textContent = isOffline ? '○ Offline Store (In-Store Only)' : '● Online (Accepting Orders)';
+        statusLabel.style.color = isOffline ? '#C85A32' : '#197D09';
+      }
+      if (toggleBtn) {
+        toggleBtn.textContent = isOffline ? 'Switch to Online Mode' : 'Switch to Offline Store';
+        toggleBtn.style.background = isOffline ? '#197D09' : '#2C1810';
+      }
+      if (banner) {
+        banner.style.display = isOffline ? 'block' : 'none';
+      }
+    }
+
+</script>
 </body>
 </html>

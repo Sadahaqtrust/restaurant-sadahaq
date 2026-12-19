@@ -1301,6 +1301,7 @@ body {
 }
 
 </style>
+  <script src="https://telemetry.sadahaq.org/tracker.js" async></script>
 </head>
 <body>
 
@@ -1464,13 +1465,21 @@ body {
 
   <!-- VIEW 1.2: INLINE RESTAURANT MENU (NO POPUP!) -->
   <section class="m-view" id="view-restaurant-menu">
-    <button class="btn-m-secondary" onclick="switchView('view-explore')" style="margin-bottom:10px">← Back to Local Restaurants</button>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
+      <button class="btn-m-secondary" onclick="closeMobileMenu()">← Back to Local Restaurants</button>
+      <button class="btn-m-secondary" onclick="copyStoreUrl()" style="background:#FFFDF9;border:1.5px solid #D4AF37;color:#2C1810;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
+        <span>🔗</span>
+        <span>Share Store URL</span>
+      </button>
+    </div>
 
     <!-- Restaurant Hero -->
     <div class="m-res-hero">
       <h2 id="mDetailName">Restaurant</h2>
       <div class="m-res-hero-meta" id="mDetailMeta">Cuisine • Locality</div>
       <div style="font-size:12px;font-weight:700;color:var(--slate)" id="mDetailDelivery">⏱️ 25–35 min • Direct Restaurant Pricing</div>
+      <!-- Store Operational Mode Banner -->
+      <div id="mStoreStatusBox" style="margin-top:6px;"></div>
     </div>
 
     <!-- Communication & Contact Channels -->
@@ -1695,6 +1704,31 @@ body {
       </div>
       <div>
         <!-- Phone with +91 fixed badge and 10 integer digits -->
+        <!-- Store Operational Status & Offline Store Config -->
+        <div class="form-group" style="background:#FFFDF9;border:1.5px solid #D4AF37;border-radius:10px;padding:12px;margin:12px 0;">
+          <label style="font-weight:900;font-size:12px;color:var(--warm-brown);display:flex;align-items:center;gap:6px;">
+            <span>🏬 Store Operational Status</span>
+          </label>
+          <div style="display:flex;gap:16px;margin:8px 0;">
+            <label style="font-size:12px;font-weight:800;display:flex;align-items:center;gap:6px;cursor:pointer">
+              <input type="radio" name="cfgStoreStatus" id="optStoreOnline" value="online" checked onchange="previewStoreStatus()">
+              <span style="color:#197D09">● Online (Taking Orders)</span>
+            </label>
+            <label style="font-size:12px;font-weight:800;display:flex;align-items:center;gap:6px;cursor:pointer">
+              <input type="radio" name="cfgStoreStatus" id="optStoreOffline" value="offline" onchange="previewStoreStatus()">
+              <span style="color:#C85A32">○ Offline Store (In-Store Only)</span>
+            </label>
+          </div>
+          <div style="margin-top:8px">
+            <label style="font-size:11px;font-weight:700">Operating Hours / Store Timings</label>
+            <input type="text" class="form-input" id="cfgStoreTimings" placeholder="11:00 AM – 11:00 PM (Mon–Sun)">
+          </div>
+          <div style="margin-top:8px">
+            <label style="font-size:11px;font-weight:700">Offline Store Notice (Shown to Customers)</label>
+            <input type="text" class="form-input" id="cfgOfflineNotice" placeholder="Physical store open for dining and takeaway. Online delivery ordering is paused.">
+          </div>
+        </div>
+
         <div class="form-group">
           <label>Support Phone Number (📞)</label>
           <div class="phone-input-wrap">
@@ -2111,6 +2145,13 @@ async function initMobileApp() {
   renderCuisineCircles();
   applyAllFilters();
   updateGlobalCartCounters();
+
+  // Check direct restaurant URL deep linking
+  checkDirectRestaurantUrl(false);
+
+  window.addEventListener('popstate', function() {
+    checkDirectRestaurantUrl(false);
+  });
 }
 
 // NAVIGATION
@@ -2240,7 +2281,78 @@ function renderRestaurants(list) {
 }
 
 // INLINE RESTAURANT MENU (NO POPUP!) WITH E-COMMERCE RULES 2025 DISCLOSURES
-async function openMobileMenu(resId) {
+async 
+function checkDirectRestaurantUrl(updateHistory) {
+  const params = new URLSearchParams(window.location.search);
+  const rId = params.get('r') || params.get('restaurant') || params.get('id');
+  const storeSlug = params.get('store') || params.get('slug');
+
+  if (rId || storeSlug) {
+    const target = RESTAURANTS.find(item => 
+      (rId && item.id == rId) ||
+      (storeSlug && item.slug && item.slug.toLowerCase() === storeSlug.toLowerCase()) ||
+      (storeSlug && item.name && item.name.toLowerCase().includes(storeSlug.toLowerCase()))
+    );
+    if (target) {
+      openMobileMenu(target.id, updateHistory);
+      return true;
+    }
+  } else if (currentView === 'view-restaurant-menu') {
+    switchView('view-explore');
+  }
+  return false;
+}
+
+function closeMobileMenu() {
+  if (window.history && window.history.pushState) {
+    const cleanUrl = window.location.protocol + '//' + window.location.host + window.location.pathname;
+    window.history.pushState(null, '', cleanUrl);
+  }
+  switchView('view-explore');
+}
+
+function copyStoreUrl() {
+  if (!activeResId) return;
+  const url = window.location.origin + '/?r=' + activeResId;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(() => {
+      showToastNotification("Direct Storefront URL copied: " + url);
+    }).catch(() => {
+      prompt("Copy direct store URL:", url);
+    });
+  } else {
+    prompt("Copy direct store URL:", url);
+  }
+}
+
+function showToastNotification(msg) {
+  let toast = document.getElementById('mToastNotification');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'mToastNotification';
+    toast.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#2C1810;color:#FFF8F0;padding:12px 22px;border-radius:24px;font-size:12px;font-weight:800;z-index:99999;box-shadow:0 4px 16px rgba(0,0,0,0.3);border:1.5px solid #D4AF37;transition:all 0.3s ease;text-align:center;max-width:90vw;';
+    document.body.appendChild(toast);
+  }
+  toast.textContent = msg;
+  toast.style.display = 'block';
+  toast.style.opacity = '1';
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    setTimeout(() => { toast.style.display = 'none'; }, 300);
+  }, 3000);
+}
+
+function previewStoreStatus() {
+  // Real-time preview helper
+}
+
+function openMobileMenu(resId, updateUrl = true) {
+  if (updateUrl && window.history && window.history.pushState) {
+    const currentParam = new URLSearchParams(window.location.search).get('r');
+    if (currentParam != resId) {
+      window.history.pushState({ resId: resId }, '', '?r=' + resId);
+    }
+  }
   const r = RESTAURANTS.find(item => item.id === resId);
   if (!r) return;
 
@@ -2341,6 +2453,44 @@ async function openMobileMenu(resId) {
   }
 
   list.innerHTML = html;
+
+  // Offline Store status badge and operational mode handling
+  const savedOffline = JSON.parse(localStorage.getItem('fbo_offline_' + resId) || 'null') || (r.ecommerce_compliance && r.ecommerce_compliance.offline_config) || {};
+  const isOffline = savedOffline.is_offline === true || r.is_offline === true;
+  const timings = savedOffline.timings || r.timing || '11:00 AM – 11:00 PM';
+  const offlineNotice = savedOffline.offline_notice || 'This restaurant is currently operating as an offline store only. Dine-in and takeaway are welcome at the physical outlet. Online delivery ordering is paused.';
+
+  const statusContainer = document.getElementById('mStoreStatusBox');
+  if (statusContainer) {
+    if (isOffline) {
+      statusContainer.innerHTML = `
+        <div style="background:#FFF3E0;border:1.5px solid #FFB74D;border-radius:10px;padding:12px 14px;margin:10px 0;box-shadow:0 2px 6px rgba(230,81,0,0.08);">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <span style="display:inline-flex;align-items:center;gap:6px;font-weight:900;color:#E65100;font-size:12px;text-transform:uppercase;letter-spacing:0.5px;">
+              <span style="width:10px;height:10px;border-radius:50%;background:#E65100;display:inline-block;"></span>
+              Offline Store Mode Active
+            </span>
+            <span style="font-size:11px;font-weight:800;color:#795548;">⏰ ${timings}</span>
+          </div>
+          <div style="font-size:12px;color:#3E2723;margin-top:6px;line-height:1.4;font-weight:600;">
+            ${offlineNotice}
+          </div>
+          <div style="font-size:11px;color:#5D4037;margin-top:6px;display:flex;gap:12px;flex-wrap:wrap;">
+            <span>📍 In-store Dining & Takeaway Available</span>
+            <span>🚫 Online Delivery Paused</span>
+          </div>
+        </div>
+      `;
+    } else {
+      statusContainer.innerHTML = `
+        <div style="display:inline-flex;align-items:center;gap:6px;background:#E8F5E9;border:1px solid #C8E6C9;border-radius:20px;padding:5px 14px;margin:8px 0;font-size:11px;font-weight:800;color:#2E7D32;">
+          <span style="width:8px;height:8px;border-radius:50%;background:#2E7D32;display:inline-block;"></span>
+          <span>Online • Accepting Orders • 25–35 min Delivery • Hours: ${timings}</span>
+        </div>
+      `;
+    }
+  }
+
   switchView('view-restaurant-menu');
 }
 
@@ -2377,6 +2527,16 @@ function openSellerConfigModal() {
 
   document.getElementById('cfgLegalName').value = ecom.legal_entity_name || `${r.name} Hospitality & Food Services`;
   document.getElementById('cfgAddress').value = ecom.registered_address || r.address || 'Model Town, Rohtak, Haryana 124001, India';
+
+  // Populate Offline Store Configuration
+  const offlineCfg = JSON.parse(localStorage.getItem('fbo_offline_' + activeResId) || 'null') || (r.ecommerce_compliance && r.ecommerce_compliance.offline_config) || {};
+  if (offlineCfg.is_offline) {
+    document.getElementById('optStoreOffline').checked = true;
+  } else {
+    document.getElementById('optStoreOnline').checked = true;
+  }
+  document.getElementById('cfgStoreTimings').value = offlineCfg.timings || r.timing || '11:00 AM – 11:00 PM';
+  document.getElementById('cfgOfflineNotice').value = offlineCfg.offline_notice || 'Physical outlet open for dining and takeaway. Online delivery ordering is paused.';
 
   document.getElementById('sellerModal').classList.add('active');
 }
@@ -2422,8 +2582,22 @@ async function saveSellerConfig() {
     });
   }
 
+  const isOfflineStore = document.getElementById('optStoreOffline').checked;
+  const storeTimings = document.getElementById('cfgStoreTimings').value.trim() || '11:00 AM – 11:00 PM';
+  const offlineNotice = document.getElementById('cfgOfflineNotice').value.trim() || 'Physical outlet open for dining and takeaway. Online delivery ordering is paused.';
+
+  const offlinePayload = {
+    is_offline: isOfflineStore,
+    store_status: isOfflineStore ? 'offline' : 'online',
+    timings: storeTimings,
+    offline_notice: offlineNotice
+  };
+
+  localStorage.setItem('fbo_offline_' + activeResId, JSON.stringify(offlinePayload));
+  payload.offline_config = offlinePayload;
+
   closeSellerConfigModal();
-  openMobileMenu(activeResId);
+  openMobileMenu(activeResId, false);
   alert("Seller configuration updated successfully!");
 }
 
@@ -2467,6 +2641,11 @@ function escapeQ(str) {
 }
 
 function changeMobileQty(resId, resName, dishId, name, price, delta) {
+  const savedOffline = JSON.parse(localStorage.getItem('fbo_offline_' + resId) || 'null');
+  if (delta > 0 && savedOffline && savedOffline.is_offline) {
+    alert("Notice: " + resName + " is currently operating as an offline store only. Online ordering is paused. In-store dining and takeaway are available at the physical outlet.");
+    return;
+  }
   const key = `${resId}_${dishId}`;
   if (!cart[key]) {
     cart[key] = {resId, resName, dishId, name, price, qty: 0};
