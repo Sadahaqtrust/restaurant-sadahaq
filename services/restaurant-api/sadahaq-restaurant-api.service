@@ -1,0 +1,14 @@
+[Unit]
+Description=SadaHaq Restaurant REST API Service
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/listing/services/restaurant-api
+ExecStart=/usr/bin/python3 /opt/listing/services/restaurant-api/server_postgres.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

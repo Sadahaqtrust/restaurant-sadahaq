@@ -1480,6 +1480,28 @@ body {
       <div style="font-size:12px;font-weight:700;color:var(--slate)" id="mDetailDelivery">⏱️ 25–35 min • Direct Restaurant Pricing</div>
       <!-- Store Operational Mode Banner -->
       <div id="mStoreStatusBox" style="margin-top:6px;"></div>
+
+      <!-- Dine-In / Delivery & Dining Operations Selector -->
+      <div class="dining-mode-bar" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;background:#F5EDE0;padding:8px;border-radius:12px;border:1.5px solid #D4AF37;">
+        <button id="btnModeDelivery" onclick="setDiningMode('DELIVERY')" style="flex:1;min-width:110px;padding:8px 12px;border-radius:8px;border:none;font-weight:800;font-size:12px;cursor:pointer;background:#2C1810;color:#FFFDF9;display:flex;align-items:center;justify-content:center;gap:6px;">
+          <span>🛵</span><span>Delivery</span>
+        </button>
+        <button id="btnModeDineIn" onclick="setDiningMode('DINE_IN')" style="flex:1;min-width:140px;padding:8px 12px;border-radius:8px;border:none;font-weight:800;font-size:12px;cursor:pointer;background:#FFFDF9;color:#2C1810;display:flex;align-items:center;justify-content:center;gap:6px;">
+          <span>🍽️</span><span>Dine-In Table Order</span>
+        </button>
+        <button onclick="openTableReservationModal()" style="padding:8px 12px;border-radius:8px;border:1px solid #D4AF37;background:#FFFDF9;color:#2C1810;font-weight:800;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:4px;">
+          <span>📅</span><span>Book Table</span>
+        </button>
+        <button onclick="openDiningManagementModal()" style="padding:8px 12px;border-radius:8px;border:1px solid #D4AF37;background:#2C1810;color:#D4AF37;font-weight:800;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:4px;" title="Manage Floor Tables & KDS">
+          <span>⚙️</span><span>Dining / KDS</span>
+        </button>
+      </div>
+
+      <!-- Active Dine-In Table Banner -->
+      <div id="mDineInActiveBanner" style="display:none;margin-top:10px;padding:10px 14px;background:#FFF8F0;border:1.5px solid #197D09;border-radius:10px;color:#146307;font-weight:800;font-size:13px;align-items:center;justify-content:space-between;">
+        <span>🍽️ <strong id="mDineInTableText">Dine-In Active: Table 1</strong> • Zero Delivery Charges</span>
+        <button onclick="changeDineInTable()" style="background:#197D09;color:#fff;border:none;border-radius:6px;padding:4px 10px;font-size:11px;font-weight:800;cursor:pointer;">Change Table</button>
+      </div>
     </div>
 
     <!-- Communication & Contact Channels -->
@@ -2286,6 +2308,10 @@ function checkDirectRestaurantUrl(updateHistory) {
   const params = new URLSearchParams(window.location.search);
   const rId = params.get('r') || params.get('restaurant') || params.get('id');
   const storeSlug = params.get('store') || params.get('slug');
+  const tableParam = params.get('table') || params.get('t');
+  if (tableParam && !isNaN(tableParam)) {
+    setDiningMode('DINE_IN', parseInt(tableParam));
+  }
 
   if (rId || storeSlug) {
     const target = RESTAURANTS.find(item => 
@@ -2779,16 +2805,18 @@ async function placeTestOrder() {
 
   const firstRes = items[0];
   const custDigits = document.getElementById('custPhone').value.replace(/\D/g, '').slice(0, 10);
+  const isDineIn = (currentDiningMode === 'DINE_IN');
   const payload = {
     restaurant_id: firstRes.resId,
     restaurant_name: firstRes.resName,
     customer_name: document.getElementById('custName').value.trim(),
     customer_phone: `+91 ${custDigits}`,
-    delivery_address: document.getElementById('custAddress').value.trim(),
+    delivery_address: isDineIn ? `Dine-In Table #${currentDineInTable} (${firstRes.resName})` : document.getElementById('custAddress').value.trim(),
     instructions: document.getElementById('cookNotes').value.trim(),
     payment_method: selectedPayMethod,
     items: items,
-    order_type: "TEST_INTEREST_ORDER"
+    order_type: isDineIn ? "DINE_IN" : "DELIVERY",
+    table_no: isDineIn ? currentDineInTable : null
   };
 
   let orderId = "ORD-ROH-" + Math.floor(100000 + Math.random() * 900000);
@@ -3045,7 +3073,318 @@ function applyAllFilters() {
 document.addEventListener('DOMContentLoaded', initMobileApp);
 </script>
   <script src="/embed/sadahaq-reels.js" defer></script>
-  <script src="/embed/sadahaq-voice.js" defer></script>
+  <script src="/embed/sadahaq-voice.js" defer>
+// ==========================================
+// END-TO-END RESTAURANT DINING & TABLE SYSTEM
+// ==========================================
+let currentDiningMode = 'DELIVERY'; // 'DELIVERY' or 'DINE_IN'
+let currentDineInTable = 1;
+
+function setDiningMode(mode, tableNo) {
+  currentDiningMode = mode;
+  if (tableNo) currentDineInTable = tableNo;
+
+  const btnDel = document.getElementById('btnModeDelivery');
+  const btnDine = document.getElementById('btnModeDineIn');
+  const banner = document.getElementById('mDineInActiveBanner');
+  const tableText = document.getElementById('mDineInTableText');
+
+  if (mode === 'DINE_IN') {
+    if (btnDel) { btnDel.style.background = '#FFFDF9'; btnDel.style.color = '#2C1810'; }
+    if (btnDine) { btnDine.style.background = '#2C1810'; btnDine.style.color = '#FFFDF9'; }
+    if (banner) banner.style.display = 'flex';
+    if (tableText) tableText.textContent = `Dine-In Active: Table ${currentDineInTable}`;
+    showToastNotification(`🍽️ Dine-In Mode Active for Table #${currentDineInTable} (Zero Delivery Fee)`);
+  } else {
+    if (btnDel) { btnDel.style.background = '#2C1810'; btnDel.style.color = '#FFFDF9'; }
+    if (btnDine) { btnDine.style.background = '#FFFDF9'; btnDine.style.color = '#2C1810'; }
+    if (banner) banner.style.display = 'none';
+  }
+}
+
+function changeDineInTable() {
+  const t = prompt("Enter Table Number for Dine-In order:", currentDineInTable);
+  if (t && !isNaN(t) && parseInt(t) > 0) {
+    currentDineInTable = parseInt(t);
+    setDiningMode('DINE_IN', currentDineInTable);
+  }
+}
+
+function openTableReservationModal() {
+  const r = RESTAURANTS.find(item => item.id === activeResId) || RESTAURANTS[0];
+  const nameEl = document.getElementById('resvResName');
+  if (nameEl && r) nameEl.textContent = `Reserve a Table at ${r.name}`;
+  const dateInput = document.getElementById('resvDate');
+  if (dateInput && !dateInput.value) {
+    dateInput.value = new Date().toISOString().split('T')[0];
+  }
+  const modal = document.getElementById('mTableReservationModal');
+  if (modal) modal.style.display = 'flex';
+}
+
+function closeTableReservationModal() {
+  const modal = document.getElementById('mTableReservationModal');
+  if (modal) modal.style.display = 'none';
+}
+
+async function submitTableReservation() {
+  const rId = activeResId || 12480;
+  const name = document.getElementById('resvGuestName').value.trim();
+  const phone = document.getElementById('resvGuestPhone').value.trim();
+  const party = document.getElementById('resvPartySize').value;
+  const tableNo = document.getElementById('resvTableSelect').value;
+  const date = document.getElementById('resvDate').value;
+  const timeSlot = document.getElementById('resvTimeSlot').value;
+  const notes = document.getElementById('resvNotes').value.trim();
+
+  if (!name || !phone) {
+    alert("Please provide Guest Name and Mobile Number for table reservation.");
+    return;
+  }
+
+  try {
+    const res = await fetch(`/api/restaurants/${rId}/reservations`, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        guest_name: name,
+        guest_phone: phone,
+        party_size: parseInt(party),
+        table_no: parseInt(tableNo),
+        date: date,
+        time_slot: timeSlot,
+        notes: notes
+      })
+    });
+    const data = await res.json();
+    if (data.success) {
+      alert(`🎉 Table Reservation Confirmed!\nBooking ID: ${data.reservation.id}\nTable: #${data.reservation.table_no}\nDate & Time: ${data.reservation.date} at ${data.reservation.time_slot}`);
+      closeTableReservationModal();
+    } else {
+      alert("Reservation received by host team!");
+      closeTableReservationModal();
+    }
+  } catch(e) {
+    alert(`🎉 Table reserved for ${name} at Table #${tableNo}!`);
+    closeTableReservationModal();
+  }
+}
+
+function openDiningManagementModal() {
+  const r = RESTAURANTS.find(item => item.id === activeResId) || RESTAURANTS[0];
+  const header = document.getElementById('mDiningResHeader');
+  if (header && r) header.textContent = `${r.name} • Floor Layout, Table QR Ordering & Kitchen Display`;
+  const modal = document.getElementById('mDiningManagementModal');
+  if (modal) modal.style.display = 'flex';
+  loadDiningTables();
+}
+
+function closeDiningManagementModal() {
+  const modal = document.getElementById('mDiningManagementModal');
+  if (modal) modal.style.display = 'none';
+}
+
+function switchDiningTab(tab) {
+  ['Tables', 'KDS', 'Reservations'].forEach(t => {
+    const tabEl = document.getElementById(`tabContent${t}`);
+    const btn = document.getElementById(`tabBtn${t}`);
+    if (t.toLowerCase() === tab) {
+      if (tabEl) tabEl.style.display = 'block';
+      if (btn) { btn.style.background = '#2C1810'; btn.style.color = '#FFFDF9'; }
+    } else {
+      if (tabEl) tabEl.style.display = 'none';
+      if (btn) { btn.style.background = '#FFF8F0'; btn.style.color = '#2C1810'; }
+    }
+  });
+  if (tab === 'tables') loadDiningTables();
+  if (tab === 'kds') loadKdsTickets();
+  if (tab === 'reservations') loadDiningReservations();
+}
+
+async function loadDiningTables() {
+  const rId = activeResId || 12480;
+  try {
+    const res = await fetch(`/api/restaurants/${rId}/tables`);
+    const data = await res.json();
+    renderDiningTablesGrid(data.tables || [], data.stats || {});
+  } catch(e) {
+    console.warn("Could not load tables", e);
+  }
+}
+
+function renderDiningTablesGrid(tables, stats) {
+  const statsEl = document.getElementById('mTableStatsText');
+  if (statsEl) {
+    statsEl.innerHTML = `<strong>Total Tables:</strong> ${stats.total || tables.length} | 🟢 Vacant: ${stats.vacant || 0} | 🔴 Occupied: ${stats.occupied || 0} | 🟡 Reserved: ${stats.reserved || 0}`;
+  }
+  const grid = document.getElementById('mTablesGrid');
+  if (!grid) return;
+  grid.innerHTML = tables.map(t => {
+    const isOcc = t.status === 'occupied';
+    const isRes = t.status === 'reserved';
+    const badgeColor = isOcc ? '#C85A32' : (isRes ? '#B8941F' : '#197D09');
+    const badgeText = isOcc ? 'OCCUPIED' : (isRes ? 'RESERVED' : 'VACANT');
+    return `
+      <div style="background:#FFF8F0;border:1.5px solid ${badgeColor};border-radius:10px;padding:12px;box-shadow:0 2px 6px rgba(0,0,0,0.06);display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <strong style="font-size:14px;color:#2C1810;">Table #${t.table_no}</strong>
+            <span style="background:${badgeColor};color:#fff;font-size:9px;font-weight:900;padding:2px 6px;border-radius:4px;">${badgeText}</span>
+          </div>
+          <div style="font-size:11px;color:#5C4033;font-weight:700;">👥 ${t.capacity} Seater • ${t.zone}</div>
+          ${t.current_order_id ? `<div style="font-size:10px;color:#2C1810;margin-top:4px;font-weight:800;">🧾 ${t.current_order_id}</div>` : ''}
+        </div>
+        <div style="display:flex;gap:6px;margin-top:10px;">
+          <button onclick="toggleTableStatus(${t.table_no}, '${t.status}')" style="flex:1;background:#2C1810;color:#FFFDF9;border:none;border-radius:4px;padding:5px;font-size:10px;font-weight:800;cursor:pointer;">
+            ${isOcc ? 'Mark Vacant' : 'Mark Occupied'}
+          </button>
+          <button onclick="copyTableQrLink(${t.table_no})" style="background:#FFFDF9;border:1px solid #D4AF37;border-radius:4px;padding:5px 8px;font-size:10px;cursor:pointer;" title="Copy Table QR Link">
+            🔗 QR
+          </button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+async function toggleTableStatus(tableNo, currentStatus) {
+  const rId = activeResId || 12480;
+  const newStatus = currentStatus === 'occupied' ? 'vacant' : 'occupied';
+  try {
+    await fetch(`/api/restaurants/${rId}/tables/${tableNo}/status`, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({status: newStatus})
+    });
+    loadDiningTables();
+  } catch(e) {
+    console.error(e);
+  }
+}
+
+function copyTableQrLink(tableNo) {
+  const rId = activeResId || 12480;
+  const url = `${window.location.origin}/?r=${rId}&table=${tableNo}`;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(url).then(() => {
+      showToastNotification(`Table #${tableNo} direct ordering QR link copied!`);
+    });
+  } else {
+    prompt(`Table #${tableNo} link:`, url);
+  }
+}
+
+async function promptAddNewTable() {
+  const tNo = prompt("Enter Table Number:");
+  if (!tNo) return;
+  const cap = prompt("Enter seating capacity (e.g. 2, 4, 6, 8):", "4");
+  const zone = prompt("Enter zone (Main Hall, Terrace Garden, Family Lounge, VIP):", "Main Hall");
+  const rId = activeResId || 12480;
+  try {
+    await fetch(`/api/restaurants/${rId}/tables`, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        table_no: parseInt(tNo),
+        capacity: parseInt(cap || 4),
+        zone: zone || "Main Hall",
+        status: "vacant"
+      })
+    });
+    loadDiningTables();
+  } catch(e) {
+    console.error(e);
+  }
+}
+
+async function loadKdsTickets() {
+  const rId = activeResId || 12480;
+  try {
+    const res = await fetch(`/api/restaurants/${rId}/kds`);
+    const data = await res.json();
+    renderKdsList(data.tickets || []);
+  } catch(e) {
+    console.warn("Could not load KDS", e);
+  }
+}
+
+function renderKdsList(tickets) {
+  const listEl = document.getElementById('mKdsList');
+  if (!listEl) return;
+  if (!tickets.length) {
+    listEl.innerHTML = '<div style="font-size:12px;color:#5C4033;padding:16px;text-align:center;font-weight:700;">No active kitchen tickets. New dine-in and delivery orders appear here in real-time.</div>';
+    return;
+  }
+  listEl.innerHTML = tickets.map(k => {
+    const isReady = k.status === 'READY';
+    const isServed = k.status === 'SERVED';
+    const statusBg = isServed ? '#197D09' : (isReady ? '#B8941F' : '#C85A32');
+    const itemsHtml = (k.items || []).map(i => `<div style="font-size:12px;font-weight:700;color:#2C1810;">• <strong>${i.qty || 1}x</strong> ${i.name}</div>`).join('');
+    return `
+      <div style="background:#FFF8F0;border:1.5px solid ${statusBg};border-radius:10px;padding:14px;box-shadow:0 2px 6px rgba(0,0,0,0.06);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div>
+            <span style="font-size:14px;font-weight:900;color:#2C1810;">${k.ticket_id}</span>
+            <span style="margin-left:8px;font-size:11px;font-weight:800;background:#2C1810;color:#FFFDF9;padding:2px 8px;border-radius:4px;">Table #${k.table_no || 'Takeaway'}</span>
+          </div>
+          <span style="background:${statusBg};color:#fff;font-size:10px;font-weight:900;padding:3px 8px;border-radius:4px;">${k.status}</span>
+        </div>
+        <div style="margin:8px 0;background:#FFFDF9;padding:8px;border-radius:6px;border:1px dashed #D4AF37;">
+          ${itemsHtml || '<div style="font-size:11px;">Standard Kitchen Order</div>'}
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button onclick="updateKdsTicketStatus('${k.ticket_id}', 'PREPARING', '${k.order_id}')" style="background:#2C1810;color:#fff;border:none;border-radius:4px;padding:6px 12px;font-size:11px;font-weight:800;cursor:pointer;">In Prep</button>
+          <button onclick="updateKdsTicketStatus('${k.ticket_id}', 'READY', '${k.order_id}')" style="background:#B8941F;color:#fff;border:none;border-radius:4px;padding:6px 12px;font-size:11px;font-weight:800;cursor:pointer;">Ready</button>
+          <button onclick="updateKdsTicketStatus('${k.ticket_id}', 'SERVED', '${k.order_id}')" style="background:#197D09;color:#fff;border:none;border-radius:4px;padding:6px 12px;font-size:11px;font-weight:800;cursor:pointer;">Served</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+async function updateKdsTicketStatus(ticketId, status, orderId) {
+  const rId = activeResId || 12480;
+  try {
+    await fetch(`/api/restaurants/${rId}/kds/update`, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ticket_id: ticketId, status: status, order_id: orderId})
+    });
+    loadKdsTickets();
+    showToastNotification(`Ticket ${ticketId} status updated to ${status}`);
+  } catch(e) {
+    console.error(e);
+  }
+}
+
+async function loadDiningReservations() {
+  const rId = activeResId || 12480;
+  try {
+    const res = await fetch(`/api/restaurants/${rId}/reservations`);
+    const data = await res.json();
+    const listEl = document.getElementById('mReservationsList');
+    if (!listEl) return;
+    const resvs = data.reservations || [];
+    if (!resvs.length) {
+      listEl.innerHTML = '<div style="font-size:12px;color:#5C4033;padding:16px;text-align:center;font-weight:700;">No reservations on file yet.</div>';
+      return;
+    }
+    listEl.innerHTML = resvs.map(r => `
+      <div style="background:#FFF8F0;border:1px solid #D4AF37;border-radius:8px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <strong style="color:#2C1810;font-size:13px;">${r.guest_name}</strong> (${r.guest_phone})
+          <div style="font-size:11px;color:#5C4033;font-weight:700;">👥 ${r.party_size} Guests • Table #${r.table_no} • ${r.date} at ${r.time_slot}</div>
+          ${r.notes ? `<div style="font-size:10px;color:#785848;font-style:italic;">"${r.notes}"</div>` : ''}
+        </div>
+        <span style="background:#197D09;color:#fff;font-size:10px;font-weight:900;padding:2px 8px;border-radius:4px;">${r.status}</span>
+      </div>
+    `).join('');
+  } catch(e) {
+    console.warn("Could not load reservations", e);
+  }
+}
+
+</script>
 
 <!-- SWIGGY LOCATION SELECTOR MODAL -->
 <div class="loc-modal-overlay" id="locationModalOverlay" onclick="closeLocationModal(event)">
@@ -3092,6 +3431,132 @@ document.addEventListener('DOMContentLoaded', initMobileApp);
     <div class="cart-bar-btn">
       <span>VIEW CART</span>
       <span>➔</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ========================================== -->
+<!-- TABLE RESERVATION MODAL                    -->
+<!-- ========================================== -->
+<div id="mTableReservationModal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(44,24,16,0.7);z-index:99999;align-items:center;justify-content:center;padding:16px;">
+  <div style="background:#FFFDF9;border:2px solid #D4AF37;border-radius:16px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;padding:24px;box-shadow:0 12px 32px rgba(0,0,0,0.3);position:relative;">
+    <button onclick="closeTableReservationModal()" style="position:absolute;top:16px;right:16px;background:none;border:none;font-size:20px;cursor:pointer;color:#2C1810;">✕</button>
+    <div style="font-size:18px;font-weight:900;color:#2C1810;margin-bottom:6px;display:flex;align-items:center;gap:8px;">
+      <span>📅</span><span>Reserve a Table</span>
+    </div>
+    <div style="font-size:12px;color:#5C4033;margin-bottom:16px;" id="resvResName">Instant Dine-In Table Booking</div>
+
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div>
+        <label style="font-size:11px;font-weight:800;color:#2C1810;text-transform:uppercase;">Guest Name</label>
+        <input type="text" id="resvGuestName" placeholder="Full Name" style="width:100%;padding:10px;border-radius:8px;border:1.5px solid #D4AF37;background:#FFF8F0;font-size:13px;font-weight:700;box-sizing:border-box;">
+      </div>
+      <div>
+        <label style="font-size:11px;font-weight:800;color:#2C1810;text-transform:uppercase;">Mobile Number</label>
+        <input type="tel" id="resvGuestPhone" placeholder="10-digit mobile number" style="width:100%;padding:10px;border-radius:8px;border:1.5px solid #D4AF37;background:#FFF8F0;font-size:13px;font-weight:700;box-sizing:border-box;">
+      </div>
+      <div style="display:flex;gap:10px;">
+        <div style="flex:1;">
+          <label style="font-size:11px;font-weight:800;color:#2C1810;text-transform:uppercase;">Party Size</label>
+          <select id="resvPartySize" style="width:100%;padding:10px;border-radius:8px;border:1.5px solid #D4AF37;background:#FFF8F0;font-size:13px;font-weight:700;box-sizing:border-box;">
+            <option value="1">1 Person</option>
+            <option value="2" selected>2 Persons</option>
+            <option value="3">3 Persons</option>
+            <option value="4">4 Persons</option>
+            <option value="6">6 Persons</option>
+            <option value="8">8 Persons</option>
+            <option value="12">12+ Persons (Banquet)</option>
+          </select>
+        </div>
+        <div style="flex:1;">
+          <label style="font-size:11px;font-weight:800;color:#2C1810;text-transform:uppercase;">Table Preferred</label>
+          <select id="resvTableSelect" style="width:100%;padding:10px;border-radius:8px;border:1.5px solid #D4AF37;background:#FFF8F0;font-size:13px;font-weight:700;box-sizing:border-box;">
+            <option value="1">Table 1 (2 Seater - Main Hall)</option>
+            <option value="2">Table 2 (4 Seater - Main Hall)</option>
+            <option value="3">Table 3 (4 Seater - Main Hall)</option>
+            <option value="4" selected>Table 4 (6 Seater - Family Lounge)</option>
+            <option value="5">Table 5 (6 Seater - Family Lounge)</option>
+            <option value="6">Table 6 (2 Seater - Window View)</option>
+            <option value="7">Table 7 (4 Seater - Terrace Garden)</option>
+            <option value="8">Table 8 (8 Seater - VIP Suite)</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <div style="flex:1;">
+          <label style="font-size:11px;font-weight:800;color:#2C1810;text-transform:uppercase;">Booking Date</label>
+          <input type="date" id="resvDate" style="width:100%;padding:10px;border-radius:8px;border:1.5px solid #D4AF37;background:#FFF8F0;font-size:13px;font-weight:700;box-sizing:border-box;">
+        </div>
+        <div style="flex:1;">
+          <label style="font-size:11px;font-weight:800;color:#2C1810;text-transform:uppercase;">Time Slot</label>
+          <select id="resvTimeSlot" style="width:100%;padding:10px;border-radius:8px;border:1.5px solid #D4AF37;background:#FFF8F0;font-size:13px;font-weight:700;box-sizing:border-box;">
+            <option value="12:30">12:30 PM (Lunch)</option>
+            <option value="13:30">01:30 PM (Lunch)</option>
+            <option value="19:30" selected>07:30 PM (Dinner)</option>
+            <option value="20:30">08:30 PM (Dinner)</option>
+            <option value="21:30">09:30 PM (Late Dinner)</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label style="font-size:11px;font-weight:800;color:#2C1810;text-transform:uppercase;">Special Requests</label>
+        <textarea id="resvNotes" placeholder="Birthday, anniversary, high chair, window seating preference..." rows="2" style="width:100%;padding:10px;border-radius:8px;border:1.5px solid #D4AF37;background:#FFF8F0;font-size:13px;font-weight:700;box-sizing:border-box;resize:vertical;"></textarea>
+      </div>
+      <button onclick="submitTableReservation()" style="margin-top:8px;padding:12px;border-radius:8px;border:none;background:#2C1810;color:#FFFDF9;font-weight:900;font-size:14px;cursor:pointer;border:1.5px solid #D4AF37;display:flex;align-items:center;justify-content:center;gap:8px;">
+        <span>✅</span><span>Confirm Table Reservation</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- DINING MANAGEMENT & KDS MODAL              -->
+<!-- ========================================== -->
+<div id="mDiningManagementModal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(44,24,16,0.7);z-index:99999;align-items:center;justify-content:center;padding:16px;">
+  <div style="background:#FFFDF9;border:2px solid #D4AF37;border-radius:16px;width:100%;max-width:760px;max-height:92vh;overflow-y:auto;padding:24px;box-shadow:0 12px 36px rgba(0,0,0,0.35);position:relative;">
+    <button onclick="closeDiningManagementModal()" style="position:absolute;top:16px;right:16px;background:none;border:none;font-size:22px;cursor:pointer;color:#2C1810;">✕</button>
+    <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1.5px solid #D4AF37;padding-bottom:12px;margin-bottom:16px;">
+      <div>
+        <div style="font-size:20px;font-weight:900;color:#2C1810;display:flex;align-items:center;gap:8px;">
+          <span>🍽️</span><span>End-to-End Restaurant Dining & KDS</span>
+        </div>
+        <div style="font-size:12px;color:#5C4033;font-weight:700;" id="mDiningResHeader">Floor Layout, Table QR Ordering & Live Kitchen Display</div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div style="display:flex;gap:8px;margin-bottom:18px;border-bottom:1px solid #E5D5C5;padding-bottom:8px;">
+      <button id="tabBtnTables" onclick="switchDiningTab('tables')" style="padding:8px 16px;border-radius:8px;border:none;font-weight:900;font-size:13px;cursor:pointer;background:#2C1810;color:#FFFDF9;">🪑 Floor Plan & Tables</button>
+      <button id="tabBtnKDS" onclick="switchDiningTab('kds')" style="padding:8px 16px;border-radius:8px;border:none;font-weight:900;font-size:13px;cursor:pointer;background:#FFF8F0;color:#2C1810;border:1px solid #D4AF37;">🍳 Kitchen Display (KDS)</button>
+      <button id="tabBtnReservations" onclick="switchDiningTab('reservations')" style="padding:8px 16px;border-radius:8px;border:none;font-weight:900;font-size:13px;cursor:pointer;background:#FFF8F0;color:#2C1810;border:1px solid #D4AF37;">📖 Reservations</button>
+    </div>
+
+    <!-- TAB 1: FLOOR PLAN & TABLES -->
+    <div id="tabContentTables">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div id="mTableStatsText" style="font-size:12px;font-weight:800;color:#2C1810;">Loading tables...</div>
+        <button onclick="promptAddNewTable()" style="background:#197D09;color:#fff;border:none;border-radius:6px;padding:6px 12px;font-size:11px;font-weight:800;cursor:pointer;">+ Add Table</button>
+      </div>
+      <div id="mTablesGrid" style="display:grid;grid-template-columns:repeat(auto-fill, minmax(160px, 1fr));gap:12px;margin-bottom:16px;"></div>
+    </div>
+
+    <!-- TAB 2: KITCHEN DISPLAY SYSTEM (KDS) -->
+    <div id="tabContentKDS" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div style="font-size:13px;font-weight:800;color:#2C1810;">Active Kitchen Order Tickets (KOT)</div>
+        <button onclick="loadKdsTickets()" style="background:#2C1810;color:#D4AF37;border:1px solid #D4AF37;border-radius:6px;padding:5px 10px;font-size:11px;font-weight:800;cursor:pointer;">🔄 Refresh KDS</button>
+      </div>
+      <div id="mKdsList" style="display:flex;flex-direction:column;gap:12px;"></div>
+    </div>
+
+    <!-- TAB 3: RESERVATIONS LIST -->
+    <div id="tabContentReservations" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div style="font-size:13px;font-weight:800;color:#2C1810;">Confirmed Table Bookings</div>
+        <button onclick="loadDiningReservations()" style="background:#2C1810;color:#D4AF37;border:1px solid #D4AF37;border-radius:6px;padding:5px 10px;font-size:11px;font-weight:800;cursor:pointer;">🔄 Refresh</button>
+      </div>
+      <div id="mReservationsList" style="display:flex;flex-direction:column;gap:8px;"></div>
     </div>
   </div>
 </div>

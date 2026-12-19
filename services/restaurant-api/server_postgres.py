@@ -34,10 +34,38 @@ DATA_DIR.mkdir(parents=True, exist_ok=True)
 ORDERS_FILE = DATA_DIR / "orders.json"
 CHAT_FILE = DATA_DIR / "chat_messages.json"
 FBO_CONFIG_FILE = DATA_DIR / "fbo_configs.json"
+DINING_FILE = DATA_DIR / "dining_management.json"
 
 orders_db = {}
 chat_db = {}
 fbo_configs = {}
+dining_db = {"tables": {}, "reservations": {}, "kds": {}}
+
+def default_tables_for_res(res_id):
+    return [
+        {"table_no": 1, "capacity": 2, "zone": "Main Hall", "status": "vacant", "current_order_id": None},
+        {"table_no": 2, "capacity": 4, "zone": "Main Hall", "status": "vacant", "current_order_id": None},
+        {"table_no": 3, "capacity": 4, "zone": "Main Hall", "status": "occupied", "current_order_id": f"ORD-DINE-{res_id}-102"},
+        {"table_no": 4, "capacity": 6, "zone": "Family Lounge", "status": "vacant", "current_order_id": None},
+        {"table_no": 5, "capacity": 6, "zone": "Family Lounge", "status": "reserved", "current_order_id": None},
+        {"table_no": 6, "capacity": 2, "zone": "Window View", "status": "vacant", "current_order_id": None},
+        {"table_no": 7, "capacity": 4, "zone": "Terrace Garden", "status": "vacant", "current_order_id": None},
+        {"table_no": 8, "capacity": 8, "zone": "VIP Royal Suite", "status": "vacant", "current_order_id": None}
+    ]
+
+def get_res_tables(res_id):
+    rid_str = str(res_id)
+    if rid_str not in dining_db.setdefault("tables", {}):
+        dining_db["tables"][rid_str] = default_tables_for_res(res_id)
+        save_dining_state()
+    return dining_db["tables"][rid_str]
+
+def save_dining_state():
+    try:
+        with open(DINING_FILE, "w") as f:
+            json.dump(dining_db, f, indent=2)
+    except Exception as e:
+        print(f"Error saving dining state: {e}", file=sys.stderr)
 
 def load_local_state():
     global orders_db, chat_db, fbo_configs
@@ -50,6 +78,9 @@ def load_local_state():
     if FBO_CONFIG_FILE.exists():
         try: fbo_configs = json.load(open(FBO_CONFIG_FILE))
         except: fbo_configs = {}
+    if DINING_FILE.exists():
+        try: dining_db.update(json.load(open(DINING_FILE)))
+        except: pass
 
 load_local_state()
 
@@ -567,6 +598,53 @@ class RestaurantAPIHandler(BaseHTTPRequestHandler):
                 pg_pool.putconn(conn)
             return
 
+        # Restaurant Dining & Tables Query
+        match_tables = re.match(r"^/restaurants/(\d+)/tables$", path)
+        if match_tables:
+            rid = int(match_tables.group(1))
+            tables = get_res_tables(rid)
+            stats = {
+                "total": len(tables),
+                "vacant": sum(1 for t in tables if t.get("status") == "vacant"),
+                "occupied": sum(1 for t in tables if t.get("status") == "occupied"),
+                "reserved": sum(1 for t in tables if t.get("status") == "reserved"),
+                "billed": sum(1 for t in tables if t.get("status") == "billed")
+            }
+            self._send_json({"restaurant_id": rid, "tables": tables, "stats": stats})
+            return
+
+        # Restaurant Reservations Query
+        match_resv = re.match(r"^/restaurants/(\d+)/reservations$", path)
+        if match_resv:
+            rid_str = match_resv.group(1)
+            resv_list = dining_db.setdefault("reservations", {}).get(rid_str, [])
+            self._send_json({"restaurant_id": int(rid_str), "total": len(resv_list), "reservations": resv_list})
+            return
+
+        # Kitchen Display System (KDS) Query
+        match_kds = re.match(r"^/restaurants/(\d+)/kds$", path)
+        if match_kds:
+            rid_str = match_kds.group(1)
+            kds_list = dining_db.setdefault("kds", {}).get(rid_str, [])
+            # Also pull active dine-in orders from orders_db
+            res_orders = [
+                {
+                    "ticket_id": f"KOT-{o['order_id'][-4:]}",
+                    "order_id": o["order_id"],
+                    "order_type": o.get("order_type", "DINE_IN"),
+                    "table_no": o.get("table_no", 1),
+                    "items": o.get("items", []),
+                    "status": "PREPARING" if o.get("stage", 1) <= 2 else ("READY" if o.get("stage") == 3 else "SERVED"),
+                    "created_at": o.get("created_at"),
+                    "timestamp": o.get("timestamp", time.time())
+                }
+                for o in orders_db.values()
+                if str(o.get("restaurant_id")) == rid_str and o.get("order_type") == "DINE_IN"
+            ]
+            combined_kds = kds_list + res_orders
+            self._send_json({"restaurant_id": int(rid_str), "total": len(combined_kds), "tickets": combined_kds})
+            return
+
         # Seller Profile Query
         match_profile = re.match(r"^/restaurants/(\d+)/seller-profile$", path)
         if match_profile:
@@ -794,6 +872,9 @@ class RestaurantAPIHandler(BaseHTTPRequestHandler):
                     "gst": gst,
                     "total": total
                 },
+                "order_type": payload.get("order_type", "DELIVERY"),
+                "table_no": payload.get("table_no"),
+                "dining_notes": payload.get("dining_notes", ""),
                 "delivery_partner": {
                     "name": "Amit Kumar",
                     "phone": "+91 98123 45678",
@@ -906,6 +987,103 @@ class RestaurantAPIHandler(BaseHTTPRequestHandler):
                 self._send_json({"error": str(e)}, status=500)
             finally:
                 conn.close()
+            return
+
+        # Update Table Status
+        match_table_status = re.match(r"^/restaurants/(\d+)/tables/(\d+)/status$", path)
+        if match_table_status:
+            rid_str = match_table_status.group(1)
+            t_no = int(match_table_status.group(2))
+            new_status = payload.get("status", "vacant")
+            tables = get_res_tables(int(rid_str))
+            for t in tables:
+                if t.get("table_no") == t_no:
+                    t["status"] = new_status
+                    if new_status == "vacant":
+                        t["current_order_id"] = None
+                    elif payload.get("order_id"):
+                        t["current_order_id"] = payload.get("order_id")
+                    break
+            save_dining_state()
+            self._send_json({"success": True, "table_no": t_no, "status": new_status, "tables": tables})
+            return
+
+        # Manage / Bulk Update Tables
+        match_tables_post = re.match(r"^/restaurants/(\d+)/tables$", path)
+        if match_tables_post:
+            rid_str = match_tables_post.group(1)
+            if "tables" in payload:
+                dining_db.setdefault("tables", {})[rid_str] = payload["tables"]
+            elif "table_no" in payload:
+                tables = get_res_tables(int(rid_str))
+                t_no = int(payload["table_no"])
+                existing = False
+                for t in tables:
+                    if t.get("table_no") == t_no:
+                        t.update(payload)
+                        existing = True
+                        break
+                if not existing:
+                    tables.append({
+                        "table_no": t_no,
+                        "capacity": int(payload.get("capacity", 4)),
+                        "zone": payload.get("zone", "Main Hall"),
+                        "status": payload.get("status", "vacant"),
+                        "current_order_id": None
+                    })
+                dining_db.setdefault("tables", {})[rid_str] = tables
+            save_dining_state()
+            self._send_json({"success": True, "tables": get_res_tables(int(rid_str))})
+            return
+
+        # Create Table Reservation
+        match_resv_post = re.match(r"^/restaurants/(\d+)/reservations$", path)
+        if match_resv_post:
+            rid_str = match_resv_post.group(1)
+            resv_id = f"RES-{int(time.time()*1000)%1000000:06d}"
+            resv_record = {
+                "id": resv_id,
+                "guest_name": payload.get("guest_name", "Guest"),
+                "guest_phone": clean_phone(payload.get("guest_phone", "")),
+                "table_no": int(payload.get("table_no", 1)),
+                "party_size": int(payload.get("party_size", 2)),
+                "date": payload.get("date", time.strftime("%Y-%m-%d")),
+                "time_slot": payload.get("time_slot", "19:30"),
+                "notes": payload.get("notes", ""),
+                "status": "CONFIRMED",
+                "created_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+            }
+            resv_list = dining_db.setdefault("reservations", {}).setdefault(rid_str, [])
+            resv_list.append(resv_record)
+            # Mark table reserved
+            tables = get_res_tables(int(rid_str))
+            for t in tables:
+                if t.get("table_no") == resv_record["table_no"] and t.get("status") == "vacant":
+                    t["status"] = "reserved"
+                    break
+            save_dining_state()
+            self._send_json({"success": True, "reservation": resv_record}, status=201)
+            return
+
+        # Update KDS Ticket Status
+        match_kds_post = re.match(r"^/restaurants/(\d+)/kds/update$", path)
+        if match_kds_post:
+            rid_str = match_kds_post.group(1)
+            ticket_id = payload.get("ticket_id")
+            new_status = payload.get("status", "PREPARING")
+            kds_list = dining_db.setdefault("kds", {}).setdefault(rid_str, [])
+            for k in kds_list:
+                if k.get("ticket_id") == ticket_id:
+                    k["status"] = new_status
+                    break
+            # Also update linked order if present
+            order_id = payload.get("order_id")
+            if order_id and order_id in orders_db:
+                orders_db[order_id]["current_status"] = new_status.lower()
+                stage_map = {"RECEIVED": 1, "PREPARING": 2, "READY": 3, "SERVED": 4}
+                orders_db[order_id]["stage"] = stage_map.get(new_status, 2)
+            save_dining_state()
+            self._send_json({"success": True, "ticket_id": ticket_id, "status": new_status})
             return
 
         # Seller Profile Update
