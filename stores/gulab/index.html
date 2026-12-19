@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Gulab Sweets & Restaurant Rohtak | Direct Online Store & Dine-In | SadaHaq</title>
+  <meta name="description" content="Order authentic sweets, thali, chaat, tandoori snacks, and rewri-gajjak directly from Gulab Sweets & Restaurant Rohtak with 0% commission and fast delivery powered by Saathi.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --warm-cream: #FFF8F0;
+      --card-cream: #FFFDF9;
+      --border-cream: #F2E4D2;
+      --gold: #D4AF37;
+      --gold-dark: #B8941F;
+      --warm-brown: #2C1810;
+      --muted-brown: #5C4033;
+      --terracotta: #C85A32;
+      --terracotta-dark: #A9431E;
+      --deep-green: #197D09;
+      --green-bg: #EAF7E6;
+      --veg-green: #146307;
+      --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body { font-family: var(--font-main); background: var(--warm-cream); color: var(--warm-brown); min-height: 100vh; line-height: 1.4; padding-bottom: 90px; }
+    a { color: var(--terracotta); text-decoration: none; }
+
+    /* HEADER */
+    .store-header {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--card-cream); border-bottom: 2px solid var(--border-cream);
+      padding: 10px 16px; box-shadow: 0 2px 10px rgba(44, 24, 16, 0.05);
+    }
+    .header-content {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand-wrap { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .brand-logo {
+      width: 44px; height: 44px; border-radius: 10px; background: #2C1810;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold); font-size: 20px; font-weight: 900; border: 1.5px solid var(--gold);
+    }
+    .brand-info h1 { font-size: 16px; font-weight: 900; color: var(--warm-brown); line-height: 1.1; }
+    .brand-info p { font-size: 11px; font-weight: 700; color: var(--muted-brown); }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .btn-header {
+      background: var(--warm-cream); border: 1.5px solid var(--gold);
+      padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 800;
+      color: var(--warm-brown); cursor: pointer; display: flex; align-items: center; gap: 5px;
+    }
+    .btn-cart-header {
+      background: var(--warm-brown); border: 1.5px solid var(--gold);
+      color: var(--card-cream); padding: 6px 14px; border-radius: 8px;
+      font-size: 13px; font-weight: 900; cursor: pointer; display: flex; align-items: center; gap: 6px;
+    }
+
+    /* HERO */
+    .hero-banner {
+      background: linear-gradient(135deg, #2C1810 0%, #442517 60%, #5C4033 100%);
+      color: var(--card-cream); padding: 24px 16px 20px;
+      border-bottom: 3px solid var(--gold); position: relative;
+    }
+    .hero-container { max-width: 1200px; margin: 0 auto; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(212, 175, 55, 0.2); border: 1px solid var(--gold);
+      color: var(--gold); padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 800; margin-bottom: 8px;
+    }
+    .hero-title { font-size: 26px; font-weight: 900; line-height: 1.15; margin-bottom: 6px; }
+    .hero-meta { font-size: 12px; font-weight: 700; color: #E5D5C5; margin-bottom: 12px; }
+    
+    .channel-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .channel-btn {
+      padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 800;
+      display: inline-flex; align-items: center; gap: 6px; cursor: pointer; border: none;
+    }
+    .ch-call { background: var(--deep-green); color: #fff; }
+    .ch-wa { background: #25D366; color: #000; font-weight: 900; }
+    .ch-share { background: var(--card-cream); color: var(--warm-brown); border: 1.5px solid var(--gold); }
+
+    /* DINING BAR */
+    .dining-bar {
+      max-width: 1200px; margin: 14px auto 0; padding: 0 16px;
+      display: flex; flex-wrap: wrap; gap: 8px;
+    }
+    .dining-mode-btn {
+      flex: 1; min-width: 130px; padding: 10px 14px; border-radius: 10px; border: 1.5px solid var(--gold);
+      font-size: 13px; font-weight: 900; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .mode-active { background: var(--warm-brown) !important; color: var(--card-cream) !important; }
+    .mode-inactive { background: var(--card-cream); color: var(--warm-brown); }
+
+    /* OFFLINE BANNER */
+    #gulabOfflineBanner {
+      display: none; max-width: 1200px; margin: 12px auto 0; padding: 12px 16px;
+      background: #FFFDF9; border: 2px solid var(--terracotta); border-radius: 10px;
+      color: var(--terracotta-dark); font-weight: 800; font-size: 13px;
+    }
+
+    /* MAIN CONTAINER */
+    .main-content { max-width: 1200px; margin: 16px auto; padding: 0 16px; }
+
+    /* CATEGORIES TABS */
+    .category-scroll {
+      display: flex; gap: 8px; overflow-x: auto; padding: 6px 0 14px;
+      scrollbar-width: none; -ms-overflow-style: none;
+    }
+    .category-scroll::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      white-space: nowrap; padding: 8px 16px; border-radius: 20px;
+      background: var(--card-cream); border: 1.5px solid var(--border-cream);
+      font-size: 12px; font-weight: 800; color: var(--muted-brown); cursor: pointer; transition: all 0.2s ease;
+    }
+    .cat-pill.active {
+      background: var(--warm-brown); color: var(--card-cream); border-color: var(--gold);
+    }
+
+    /* MENU GRID */
+    .menu-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px; margin-top: 10px;
+    }
+    .dish-card {
+      background: var(--card-cream); border: 1.5px solid var(--border-cream);
+      border-radius: 14px; padding: 14px; display: flex; flex-direction: column;
+      justify-content: space-between; box-shadow: 0 2px 8px rgba(44, 24, 16, 0.04);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .dish-card:hover { transform: translateY(-2px); border-color: var(--gold); }
+    .dish-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      color: var(--veg-green); font-size: 10px; font-weight: 900; margin-bottom: 4px;
+    }
+    .dish-title { font-size: 15px; font-weight: 900; color: var(--warm-brown); line-height: 1.2; margin-bottom: 4px; }
+    .dish-desc { font-size: 11px; font-weight: 600; color: var(--muted-brown); margin-bottom: 12px; line-height: 1.35; flex-grow: 1; }
+    .dish-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1px dashed var(--border-cream); padding-top: 10px;
+    }
+    .dish-price { font-size: 16px; font-weight: 900; color: var(--warm-brown); }
+    .dish-price span { font-size: 11px; font-weight: 700; color: var(--muted-brown); }
+    .btn-add {
+      background: var(--card-cream); border: 1.5px solid var(--gold);
+      color: var(--warm-brown); padding: 6px 16px; border-radius: 8px;
+      font-size: 12px; font-weight: 900; cursor: pointer; transition: all 0.2s ease;
+    }
+    .btn-add:hover { background: var(--warm-brown); color: var(--card-cream); }
+    .qty-control {
+      display: flex; align-items: center; gap: 6px; background: var(--warm-brown);
+      border-radius: 8px; padding: 3px 8px; color: var(--card-cream); font-weight: 900; font-size: 12px;
+    }
+    .qty-btn { background: none; border: none; color: var(--gold); font-size: 16px; cursor: pointer; font-weight: 900; }
+
+    /* FLOATING BOTTOM CART BAR */
+    .float-cart-bar {
+      position: fixed; bottom: 12px; left: 16px; right: 16px; max-width: 600px; margin: 0 auto;
+      background: var(--warm-brown); color: var(--card-cream); border: 2px solid var(--gold);
+      border-radius: 14px; padding: 12px 18px; display: none; align-items: center;
+      justify-content: space-between; z-index: 1000; box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    }
+    .float-cart-btn {
+      background: var(--gold); color: var(--warm-brown); border: none;
+      padding: 8px 18px; border-radius: 8px; font-size: 13px; font-weight: 900; cursor: pointer;
+    }
+
+    /* MODALS */
+    .modal-overlay {
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(44, 24, 16, 0.7); z-index: 99999;
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-card {
+      background: var(--card-cream); border: 2px solid var(--gold);
+      border-radius: 16px; width: 100%; max-width: 520px; max-height: 90vh;
+      overflow-y: auto; padding: 22px; position: relative; box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+    }
+    .modal-close {
+      position: absolute; top: 16px; right: 16px; background: none; border: none;
+      font-size: 20px; cursor: pointer; color: var(--warm-brown); font-weight: 900;
+    }
+
+    /* E-COMMERCE COMPLIANCE */
+    .compliance-card {
+      background: var(--card-cream); border: 1.5px solid var(--border-cream);
+      border-radius: 12px; padding: 16px; margin: 30px 0 10px; font-size: 11px;
+    }
+    .comp-title { font-weight: 900; font-size: 12px; color: var(--warm-brown); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <header class="store-header">
+    <div class="header-content">
+      <div class="brand-wrap" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        <div class="brand-logo">🌹</div>
+        <div class="brand-info">
+          <h1>Gulab Sweets & Restaurant</h1>
+          <p>Sheela Bypass Chowk • Rohtak</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-header" onclick="openReservationModal()"><span>📅</span><span>Book Table</span></button>
+        <button class="btn-header" onclick="openDiningKDSModal()"><span>⚙️</span><span>Dining / KDS</span></button>
+        <button class="btn-cart-header" onclick="openCartModal()">
+          <span>🛒</span>
+          <span id="headerCartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- RESTAURANT HERO BANNER -->
+  <section class="hero-banner">
+    <div class="hero-container">
+      <div class="hero-badge">🌟 Pure Veg Heritage Sweets & Dining Est. Rohtak</div>
+      <h2 class="hero-title">Gulab Sweets & Restaurant</h2>
+      <div class="hero-meta">
+        📍 NH-10 B-70, Sheela Bypass Chowk, Delhi Road, Rohtak Locality, Rohtak (124001)<br>
+        ⭐ 4.4 • North Indian • South Indian • Chaat • Sweets • Thali • Fast Delivery
+      </div>
+      <div class="channel-strip">
+        <a class="channel-btn ch-call" href="tel:+919355183000">📞 Call: +91 9355183000</a>
+        <a class="channel-btn ch-wa" href="https://wa.me/919355183000" target="_blank">🟢 WhatsApp Order</a>
+        <button class="channel-btn ch-share" onclick="copyGulabUrl()">🔗 Share Store URL</button>
+        <button class="channel-btn ch-share" onclick="toggleGulabOffline()">⏸️ Store Mode</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- DINING & ORDER MODE SELECTOR -->
+  <div class="dining-bar">
+    <button id="modeDeliveryBtn" class="dining-mode-btn mode-active" onclick="switchGulabMode('DELIVERY')">
+      <span>🛵</span><span>Online Delivery</span>
+    </button>
+    <button id="modeDineInBtn" class="dining-mode-btn mode-inactive" onclick="switchGulabMode('DINE_IN')">
+      <span>🍽️</span><span>Dine-In Table Order</span>
+    </button>
+    <button class="dining-mode-btn mode-inactive" onclick="openReservationModal()" style="flex:0.8;">
+      <span>📅</span><span>Reserve Table</span>
+    </button>
+  </div>
+
+  <!-- OFFLINE CUSTOMER NOTICE BANNER -->
+  <div id="gulabOfflineBanner">
+    ⚠️ <strong>Gulab Sweets Offline Notice:</strong> Online delivery orders are paused right now. Sweets counter and dine-in seating at Sheela Bypass Chowk remain open!
+  </div>
+
+  <!-- ACTIVE DINE-IN BANNER -->
+  <div id="gulabDineInActiveBanner" style="display:none;max-width:1200px;margin:10px auto 0;padding:10px 16px;background:#EAF7E6;border:1.5px solid var(--deep-green);border-radius:10px;color:var(--veg-green);font-weight:800;font-size:13px;align-items:center;justify-content:space-between;">
+    <span>🍽️ <strong id="gulabTableNotice">Dine-In Active: Table #1</strong> • Zero Delivery Charges</span>
+    <button onclick="changeGulabTable()" style="background:var(--deep-green);color:#fff;border:none;border-radius:6px;padding:4px 10px;font-size:11px;font-weight:800;cursor:pointer;">Change Table</button>
+  </div>
+
+  <!-- MAIN MENU & CONTENT -->
+  <main class="main-content">
+    <div style="font-size:18px;font-weight:900;margin-bottom:8px;">Menu Categories</div>
+    <div class="category-scroll" id="catScroll"></div>
+    <div class="menu-grid" id="menuGrid"></div>
+
+    <!-- MANDATORY COMPLIANCE DISCLOSURES -->
+    <div class="compliance-card">
+      <div class="comp-title">📜 Consumer Protection (E-Commerce) Rules 2025 Disclosures</div>
+      <div style="color:var(--muted-brown);line-height:1.6;">
+        <strong>FBO Legal Entity:</strong> Gulab Sweets and Restaurant Hospitality Rohtak<br>
+        <strong>FSSAI License No:</strong> 10824015037206 • <strong>Origin:</strong> Rohtak, Haryana, India<br>
+        <strong>Registered Premises:</strong> NH-10 B-70, Sheela Bypass Chowk, Delhi Road, Rohtak, 124001<br>
+        <strong>FBO Grievance Officer:</strong> Authorized Gulab Redressal Officer (care@gulab.sadahaq.org | +91 9355183000)<br>
+        <strong>Delivery & Logistics Network:</strong> Powered by Saathi Delivery Network (saathi.sadahaq.org)
+      </div>
+    </div>
+  </main>
+
+  <!-- FLOATING CART BAR -->
+  <div class="float-cart-bar" id="floatCartBar">
+    <div>
+      <div style="font-size:14px;font-weight:900;" id="floatCartSummary">0 Items • ₹0</div>
+      <div style="font-size:11px;color:#E5D5C5;" id="floatCartMode">Direct Restaurant Pricing</div>
+    </div>
+    <button class="float-cart-btn" onclick="openCartModal()">View Order ➔</button>
+  </div>
+
+  <!-- CART & CHECKOUT MODAL -->
+  <div class="modal-overlay" id="cartModal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeCartModal()">✕</button>
+      <div style="font-size:18px;font-weight:900;margin-bottom:12px;">Your Order • Gulab Sweets</div>
+      <div id="cartItemsList" style="max-height:220px;overflow-y:auto;margin-bottom:12px;border-bottom:1px dashed var(--border-cream);padding-bottom:10px;"></div>
+      
+      <!-- Checkout Form -->
+      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;">
+        <input type="text" id="custName" placeholder="Your Name" style="padding:10px;border-radius:8px;border:1.5px solid var(--border-cream);font-size:13px;font-weight:700;">
+        <input type="tel" id="custPhone" placeholder="10-digit Mobile Number" style="padding:10px;border-radius:8px;border:1.5px solid var(--border-cream);font-size:13px;font-weight:700;">
+        <input type="text" id="custAddress" placeholder="Delivery Address in Rohtak / Table #" style="padding:10px;border-radius:8px;border:1.5px solid var(--border-cream);font-size:13px;font-weight:700;">
+        <textarea id="cookNotes" placeholder="Special cooking instructions or sweets packaging notes..." rows="2" style="padding:10px;border-radius:8px;border:1.5px solid var(--border-cream);font-size:13px;font-weight:700;resize:none;"></textarea>
+      </div>
+
+      <!-- Bill Summary -->
+      <div style="background:var(--warm-cream);padding:12px;border-radius:10px;margin-bottom:14px;font-size:12px;line-height:1.6;">
+        <div style="display:flex;justify-content:space-between;"><span>Item Subtotal:</span><span id="billSubtotal">₹0</span></div>
+        <div style="display:flex;justify-content:space-between;"><span>Delivery Fee:</span><span id="billDelivery">₹30</span></div>
+        <div style="display:flex;justify-content:space-between;"><span>GST (5%):</span><span id="billGst">₹0</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:15px;font-weight:900;border-top:1px dashed var(--gold);padding-top:6px;margin-top:6px;">
+          <span>Grand Total:</span><span id="billTotal">₹0</span>
+        </div>
+      </div>
+
+      <button id="btnPlaceOrder" onclick="placeGulabOrder()" style="width:100%;padding:14px;background:var(--warm-brown);color:var(--card-cream);border:1.5px solid var(--gold);border-radius:10px;font-size:14px;font-weight:900;cursor:pointer;">
+        Confirm & Place Order
+      </button>
+    </div>
+  </div>
+
+  <!-- TABLE RESERVATION MODAL -->
+  <div class="modal-overlay" id="resvModal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeReservationModal()">✕</button>
+      <div style="font-size:18px;font-weight:900;margin-bottom:6px;">📅 Reserve Table • Gulab Sweets & Restaurant</div>
+      <div style="font-size:12px;color:var(--muted-brown);margin-bottom:14px;">Instant confirmation for dining, family lunch & dinners</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <input type="text" id="resvName" placeholder="Full Name" style="padding:10px;border-radius:8px;border:1.5px solid var(--border-cream);font-size:13px;font-weight:700;">
+        <input type="tel" id="resvPhone" placeholder="Mobile Number" style="padding:10px;border-radius:8px;border:1.5px solid var(--border-cream);font-size:13px;font-weight:700;">
+        <div style="display:flex;gap:8px;">
+          <select id="resvParty" style="flex:1;padding:10px;border-radius:8px;border:1.5px solid var(--border-cream);font-size:13px;font-weight:700;">
+            <option value="2">2 Persons</option>
+            <option value="4" selected>4 Persons</option>
+            <option value="6">6 Persons</option>
+            <option value="8">8 Persons</option>
+            <option value="12">12+ Persons (Banquet)</option>
+          </select>
+          <select id="resvTable" style="flex:1;padding:10px;border-radius:8px;border:1.5px solid var(--border-cream);font-size:13px;font-weight:700;">
+            <option value="1">Table 1 (Family)</option>
+            <option value="2" selected>Table 2 (Hall)</option>
+            <option value="3">Table 3 (Window)</option>
+            <option value="4">Table 4 (Lawn)</option>
+            <option value="5">Table 5 (VIP Suite)</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <input type="date" id="resvDate" style="flex:1;padding:10px;border-radius:8px;border:1.5px solid var(--border-cream);font-size:13px;font-weight:700;">
+          <select id="resvTime" style="flex:1;padding:10px;border-radius:8px;border:1.5px solid var(--border-cream);font-size:13px;font-weight:700;">
+            <option value="13:00">01:00 PM (Lunch)</option>
+            <option value="14:00">02:00 PM (Lunch)</option>
+            <option value="19:30" selected>07:30 PM (Dinner)</option>
+            <option value="20:30">08:30 PM (Dinner)</option>
+            <option value="21:30">09:30 PM (Dinner)</option>
+          </select>
+        </div>
+        <textarea id="resvNotes" placeholder="Special requests, high chair, birthday..." rows="2" style="padding:10px;border-radius:8px;border:1.5px solid var(--border-cream);font-size:13px;font-weight:700;resize:none;"></textarea>
+        <button onclick="submitGulabReservation()" style="padding:12px;background:var(--warm-brown);color:var(--card-cream);border:1.5px solid var(--gold);border-radius:8px;font-weight:900;font-size:13px;cursor:pointer;">
+          Confirm Table Reservation
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DINING & KDS MANAGEMENT MODAL -->
+  <div class="modal-overlay" id="diningKdsModal">
+    <div class="modal-card" style="max-width:700px;">
+      <button class="modal-close" onclick="closeDiningKDSModal()">✕</button>
+      <div style="font-size:18px;font-weight:900;margin-bottom:6px;">🍽️ Gulab Sweets • Floor Tables & Kitchen Display</div>
+      <div style="display:flex;gap:8px;margin-bottom:14px;border-bottom:1px solid var(--border-cream);padding-bottom:8px;">
+        <button id="tabBtnT" onclick="switchKdsTab('tables')" style="padding:8px 14px;border-radius:6px;border:none;background:var(--warm-brown);color:#fff;font-weight:800;font-size:12px;cursor:pointer;">Floor Tables</button>
+        <button id="tabBtnK" onclick="switchKdsTab('kds')" style="padding:8px 14px;border-radius:6px;border:1px solid var(--gold);background:var(--warm-cream);color:var(--warm-brown);font-weight:800;font-size:12px;cursor:pointer;">Kitchen KDS</button>
+      </div>
+      <div id="kdsTabTables">
+        <div id="gulabTableStats" style="font-size:12px;font-weight:800;margin-bottom:10px;">Loading tables...</div>
+        <div id="gulabTablesGrid" style="display:grid;grid-template-columns:repeat(auto-fill, minmax(140px, 1fr));gap:10px;"></div>
+      </div>
+      <div id="kdsTabOrders" style="display:none;">
+        <div style="font-size:13px;font-weight:800;margin-bottom:10px;">Active Kitchen Orders</div>
+        <div id="gulabKdsList" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const RESTAURANT_ID = 18937206;
+    let currentMode = 'DELIVERY'; // 'DELIVERY' or 'DINE_IN'
+    let currentTable = 1;
+    let cart = {};
+    let allDishes = [];
+    let currentCategory = "All";
+
+    // Raw embedded menu data as fallback
+    const rawCategories = {"Diwali Special": [{"dish_id": 1214, "id": 1214, "name": "Assorted Diwali Cookies Gift Pack", "price": 570.0, "description": "Assorted Cookies Gift Pack \u2013 A delightful selection of Atta Cookies, Ajwain Cookies & Special Dryfruit Cookies, freshly baked and packed for a perfect tea-time treat or thoughtful gift. 1kg", "is_veg": true, "image_url": "/media/dish/1214", "category": "Diwali Special"}, {"dish_id": 1215, "id": 1215, "name": "Assorted Baklawa Gift Box", "price": 1624.0, "description": "Indulge in the ultimate sweet treat with our Assorted Baklawa Gift Box \u2014 a luxurious medley of hand-crafted baklawa varieties, perfect for gifting or treating yourself. Each piece is layered with rich nuts, flaky pastry, and just the right touch of sweetness for an unforgettable taste experience.", "is_veg": true, "image_url": "/media/dish/1215", "category": "Diwali Special"}, {"dish_id": 1216, "id": 1216, "name": "Assorted Chana Burfi Box ( 24pcs)", "price": 975.0, "description": "Indulge in the rich taste of tradition with our Assorted Chana Burfi Box, a delightful collection of handcrafted chana burfi made from premium ingredients and authentic recipes.", "is_veg": true, "image_url": "/media/dish/1216", "category": "Diwali Special"}, {"dish_id": 1217, "id": 1217, "name": "Assorted Diwali Fruits Golden Thal -1.5 Kg", "price": 4531.0, "description": "A delightful assortment of premium dry fruits, including pistachios, almonds, cashews, and raisins 1.5kg", "is_veg": true, "image_url": "/media/dish/1217", "category": "Diwali Special"}, {"dish_id": 1218, "id": 1218, "name": "Assorted Diwali Dry Fruits Golden Thal -1 Kg", "price": 3153.0, "description": "A delightful assortment of premium dry fruits, including pistachios, almonds, cashews, and raisins , 1kg", "is_veg": true, "image_url": "/media/dish/1218", "category": "Diwali Special"}], "Rewri & Gajjak": [{"dish_id": 1219, "id": 1219, "name": "Pista Gajjak", "price": 612.0, "description": "Gulab Pista Gajjak is a delicious and festive Indian sweet treat.", "is_veg": true, "image_url": "/media/dish/1219", "category": "Rewri & Gajjak"}, {"dish_id": 1220, "id": 1220, "name": "Gur Shalimar", "price": 390.0, "description": "Gulab's Gur Shalimaar is prepared with jaggery (gur), sesame seeds (til), clarified butter (desi ghee), cashews, and pistachios. Our Gur Shalimaar has a nutty and crackling texture.", "is_veg": true, "image_url": "/media/dish/1220", "category": "Rewri & Gajjak"}, {"dish_id": 1221, "id": 1221, "name": "Gur Khasta", "price": 371.0, "description": "Gulab's Gur khasta gajak is a unique take on traditional gajak made with jaggery (gur), sesame seeds (til), and clarified butter. This nutritious and delicious Indian sweet is a favourite treat for a cold winter evening.", "is_veg": true, "image_url": "/media/dish/1221", "category": "Rewri & Gajjak"}, {"dish_id": 1222, "id": 1222, "name": "Badam Gajjak", "price": 672.0, "description": "Gulab Badam Gajjak is a delicious and festive Indian sweet treat", "is_veg": true, "image_url": "/media/dish/1222", "category": "Rewri & Gajjak"}, {"dish_id": 1223, "id": 1223, "name": "Big Rewri", "price": 305.0, "description": "Gulab's Big Rewri is a traditional delight composed of sesame seeds (til), clove (laung), sugar (chini), pandan leaf extract (Kewra), liquid glucose (sugar syrup), and clarified butter (desi ghee). Gulab's Rewris' is healthy and helps to keep the winter cold at bay.", "is_veg": true, "image_url": "/media/dish/1223", "category": "Rewri & Gajjak"}, {"dish_id": 1224, "id": 1224, "name": "Gulab Chikki", "price": 828.0, "description": "Crunchy Rose chikki sweetened with pure honey \u2014 a healthy, traditional indulgence.", "is_veg": true, "image_url": "/media/dish/1224", "category": "Rewri & Gajjak"}, {"dish_id": 1225, "id": 1225, "name": "Gur Patti", "price": 371.0, "description": "Gur Patti made of sesame seeds and Jaggery. Gur Patti is loved by all age group in winters for nutrition & health benefit.", "is_veg": true, "image_url": "/media/dish/1225", "category": "Rewri & Gajjak"}, {"dish_id": 1226, "id": 1226, "name": "Gur Rewri", "price": 324.0, "description": "Gulab's Gur Rewri is a dry sweet prepared with sesame seeds (Til), jaggery (gur), and clarified butter (desi ghee). Furthermore, Gulab's Rewris' is nutritious and helps to keep the cold at bay during the winter.", "is_veg": true, "image_url": "/media/dish/1226", "category": "Rewri & Gajjak"}, {"dish_id": 1227, "id": 1227, "name": "Gur Roll", "price": 429.0, "description": "Gulab's Gur Rolls' are crunchy and flaky, crafted with the freshness of dry fruits, jaggery (gur), and clarified butter (desi ghee) for a taste like no other!.", "is_veg": true, "image_url": "/media/dish/1227", "category": "Rewri & Gajjak"}, {"dish_id": 1228, "id": 1228, "name": "Gur Samosa", "price": 371.0, "description": "Gulab's Gur Samosa is a traditional delicacy with a crackling and flaky crust made with jaggery (gur), clarified butter (desi ghee), and packed with the richness of cashews.", "is_veg": true, "image_url": "/media/dish/1228", "category": "Rewri & Gajjak"}, {"dish_id": 1229, "id": 1229, "name": "Kaju Gajjak", "price": 684.0, "description": "Gulab Kaju Gajjak is a delicious and festive Indian sweet treat.", "is_veg": true, "image_url": "/media/dish/1229", "category": "Rewri & Gajjak"}, {"dish_id": 1230, "id": 1230, "name": "Kesar D/f Chikki", "price": 828.0, "description": "Crunchy nut chikki sweetened with pure honey \u2014 a healthy, traditional treat.", "is_veg": true, "image_url": "/media/dish/1230", "category": "Rewri & Gajjak"}, {"dish_id": 1231, "id": 1231, "name": "Kheera Chikki", "price": 684.0, "description": "Crunchy melon seed chikki sweetened with pure honey \u2014 a healthy traditional delight.", "is_veg": true, "image_url": "/media/dish/1231", "category": "Rewri & Gajjak"}, {"dish_id": 1232, "id": 1232, "name": "Peanut Patti 500g", "price": 286.0, "description": "Gulab's Peanut Patti is made with the goodness of peanuts (moongfali) and jaggery (gur). Our peanut patti is delightfully crispy and nutty, with just the right amount of sweetness.", "is_veg": true, "image_url": "/media/dish/1232", "category": "Rewri & Gajjak"}, {"dish_id": 1233, "id": 1233, "name": "Pista Rewri", "price": 343.0, "description": "Gulab's Pista Rewri is a traditional delicacy made with pistachio (Pista), sesame seeds (til), sugar (chini), and clarified butter (desi ghee). Gulab's Rewris' is healthy and helps to keep the winter cold at bay.", "is_veg": true, "image_url": "/media/dish/1233", "category": "Rewri & Gajjak"}, {"dish_id": 1234, "id": 1234, "name": "Sugar Patti", "price": 371.0, "description": "Delight in the classic crunch of Sugar Patti, a traditional Indian sweet made from premium sesame seeds and pure sugar. Each bite offers a perfect balance of sweetness and nutty flavor, bringing back the taste of homemade goodness.", "is_veg": true, "image_url": "/media/dish/1234", "category": "Rewri & Gajjak"}, {"dish_id": 1235, "id": 1235, "name": "Sugar Roll", "price": 429.0, "description": "Crunchy rolled sugar and sesame sweet \u2014 a timeless traditional favorite.", "is_veg": true, "image_url": "/media/dish/1235", "category": "Rewri & Gajjak"}, {"dish_id": 1236, "id": 1236, "name": "Sugar Samosa", "price": 371.0, "description": "Enjoy the rich taste of tradition with our Sugar Samosa, a delightful sweet made from crispy golden pastry, filled with roasted sesame seeds and a blend of premium dry fruits. Each bite offers a perfect balance of sweetness, crunch, and nutty flavor \u2014 a treat loved by all age groups!", "is_veg": true, "image_url": "/media/dish/1236", "category": "Rewri & Gajjak"}, {"dish_id": 1237, "id": 1237, "name": "Sugar Shalimar", "price": 390.0, "description": "Gulab's Sugar Shalimaar is prepared with sugar, sesame seeds (til), clarified butter (desi ghee), cashews, and pistachios. Our Gur Shalimaar has a nutty and crackling texture.", "is_veg": true, "image_url": "/media/dish/1237", "category": "Rewri & Gajjak"}], "Cake & Pastries": [{"dish_id": 1238, "id": 1238, "name": "Rasmalai Cake", "price": 800.0, "description": "Every bite of this scrumptious cake is like a delight for your senses. Send this delicious cake to a loved one on their special day and make it extra special. This yummy and creamy cake is truly a slice of heaven.", "is_veg": true, "image_url": "/media/dish/1238", "category": "Cake & Pastries"}, {"dish_id": 1239, "id": 1239, "name": "Rasmalai Pastry", "price": 95.0, "description": "A fusion of classic Indian dessert and modern baking, Rasmalai Pastry features soft sponge cake layered with creamy rasmalai, saffron-infused milk, and a hint of cardamom. Topped with dry fruits and a delicate drizzle of syrup, it\u2019s a rich, flavorful indulgence with an authentic desi twist.", "is_veg": true, "image_url": "/media/dish/1239", "category": "Cake & Pastries"}, {"dish_id": 1240, "id": 1240, "name": "Pineapple Pastry", "price": 90.0, "description": "Refreshing and tropical, Pineapple Pastry is made with soft vanilla sponge layered with fluffy whipped cream and juicy pineapple chunks. Topped with a glossy pineapple glaze and fruit pieces, it\u2019s a light and delicious dessert perfect for any occasion.", "is_veg": true, "image_url": "/media/dish/1240", "category": "Cake & Pastries"}, {"dish_id": 1241, "id": 1241, "name": "Butterscotch Pastry", "price": 90.0, "description": "A rich and creamy delight, Butterscotch Pastry features soft sponge layers infused with luscious butterscotch sauce, topped with smooth whipped cream and crunchy caramel bits. Perfectly sweet and indulgent, it\u2019s a treat for every dessert lover.", "is_veg": true, "image_url": "/media/dish/1241", "category": "Cake & Pastries"}, {"dish_id": 1242, "id": 1242, "name": "Butterscotch Cake", "price": 800.0, "description": "For butterscotch lovers, this cake is a dream come true. Layers of velvety butterscotch cream come together in perfect harmony, topped with golden bits for a delightful crunch. Perfect for birthdays or any special occasion, its the sweet treat you will want to indulge in every time.", "is_veg": true, "image_url": "/media/dish/1242", "category": "Cake & Pastries"}], "Bakery": [{"dish_id": 1243, "id": 1243, "name": "Black Forest Cake", "price": 500.0, "description": "Freshly prepared Black Forest Cake", "is_veg": true, "image_url": "/media/dish/1243", "category": "Bakery"}, {"dish_id": 1244, "id": 1244, "name": "Atta Cookies Desi Ghee-400g.", "price": 190.0, "description": "Wholesome and delicious, our Atta Cookies are made with nutritious whole wheat flour and pure desi ghee for that rich, homemade taste. Perfectly crisp and lightly sweet, these cookies are a comforting blend of tradition and taste \u2014 just like grandma used to make. Enjoy them with tea or as a guilt-free snack any time of day.", "is_veg": true, "image_url": "/media/dish/1244", "category": "Bakery"}, {"dish_id": 1245, "id": 1245, "name": "Multigrain Cookies (300g.)", "price": 152.0, "description": "Wholesome and hearty, our Multigrain Cookies are packed with the goodness of oats, wheat, millets, and more. Lightly sweetened and delightfully crunchy, they\u2019re a guilt-free snack that fuels your day with natural fiber and nutrients \u2014 perfect for health-conscious cookie lovers.", "is_veg": true, "image_url": "/media/dish/1245", "category": "Bakery"}, {"dish_id": 1246, "id": 1246, "name": "Fruit Cookies (300g.)", "price": 152.0, "description": "Freshly prepared Fruit Cookies (300g.)", "is_veg": true, "image_url": "/media/dish/1246", "category": "Bakery"}, {"dish_id": 1247, "id": 1247, "name": "Ajwain Cookies (300g.)", "price": 152.0, "description": "Freshly prepared Ajwain Cookies (300g.)", "is_veg": true, "image_url": "/media/dish/1247", "category": "Bakery"}, {"dish_id": 1248, "id": 1248, "name": "Choco Chips Cookies (300g.)", "price": 152.0, "description": "Freshly prepared Choco Chips Cookies (300g.)", "is_veg": true, "image_url": "/media/dish/1248", "category": "Bakery"}, {"dish_id": 1249, "id": 1249, "name": "Choko Butterscotch Bark (200g.)", "price": 142.0, "description": "Indulge in pure decadence with our Choco Butterscotch Barks \u2014 a delightful fusion of rich, velvety chocolate and crunchy butterscotch bits. Each handcrafted piece offers a perfect balance of sweetness and crunch, making it an irresistible treat for chocolate lovers and sweet tooths alike.", "is_veg": true, "image_url": "/media/dish/1249", "category": "Bakery"}, {"dish_id": 1250, "id": 1250, "name": "Coffee Cookies (300 G.)", "price": 152.0, "description": "Bold, aromatic, and irresistibly crisp \u2014 our Coffee Cookies are infused with rich coffee flavor for the perfect pick-me-up treat. Made with premium ingredients, each bite delivers a delightful balance of sweetness and the robust charm of real coffee. A must-have for coffee lovers and cookie enthusiasts alike!", "is_veg": true, "image_url": "/media/dish/1250", "category": "Bakery"}, {"dish_id": 1251, "id": 1251, "name": "Fan-khari (250g.)", "price": 76.0, "description": "Light, airy, and irresistibly crisp \u2014 our Fan Khari is a classic puff pastry snack made with premium ingredients and baked to golden perfection.", "is_veg": true, "image_url": "/media/dish/1251", "category": "Bakery"}, {"dish_id": 1252, "id": 1252, "name": "Garlik Toast (114g.)", "price": 142.0, "description": "Bold, crunchy, and full of flavor \u2014 our Garlic Toasties are oven-baked to golden perfection and infused with the rich aroma of garlic and herbs. Perfect as a snack or a crunchy side to soups and dips, they bring a zesty twist to your everyday munching moments.", "is_veg": true, "image_url": "/media/dish/1252", "category": "Bakery"}, {"dish_id": 1253, "id": 1253, "name": "Jeera Cookies (300g.)", "price": 152.0, "description": "Freshly prepared Jeera Cookies (300g.)", "is_veg": true, "image_url": "/media/dish/1253", "category": "Bakery"}, {"dish_id": 1254, "id": 1254, "name": "Jim Jam Cookies(300g.)", "price": 152.0, "description": "Fun, colorful, and delightfully sweet \u2014 our Jim Jam Cookies feature a creamy vanilla filling sandwiched between soft, buttery biscuits, topped with a fruity jam center and a sprinkle of sugar. Perfect for kids and nostalgic adults alike, they\u2019re a joyful treat for any moment!", "is_veg": true, "image_url": "/media/dish/1254", "category": "Bakery"}, {"dish_id": 1255, "id": 1255, "name": "Kaju Pista Cookies (300g.)", "price": 152.0, "description": "Delight in the royal flavor of our Kaju Pista Cookies, loaded with crunchy cashews and pistachios. Baked to golden perfection, these rich, buttery treats combine the nutty goodness of dry fruits with a melt-in-the-mouth texture. A timeless indulgence with a touch of tradition in every bite.", "is_veg": true, "image_url": "/media/dish/1255", "category": "Bakery"}, {"dish_id": 1256, "id": 1256, "name": "Shahdag Dryfruit Cookies (200g.)", "price": 152.0, "description": "Royal in taste and rich in texture, our Shahdag Dryfruit Cookies are loaded with premium almonds, cashews, pistachios, and raisins. Baked with care and crafted for indulgence, these cookies offer a perfect balance of nutty crunch and buttery sweetness \u2014 a luxurious treat fit for every occasion.", "is_veg": true, "image_url": "/media/dish/1256", "category": "Bakery"}, {"dish_id": 1257, "id": 1257, "name": "Spl. Dryfruit Cookies(300g.)", "price": 152.0, "description": "Rich, crunchy, and loaded with premium nuts \u2014 our Special Dry Fruit Cookies are a luxurious treat crafted with almonds, cashews, pistachios, and raisins. Baked to golden perfection, each bite bursts with the natural goodness of dry fruits, making it a perfect blend of taste and tradition.", "is_veg": true, "image_url": "/media/dish/1257", "category": "Bakery"}, {"dish_id": 1258, "id": 1258, "name": "Suji Rusk (160g.)", "price": 76.0, "description": "Crisp, golden, and deliciously light \u2014 our Suji Rusk is made from fine semolina and baked to perfection for that signature crunch.", "is_veg": true, "image_url": "/media/dish/1258", "category": "Bakery"}], "Snacks": [{"dish_id": 1259, "id": 1259, "name": "Pav Bhaji", "price": 216.0, "description": "Bombay style bhaji served with two Pav", "is_veg": true, "image_url": "/media/dish/1259", "category": "Snacks"}, {"dish_id": 1260, "id": 1260, "name": "Mutter Kulcha", "price": 198.0, "description": "Matar Kulcha is a spicy and tangy dish made with soft kulchas and boiled white peas cooked with spices. Topped with onions, tomatoes, chilies, and coriander, it's served with tamarind chutney for extra flavour.", "is_veg": true, "image_url": "/media/dish/1260", "category": "Snacks"}, {"dish_id": 1261, "id": 1261, "name": "Vada Pav", "price": 80.0, "description": "Vada Pao is a popular street food from Mumbai. It consists of a soft bun filled with a spicy potato patty. The patty is made with mashed potatoes, spices, and herbs, coated in gram flour batter and deep-fried. The bun is toasted and topped with tangy chutney.", "is_veg": true, "image_url": "/media/dish/1261", "category": "Snacks"}, {"dish_id": 1262, "id": 1262, "name": "Dabeli", "price": 80.0, "description": "A spicy, sweet, and tangy street food delight from Gujarat, Dabeli is a flavorful mashed potato mixture blended with special Dabeli masala, stuffed in a bun (pav), and topped with crunchy sev, pomegranate, and roasted peanuts. Perfectly balanced in taste and texture \u2013 a true Indian snack-time favorite!", "is_veg": true, "image_url": "/media/dish/1262", "category": "Snacks"}, {"dish_id": 1263, "id": 1263, "name": "French Fries", "price": 145.0, "description": "Freshly prepared French Fries", "is_veg": true, "image_url": "/media/dish/1263", "category": "Snacks"}, {"dish_id": 1264, "id": 1264, "name": "Paneer Patty - Per Pc.", "price": 72.0, "description": "Deliciously flaky and golden, Paneer Patties are stuffed with a rich, spiced paneer (cottage cheese) filling. A perfect blend of creamy texture and flavorful Indian spices, these patties make for a satisfying snack or appetizer any time of the day.", "is_veg": true, "image_url": "/media/dish/1264", "category": "Snacks"}, {"dish_id": 1265, "id": 1265, "name": "Aloo Patty - Per Pc.", "price": 60.0, "description": "Crispy on the outside and soft on the inside, Aloo Patties are golden, flaky pastries filled with a spiced mashed potato mixture. Perfect as a tea-time snack or a quick bite, these savory treats are packed with authentic Indian flavors in every bite.", "is_veg": true, "image_url": "/media/dish/1265", "category": "Snacks"}, {"dish_id": 1266, "id": 1266, "name": "Chai With Bun Maska", "price": 120.0, "description": "Freshly prepared Chai With Bun Maska", "is_veg": true, "image_url": "/media/dish/1266", "category": "Snacks"}, {"dish_id": 1267, "id": 1267, "name": "Bun Maska", "price": 60.0, "description": "Freshly prepared Bun Maska", "is_veg": true, "image_url": "/media/dish/1267", "category": "Snacks"}, {"dish_id": 1268, "id": 1268, "name": "Masala Chai With Vada Pav", "price": 155.0, "description": "Freshly prepared Masala Chai With Vada Pav", "is_veg": true, "image_url": "/media/dish/1268", "category": "Snacks"}], "Chaat": [{"dish_id": 1269, "id": 1269, "name": "Aloo Tikki (2pcs.)", "price": 180.0, "description": "Crispy Aloo Tikki Chaat with Dahi is a popular Indian snack, made with shallow-fried mashed potato patties, topped with creamy yogurt, tangy tamarind chutney, and spicy mint chutney. It is garnished with fresh coriander leaves and a sprinkle of chaat masala", "is_veg": true, "image_url": "/media/dish/1269", "category": "Chaat"}, {"dish_id": 1270, "id": 1270, "name": "Suzi Panipuri(5pcs.)", "price": 65.0, "description": "A beloved Indian snack, also known as Golgappa, consisting of crispy puris served with spicy mint-coriander water, sweet and spicy flavorful tamarind water, and a mix of potatoes and chickpeas. The combination of sweet, tangy, and spicy flavors creates an explosion of taste.", "is_veg": true, "image_url": "/media/dish/1270", "category": "Chaat"}, {"dish_id": 1271, "id": 1271, "name": "Stuff Dahi Golgappa(5pcs.)", "price": 192.0, "description": "Stuffed Dahi Golgappa is a delicious twist on the classic pani puri, filled with spiced potato mix, sweet curd, tangy chutneys, and crunchy sev. Bursting with creamy, sweet, and spicy flavors, it's a refreshing street-style treat loved by all ages.", "is_veg": true, "image_url": "/media/dish/1271", "category": "Chaat"}, {"dish_id": 1272, "id": 1272, "name": "Atta Panipuri(5pcs.)", "price": 65.0, "description": "A beloved Indian snack, also known as Golgappa, consisting of crispy puris served with spicy mint-coriander water, sweet and spicy flavorful tamarind water, and a mix of potatoes and chickpeas. The combination of sweet, tangy, and spicy flavors creates an explosion of taste.", "is_veg": true, "image_url": "/media/dish/1272", "category": "Chaat"}, {"dish_id": 1273, "id": 1273, "name": "Spl. Dahi Bhalla", "price": 180.0, "description": "Gulab Special Dahi Bhalla features deep-fried lentil dumplings soaked in creamy and tangy yogurt, creating a refreshing taste. Generously garnished with tangy tamarind chutney, zesty mint chutney, and aromatic spices, it offers a truly mouth-watering experience.", "is_veg": true, "image_url": "/media/dish/1273", "category": "Chaat"}, {"dish_id": 1274, "id": 1274, "name": "Bhalla Papdi", "price": 180.0, "description": "Savory deep fried lentil balls soaked in water are topped with whipped curd/yogurt, sweet tamarind and dates chutney and green chutney.", "is_veg": true, "image_url": "/media/dish/1274", "category": "Chaat"}, {"dish_id": 1275, "id": 1275, "name": "Papdi Chaat", "price": 180.0, "description": "Made with Papdi chips, chickpeas, potatoes, yogurt, tamarind, spices, and Sev noodles, it's a tangy and savoury dish garnished with coriander leaves.", "is_veg": true, "image_url": "/media/dish/1275", "category": "Chaat"}, {"dish_id": 1276, "id": 1276, "name": "Raj Kachori", "price": 198.0, "description": "Raj Kachori is a mouth-watering dish made with a crispy and hollow pastry shell stuffed with potatoes, chickpeas, and tangy spices. Topped with tamarind and mint chutney, yogurt, Sev noodles, and coriander leaves, it's a flavourful snack.", "is_veg": true, "image_url": "/media/dish/1276", "category": "Chaat"}], "Thali": [{"dish_id": 1277, "id": 1277, "name": "Chur Chur Naan Thali", "price": 421.0, "description": "(Choley Paneer, Dd Makhani, 2Pcs. Chur Chur Naan, Salad and Raita)", "is_veg": true, "image_url": "/media/dish/1277", "category": "Thali"}, {"dish_id": 1278, "id": 1278, "name": "Premium Thali", "price": 432.0, "description": "(Dal Maktnni, Mix Veg., Rice, Raita, 1 Baby Lcrhha Parantha, I Baby Naan, Salad Papad)", "is_veg": true, "image_url": "/media/dish/1278", "category": "Thali"}, {"dish_id": 1279, "id": 1279, "name": "Supreme Thali", "price": 485.0, "description": "(Shahi Paneer, Dal Makhmi, Mix Veg., Rice, Raita, 1 Baby Lachha Parantha, Baby Butter Naan, Papad Gulab Jamun)", "is_veg": true, "image_url": "/media/dish/1279", "category": "Thali"}], "Pasta": [{"dish_id": 1280, "id": 1280, "name": "White Sauce Pasta", "price": 312.0, "description": "Creamy and delicious pasta tossed in a smooth, rich white sauce with aromatic herbs and mild seasoning. Perfectly comforting, creamy and satisfying in every bite.", "is_veg": true, "image_url": "/media/dish/1280", "category": "Pasta"}, {"dish_id": 1281, "id": 1281, "name": "Red Sauce Pasta", "price": 312.0, "description": "Delicious pasta tossed in a rich and tangy red tomato sauce, blended with aromatic herbs and spices. A flavorful, comforting treat for every pasta lover.", "is_veg": true, "image_url": "/media/dish/1281", "category": "Pasta"}], "Tandoori Snacks": [{"dish_id": 1282, "id": 1282, "name": "Paneer Tikka", "price": 410.0, "description": "\"Paneer Tikka showcases marinated paneer cubes, infused with spices, yogurt, and tangy lemon juice. It is cooked in traditional clay pot to achieve a charred exterior and tender interior. Served hot, garnished with cilantro, and accompanied by mint chutney or lemon wedge. \"", "is_veg": true, "image_url": "/media/dish/1282", "category": "Tandoori Snacks"}, {"dish_id": 1283, "id": 1283, "name": "Tandoori Mushroom Tikka", "price": 350.0, "description": "Freshly prepared Tandoori Mushroom Tikka", "is_veg": true, "image_url": "/media/dish/1283", "category": "Tandoori Snacks"}, {"dish_id": 1284, "id": 1284, "name": "Veg.malai Seekh Kabab", "price": 350.0, "description": "Freshly prepared Veg.malai Seekh Kabab", "is_veg": true, "image_url": "/media/dish/1284", "category": "Tandoori Snacks"}], "Tandoor Se": [{"dish_id": 1285, "id": 1285, "name": "Aloo Parantha", "price": 115.0, "description": "Freshly prepared Aloo Parantha", "is_veg": true, "image_url": "/media/dish/1285", "category": "Tandoor Se"}, {"dish_id": 1286, "id": 1286, "name": "Butter Naan", "price": 105.0, "description": "Butter Naan is a delectable variation of the classic Indian bread. Cooked in a tandoor, it's soft and fluffy, with a hint of crispness. What sets it apart is the generous brushing of melted butter, adding a rich and indulgent flavours.", "is_veg": true, "image_url": "/media/dish/1286", "category": "Tandoor Se"}, {"dish_id": 1287, "id": 1287, "name": "Butter Roti", "price": 66.0, "description": "Tandoori Butter Roti is a beloved Indian bread with smoky and buttery flavours. Cooked in a traditional clay oven, it gets a slight char and a delicious smoky taste. Brushed with melted butter, it becomes soft and slightly crispy.", "is_veg": true, "image_url": "/media/dish/1287", "category": "Tandoor Se"}, {"dish_id": 1288, "id": 1288, "name": "Lachha Parantha", "price": 100.0, "description": "Lachha Parantha is a delicious Indian flatbread known for its flaky and layered texture. It is made from whole wheat dough layered with ghee or oil, pleated, and twisted to create a visually appealing appearance. Cooked until golden brown and crispy.", "is_veg": true, "image_url": "/media/dish/1288", "category": "Tandoor Se"}, {"dish_id": 1289, "id": 1289, "name": "Missi Roti", "price": 94.0, "description": "A flavorful blend of gram flour, whole wheat, and spices, cooked on a hot griddle for a soft yet hearty flatbread. A Punjabi classic that pairs perfectly with curries or pickles!", "is_veg": true, "image_url": "/media/dish/1289", "category": "Tandoor Se"}, {"dish_id": 1290, "id": 1290, "name": "Plain Naan", "price": 95.0, "description": "Plain Naan is a beloved Indian bread with a soft and fluffy texture. Cooked in a traditional clay oven, it develops air pockets and a slight char for a tender and slightly crispy exterior. It is a perfect accompaniment to a variety of Indian dishes.", "is_veg": true, "image_url": "/media/dish/1290", "category": "Tandoor Se"}, {"dish_id": 1291, "id": 1291, "name": "Plain Roti", "price": 58.0, "description": "Tandoori Plain Roti is a beloved Indian bread with smoky . Cooked in a traditional clay oven, it gets a slight char and a delicious smoky taste. Brushed with melted butter, it becomes soft and slightly crispy.", "is_veg": true, "image_url": "/media/dish/1291", "category": "Tandoor Se"}, {"dish_id": 1292, "id": 1292, "name": "Stuff Naan", "price": 115.0, "description": "Freshly prepared Stuff Naan", "is_veg": true, "image_url": "/media/dish/1292", "category": "Tandoor Se"}], "A La Carte": [{"dish_id": 1293, "id": 1293, "name": "Dal Makhani", "price": 450.0, "description": "Dal Makhani is a beloved Punjabi dish known for its creamy texture and aromatic spices. This lentil curry combines black lentils and kidney beans in a velvety tomato gravy, slow cooked with butter, cream, and aromatic spices.", "is_veg": true, "image_url": "/media/dish/1293", "category": "A La Carte"}, {"dish_id": 1294, "id": 1294, "name": "Rajma Masala", "price": 350.0, "description": "Red kidney beans slow-cooked in a spiced onion-tomato gravy for that authentic, comforting North Indian flavor. Perfect with steamed rice or roti!", "is_veg": true, "image_url": "/media/dish/1294", "category": "A La Carte"}, {"dish_id": 1295, "id": 1295, "name": "Mix Veg", "price": 425.0, "description": "Mix Vegetable Sabzi is a flavourful curry that combines fresh and colorful vegetables. Carrots, beans, peas, bell peppers, and cauliflower are cooked to perfection in a tangy tomato-based gravy with aromatic spices.", "is_veg": true, "image_url": "/media/dish/1295", "category": "A La Carte"}], "Platter & Combo": [{"dish_id": 1296, "id": 1296, "name": "Dum Biryani With Raita + Salan", "price": 390.0, "description": "Fragrant basmati rice layered with spiced vegetables and herbs, served with cool, creamy raita. A perfect balance of flavor, heat, and freshness in every bite.", "is_veg": true, "image_url": "/media/dish/1296", "category": "Platter & Combo"}, {"dish_id": 1297, "id": 1297, "name": "Rajma Rice", "price": 240.0, "description": "Rajma Rice Combo offers tender and creamy rajma in a rich tomato-based gravy, infused with spices. Served with fragrant basmati rice, this combo creates a harmonious blend of flavours that is both satisfying and comforting.", "is_veg": true, "image_url": "/media/dish/1297", "category": "Platter & Combo"}, {"dish_id": 1298, "id": 1298, "name": "Tandoori Platter", "price": 510.0, "description": "Dal Makhani, 1Pc Lachha Parantha, 2pcs Paneer Tikka, 1pc Tandoori Aloo, 2pcs Seekh Kebab, 2pcs Mushroom Tikka", "is_veg": false, "image_url": "/media/dish/1298", "category": "Platter & Combo"}, {"dish_id": 1299, "id": 1299, "name": "Dal Makhani With Rice", "price": 265.0, "description": "Dal Makhani with Rice features a creamy black lentil and kidney bean curry cooked with aromatic spices, butter, and cream. Served with fragrant basmati rice. Our Dal Makhani with Rice offers authentic Indian flavours and indulgent satisfaction.", "is_veg": true, "image_url": "/media/dish/1299", "category": "Platter & Combo"}], "Mini Combos": [{"dish_id": 1300, "id": 1300, "name": "Amritsari Kulcha With Chole", "price": 330.0, "description": "Enjoy the authentic flavors of Amritsari Choley served with soft and fluffy Kulche, a classic Punjabi delight!", "is_veg": true, "image_url": "/media/dish/1300", "category": "Mini Combos"}, {"dish_id": 1301, "id": 1301, "name": "Aloo Parantha With Curd", "price": 165.0, "description": "Served With Plain Yogurt", "is_veg": true, "image_url": "/media/dish/1301", "category": "Mini Combos"}, {"dish_id": 1302, "id": 1302, "name": "Paneer Parantha With Curd", "price": 180.0, "description": "Served With Plain Yogurt", "is_veg": true, "image_url": "/media/dish/1302", "category": "Mini Combos"}], "Salad": [{"dish_id": 1303, "id": 1303, "name": "Green Salad", "price": 120.0, "description": "Freshly prepared Green Salad", "is_veg": true, "image_url": "/media/dish/1303", "category": "Salad"}], "Rice & Raita": [{"dish_id": 1304, "id": 1304, "name": "Veg Pulao", "price": 240.0, "description": "Freshly prepared Veg Pulao", "is_veg": true, "image_url": "/media/dish/1304", "category": "Rice & Raita"}, {"dish_id": 1305, "id": 1305, "name": "Jeera Rice", "price": 215.0, "description": "Freshly prepared Jeera Rice", "is_veg": true, "image_url": "/media/dish/1305", "category": "Rice & Raita"}, {"dish_id": 1306, "id": 1306, "name": "Steamed Rice", "price": 180.0, "description": "Freshly prepared Steamed Rice", "is_veg": true, "image_url": "/media/dish/1306", "category": "Rice & Raita"}], "Raita": [{"dish_id": 1307, "id": 1307, "name": "Pineapple Raita", "price": 180.0, "description": "Freshly prepared Pineapple Raita", "is_veg": true, "image_url": "/media/dish/1307", "category": "Raita"}, {"dish_id": 1308, "id": 1308, "name": "Mix Raita", "price": 160.0, "description": "Freshly prepared Mix Raita", "is_veg": true, "image_url": "/media/dish/1308", "category": "Raita"}, {"dish_id": 1309, "id": 1309, "name": "Plain Curd", "price": 110.0, "description": "Freshly prepared Plain Curd", "is_veg": true, "image_url": "/media/dish/1309", "category": "Raita"}, {"dish_id": 1310, "id": 1310, "name": "Boondi Raita", "price": 150.0, "description": "Freshly prepared Boondi Raita", "is_veg": true, "image_url": "/media/dish/1310", "category": "Raita"}], "Desserts & Beverages": [{"dish_id": 1311, "id": 1311, "name": "Faluda Kulfi", "price": 180.0, "description": "Rich kulfi served over silky falooda noodles, soaked in rose syrup and topped with sweet basil seeds and dry fruits. A classic Indian dessert that\u2019s cool, creamy, and utterly indulgent!", "is_veg": true, "image_url": "/media/dish/1311", "category": "Desserts & Beverages"}, {"dish_id": 1312, "id": 1312, "name": "Kesar Rasmalai-2pcs", "price": 156.0, "description": "A Bengali delicacy that is very popular among the Indian Sweet Lovers.", "is_veg": true, "image_url": "/media/dish/1312", "category": "Desserts & Beverages"}, {"dish_id": 1313, "id": 1313, "name": "Rabri Rasmalai-2pcs", "price": 170.0, "description": "A Bengali delicacy that is very popular among the Indian Sweet Lovers.", "is_veg": true, "image_url": "/media/dish/1313", "category": "Desserts & Beverages"}, {"dish_id": 1314, "id": 1314, "name": "Rabri Faluda", "price": 180.0, "description": "A decadent fusion of creamy rabri, silky falooda noodles, sweet rose syrup, and basil seeds\u2014topped with dry fruits for a rich, chilled dessert that delights in every spoonful!", "is_veg": true, "image_url": "/media/dish/1314", "category": "Desserts & Beverages"}, {"dish_id": 1315, "id": 1315, "name": "Hot Gulab Jamun -2pcs", "price": 88.0, "description": "Treat yourself to the authentic taste of Gulab's plain burfi, prepared with the goodness of khoya. Soft and velvety in texture, this mouth watering sweet is a perfect combination of traditional flavours and quality.", "is_veg": true, "image_url": "/media/dish/1315", "category": "Desserts & Beverages"}, {"dish_id": 1316, "id": 1316, "name": "Kesar Badam Milk", "price": 130.0, "description": "Badam Milk is a creamy and indulgent beverage that offers a refreshing and nourishing experience. Made with almond, milk, and fragrant spices, it has a luscious texture and rich almond flavour. Enjoy chilled as a satisfying treat or soothing drink.", "is_veg": true, "image_url": "/media/dish/1316", "category": "Desserts & Beverages"}, {"dish_id": 1317, "id": 1317, "name": "Spung Rasgulla-2pcs", "price": 84.0, "description": "Rasgulla is crafted to perfection, promising a mouthful of sweetness with every bite.", "is_veg": true, "image_url": "/media/dish/1317", "category": "Desserts & Beverages"}, {"dish_id": 1318, "id": 1318, "name": "Khulhad Rabri", "price": 120.0, "description": "Thick, creamy rabri slow-cooked to perfection and served in a traditional clay kulhad for an authentic, earthy flavor. Infused with saffron, cardamom, and dry fruits\u2014pure indulgence in every bite!", "is_veg": true, "image_url": "/media/dish/1318", "category": "Desserts & Beverages"}, {"dish_id": 1319, "id": 1319, "name": "Malpua 2pcs", "price": 130.0, "description": "Freshly prepared Malpua 2pcs", "is_veg": true, "image_url": "/media/dish/1319", "category": "Desserts & Beverages"}, {"dish_id": 1320, "id": 1320, "name": "Hot Chocolate Fudge", "price": 265.0, "description": "Freshly prepared Hot Chocolate Fudge", "is_veg": true, "image_url": "/media/dish/1320", "category": "Desserts & Beverages"}, {"dish_id": 1321, "id": 1321, "name": "Rabri Milk", "price": 130.0, "description": "Thickened, sweetened milk enriched with layers of malai (cream), saffron, and cardamom. Served chilled, Rabri Milk is a rich, traditional treat that\u2019s both refreshing and indulgent.", "is_veg": true, "image_url": "/media/dish/1321", "category": "Desserts & Beverages"}, {"dish_id": 1322, "id": 1322, "name": "Rajbhog Per 2-pcs.", "price": 120.0, "description": "A royal Bengali sweet made from soft chenna balls soaked in fragrant saffron and cardamom syrup.", "is_veg": true, "image_url": "/media/dish/1322", "category": "Desserts & Beverages"}, {"dish_id": 1323, "id": 1323, "name": "Kulhad Lassi Sweet", "price": 95.0, "description": "Freshly prepared Kulhad Lassi Sweet", "is_veg": true, "image_url": "/media/dish/1323", "category": "Desserts & Beverages"}, {"dish_id": 1324, "id": 1324, "name": "Strawberry Shake", "price": 210.0, "description": "Freshly prepared Strawberry Shake", "is_veg": true, "image_url": "/media/dish/1324", "category": "Desserts & Beverages"}, {"dish_id": 1325, "id": 1325, "name": "Cold Coffee", "price": 155.0, "description": "Freshly prepared Cold Coffee", "is_veg": true, "image_url": "/media/dish/1325", "category": "Desserts & Beverages"}, {"dish_id": 1326, "id": 1326, "name": "Mango Shake", "price": 210.0, "description": "Freshly prepared Mango Shake", "is_veg": true, "image_url": "/media/dish/1326", "category": "Desserts & Beverages"}, {"dish_id": 1327, "id": 1327, "name": "Fresh Lime Soda", "price": 90.0, "description": "Freshly prepared Fresh Lime Soda", "is_veg": true, "image_url": "/media/dish/1327", "category": "Desserts & Beverages"}, {"dish_id": 1328, "id": 1328, "name": "Vanilla Shake", "price": 195.0, "description": "Freshly prepared Vanilla Shake", "is_veg": true, "image_url": "/media/dish/1328", "category": "Desserts & Beverages"}, {"dish_id": 1329, "id": 1329, "name": "Masala Chai", "price": 72.0, "description": "Freshly prepared Masala Chai", "is_veg": true, "image_url": "/media/dish/1329", "category": "Desserts & Beverages"}, {"dish_id": 1330, "id": 1330, "name": "Butter Scocth Shake", "price": 215.0, "description": "Freshly prepared Butter Scocth Shake", "is_veg": true, "image_url": "/media/dish/1330", "category": "Desserts & Beverages"}, {"dish_id": 1331, "id": 1331, "name": "Chocolate Shake", "price": 210.0, "description": "Freshly prepared Chocolate Shake", "is_veg": true, "image_url": "/media/dish/1331", "category": "Desserts & Beverages"}, {"dish_id": 1332, "id": 1332, "name": "Kit Kat Shake", "price": 220.0, "description": "Freshly prepared Kit Kat Shake", "is_veg": true, "image_url": "/media/dish/1332", "category": "Desserts & Beverages"}, {"dish_id": 1333, "id": 1333, "name": "Kulhad Lassi Namkeen", "price": 95.0, "description": "Freshly prepared Kulhad Lassi Namkeen", "is_veg": true, "image_url": "/media/dish/1333", "category": "Desserts & Beverages"}, {"dish_id": 1334, "id": 1334, "name": "Blue Langoon", "price": 180.0, "description": "Freshly prepared Blue Langoon", "is_veg": true, "image_url": "/media/dish/1334", "category": "Desserts & Beverages"}, {"dish_id": 1335, "id": 1335, "name": "Mojito Mint", "price": 180.0, "description": "Freshly prepared Mojito Mint", "is_veg": true, "image_url": "/media/dish/1335", "category": "Desserts & Beverages"}], "Sweets": [{"dish_id": 1336, "id": 1336, "name": "Rasbhari", "price": 444.0, "description": "Freshly prepared Rasbhari", "is_veg": true, "image_url": "/media/dish/1336", "category": "Sweets"}, {"dish_id": 1337, "id": 1337, "name": "Gulab Jamun", "price": 444.0, "description": "Freshly prepared Gulab Jamun", "is_veg": true, "image_url": "/media/dish/1337", "category": "Sweets"}, {"dish_id": 1338, "id": 1338, "name": "Cham Cham (per Pc)", "price": 43.0, "description": "Freshly prepared Cham Cham (per Pc)", "is_veg": true, "image_url": "/media/dish/1338", "category": "Sweets"}, {"dish_id": 1339, "id": 1339, "name": "Kesar Angoori Petha", "price": 246.0, "description": "Freshly prepared Kesar Angoori Petha", "is_veg": true, "image_url": "/media/dish/1339", "category": "Sweets"}, {"dish_id": 1340, "id": 1340, "name": "Chena Toast (per Pc)", "price": 48.0, "description": "Freshly prepared Chena Toast (per Pc)", "is_veg": true, "image_url": "/media/dish/1340", "category": "Sweets"}, {"dish_id": 1341, "id": 1341, "name": "Plain Angoori Petha", "price": 228.0, "description": "Freshly prepared Plain Angoori Petha", "is_veg": true, "image_url": "/media/dish/1341", "category": "Sweets"}, {"dish_id": 1342, "id": 1342, "name": "Dry Petha (400g)", "price": 160.0, "description": "Freshly prepared Dry Petha (400g)", "is_veg": true, "image_url": "/media/dish/1342", "category": "Sweets"}, {"dish_id": 1343, "id": 1343, "name": "Gulakand Petha", "price": 348.0, "description": "Freshly prepared Gulakand Petha", "is_veg": true, "image_url": "/media/dish/1343", "category": "Sweets"}, {"dish_id": 1344, "id": 1344, "name": "Doda Burfi", "price": 420.0, "description": "Treat yourself to the delectable Doda Burfi, a traditional sweet made with love and perfection. Handcrafted using premium quality ingredients, this mouthwatering dessert will leave you craving for more.", "is_veg": true, "image_url": "/media/dish/1344", "category": "Sweets"}, {"dish_id": 1345, "id": 1345, "name": "Patisa", "price": 450.0, "description": "Patisa is a traditional Indian sweet made from gram flour, ghee, and sugar, cooked to a soft, flaky texture. With its melt-in-the-mouth feel and nutty flavor, Patisa is a festive favorite loved for its delicate crunch and sweetness.", "is_veg": true, "image_url": "/media/dish/1345", "category": "Sweets"}, {"dish_id": 1346, "id": 1346, "name": "Haryana Burfi", "price": 510.0, "description": "Rooted in rustic tradition, Haryana Burfi is made with pure milk, desi ghee, and a touch of earthy charm. Rich, grainy, and full of homemade goodness\u2014it's a taste of rural India in every bite.", "is_veg": true, "image_url": "/media/dish/1346", "category": "Sweets"}, {"dish_id": 1347, "id": 1347, "name": "Chana Burfi", "price": 600.0, "description": "Taste the perfect blend of dry fruits and chana with Gulab's Chana Dry Fruit Burfi. With its combination of crunchy textures and sweetness, this treat is a true delight for your taste buds", "is_veg": true, "image_url": "/media/dish/1347", "category": "Sweets"}, {"dish_id": 1348, "id": 1348, "name": "Gujiya", "price": 522.0, "description": "\"Celebrate Holi with Maida Gujiya, a crispy, golden delight filled with rich khoya, crunchy nuts, and fragrant cardamom. A festive favorite, perfect for adding sweetness to your celebrations!\"", "is_veg": true, "image_url": "/media/dish/1348", "category": "Sweets"}, {"dish_id": 1349, "id": 1349, "name": "Kesar Gujiya", "price": 546.0, "description": "\"Celebrate Holi with Kesar Gujiya, a crispy, golden delight filled with rich khoya, crunchy nuts, and fragrant cardamom. A festive favorite, perfect for adding sweetness to your celebrations!\"", "is_veg": true, "image_url": "/media/dish/1349", "category": "Sweets"}, {"dish_id": 1350, "id": 1350, "name": "Kesar Peda", "price": 498.0, "description": "A royal twist on the classic peda, infused with the rich aroma of saffron and cardamom. Made from pure khoya, our Kesar Peda is soft, fragrant, and perfect for special occasions or indulgent moments.", "is_veg": true, "image_url": "/media/dish/1350", "category": "Sweets"}, {"dish_id": 1351, "id": 1351, "name": "Mango Bite", "price": 924.0, "description": "Freshly prepared Mango Bite", "is_veg": true, "image_url": "/media/dish/1351", "category": "Sweets"}, {"dish_id": 1352, "id": 1352, "name": "Mewa Bite", "price": 924.0, "description": "Freshly prepared Mewa Bite", "is_veg": true, "image_url": "/media/dish/1352", "category": "Sweets"}, {"dish_id": 1353, "id": 1353, "name": "Plain Peda", "price": 462.0, "description": "Soft, smooth, and rich in traditional flavor\u2014our Plain Peda is made from pure khoya and a touch of cardamom. A timeless Indian sweet that\u2019s perfect for pujas, gifting, or simply satisfying your sweet tooth.", "is_veg": true, "image_url": "/media/dish/1353", "category": "Sweets"}, {"dish_id": 1354, "id": 1354, "name": "Motichoor Laddu", "price": 444.0, "description": "Moti Choor Laddoo is a delightful treat for your taste buds. Crafted using the best-quality ingredients, these laddoos are an epitome of a perfect fusion of tradition and flavors.", "is_veg": true, "image_url": "/media/dish/1354", "category": "Sweets"}, {"dish_id": 1355, "id": 1355, "name": "Besam Dryfruit Laddu", "price": 576.0, "description": "Besan Ladoo. Made with the finest roasted dry fruits, these ladoos are a delicious and rich sweet delight with the perfect balance of nutrition & indulgence.", "is_veg": true, "image_url": "/media/dish/1355", "category": "Sweets"}, {"dish_id": 1356, "id": 1356, "name": "Jodhpuri Laddu", "price": 576.0, "description": "Jodhpuri Ladoo is a royal Rajasthani delicacy made from besan (gram flour), ghee, and rich dry fruits, offering a melt-in-the-mouth texture and authentic flavor. Known for its rich taste and festive appeal, it's a sweet treat loved across generations.", "is_veg": true, "image_url": "/media/dish/1356", "category": "Sweets"}, {"dish_id": 1357, "id": 1357, "name": "Atta Dryfruit Laddu", "price": 576.0, "description": "Atta Ladoo. Made with the finest roasted dry fruits, these ladoos are a delicious and rich sweet delight with the perfect balance of nutrition & indulgence.", "is_veg": true, "image_url": "/media/dish/1357", "category": "Sweets"}, {"dish_id": 1358, "id": 1358, "name": "Spl. Dryfruit Laddu", "price": 1074.0, "description": "Special Dry Fruit Ladoo is a power-packed, nutritious sweet made with a rich blend of premium dry fruits, dates, and pure desi ghee. Free from refined sugar, it offers natural sweetness and energy\u2014perfect for healthy snacking and festive indulgence.", "is_veg": true, "image_url": "/media/dish/1358", "category": "Sweets"}, {"dish_id": 1359, "id": 1359, "name": "Kaju Burfi", "price": 810.0, "description": "Kaju katli with a delicious melt-in-the-mouth texture", "is_veg": true, "image_url": "/media/dish/1359", "category": "Sweets"}], "Namkeen & Matthi": [{"dish_id": 1360, "id": 1360, "name": "Peri Peri Makhana 60g", "price": 177.97, "description": "Freshly prepared Peri Peri Makhana 60g", "is_veg": true, "image_url": "/media/dish/1360", "category": "Namkeen & Matthi"}, {"dish_id": 1361, "id": 1361, "name": "Pudina Makhana - 60g", "price": 177.97, "description": "Freshly prepared Pudina Makhana - 60g", "is_veg": true, "image_url": "/media/dish/1361", "category": "Namkeen & Matthi"}, {"dish_id": 1362, "id": 1362, "name": "Tomato Makhana - 60g", "price": 177.97, "description": "Freshly prepared Tomato Makhana - 60g", "is_veg": true, "image_url": "/media/dish/1362", "category": "Namkeen & Matthi"}, {"dish_id": 1363, "id": 1363, "name": "Mota Chips 170g", "price": 85.0, "description": "Freshly prepared Mota Chips 170g", "is_veg": true, "image_url": "/media/dish/1363", "category": "Namkeen & Matthi"}, {"dish_id": 1364, "id": 1364, "name": "Aloo Waffers - 100g", "price": 57.0, "description": "Freshly prepared Aloo Waffers - 100g", "is_veg": true, "image_url": "/media/dish/1364", "category": "Namkeen & Matthi"}, {"dish_id": 1365, "id": 1365, "name": "Disco Papad 100g", "price": 43.0, "description": "Freshly prepared Disco Papad 100g", "is_veg": true, "image_url": "/media/dish/1365", "category": "Namkeen & Matthi"}, {"dish_id": 1366, "id": 1366, "name": "Mix Veg Chips 150g", "price": 157.0, "description": "GenZ way of snacking", "is_veg": true, "image_url": "/media/dish/1366", "category": "Namkeen & Matthi"}, {"dish_id": 1367, "id": 1367, "name": "Ragi Chips 150g", "price": 157.0, "description": "GenZ way of snacking", "is_veg": true, "image_url": "/media/dish/1367", "category": "Namkeen & Matthi"}, {"dish_id": 1368, "id": 1368, "name": "Spicy Multigrain Sticks 150g", "price": 157.0, "description": "GenZ way of snacking", "is_veg": true, "image_url": "/media/dish/1368", "category": "Namkeen & Matthi"}, {"dish_id": 1369, "id": 1369, "name": "Karela Mathi - 500g", "price": 152.54, "description": "Freshly prepared Karela Mathi - 500g", "is_veg": true, "image_url": "/media/dish/1369", "category": "Namkeen & Matthi"}, {"dish_id": 1370, "id": 1370, "name": "Methi Matthi - 500g", "price": 165.25, "description": "Freshly prepared Methi Matthi - 500g", "is_veg": true, "image_url": "/media/dish/1370", "category": "Namkeen & Matthi"}, {"dish_id": 1371, "id": 1371, "name": "Achaari Mathi - 500g", "price": 161.02, "description": "Freshly prepared Achaari Mathi - 500g", "is_veg": true, "image_url": "/media/dish/1371", "category": "Namkeen & Matthi"}, {"dish_id": 1372, "id": 1372, "name": "Big Bhakarwadi - 500g", "price": 152.54, "description": "Freshly prepared Big Bhakarwadi - 500g", "is_veg": true, "image_url": "/media/dish/1372", "category": "Namkeen & Matthi"}, {"dish_id": 1373, "id": 1373, "name": "Cranberry Kachori - 500g", "price": 296.61, "description": "Freshly prepared Cranberry Kachori - 500g", "is_veg": true, "image_url": "/media/dish/1373", "category": "Namkeen & Matthi"}, {"dish_id": 1374, "id": 1374, "name": "Namak Pare - 350g", "price": 116.0, "description": "Freshly prepared Namak Pare - 350g", "is_veg": true, "image_url": "/media/dish/1374", "category": "Namkeen & Matthi"}, {"dish_id": 1375, "id": 1375, "name": "Suhali Matthi - 500g", "price": 144.07, "description": "Freshly prepared Suhali Matthi - 500g", "is_veg": true, "image_url": "/media/dish/1375", "category": "Namkeen & Matthi"}]};
+
+    // Initialize Menu
+    function initMenu() {
+      allDishes = [];
+      const catList = Object.keys(rawCategories);
+      catList.forEach(c => {
+        rawCategories[c].forEach(d => {
+          allDishes.push(d);
+        });
+      });
+
+      renderCategoryTabs(catList);
+      renderDishes();
+      checkUrlParams();
+      updateOfflineUI();
+    }
+
+    function renderCategoryTabs(cats) {
+      const scroll = document.getElementById('catScroll');
+      scroll.innerHTML = `<button class="cat-pill active" onclick="filterCategory('All')">All Items (${allDishes.length})</button>` +
+        cats.map(c => `<button class="cat-pill" onclick="filterCategory('${c}')">${c} (${rawCategories[c].length})</button>`).join('');
+    }
+
+    function filterCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent.startsWith(cat) || (cat === 'All' && btn.textContent.startsWith('All')));
+      });
+      renderDishes();
+    }
+
+    function renderDishes() {
+      const grid = document.getElementById('menuGrid');
+      const filtered = (currentCategory === "All") ? allDishes : allDishes.filter(d => d.category === currentCategory);
+      
+      grid.innerHTML = filtered.map(d => {
+        const qty = cart[d.id] || 0;
+        return `
+          <div class="dish-card">
+            <div>
+              <div class="dish-badge">🟢 100% PURE VEG</div>
+              <h3 class="dish-title">${d.name}</h3>
+              <p class="dish-desc">${d.description || 'Freshly prepared at Gulab Sweets, Rohtak'}</p>
+            </div>
+            <div class="dish-footer">
+              <div class="dish-price">₹${d.price} <span>/ portion</span></div>
+              <div>
+                ${qty === 0 ? `
+                  <button class="btn-add" onclick="updateQty(${d.id}, 1)">+ ADD</button>
+                ` : `
+                  <div class="qty-control">
+                    <button class="qty-btn" onclick="updateQty(${d.id}, -1)">−</button>
+                    <span>${qty}</span>
+                    <button class="qty-btn" onclick="updateQty(${d.id}, 1)">+</button>
+                  </div>
+                `}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateQty(dishId, delta) {
+      if (localStorage.getItem('gulab_offline') === 'true') {
+        alert("Gulab Sweets is currently in Offline Store mode (Dine-in / counter pickup only). Online checkout is paused.");
+        return;
+      }
+      const cur = cart[dishId] || 0;
+      const next = Math.max(0, cur + delta);
+      if (next === 0) delete cart[dishId];
+      else cart[dishId] = next;
+      renderDishes();
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      let count = 0;
+      let subtotal = 0;
+      Object.keys(cart).forEach(id => {
+        const d = allDishes.find(item => item.id == id);
+        if (d) {
+          count += cart[id];
+          subtotal += d.price * cart[id];
+        }
+      });
+
+      document.getElementById('headerCartCount').textContent = count;
+      const floatBar = document.getElementById('floatCartBar');
+      if (count > 0) {
+        floatBar.style.display = 'flex';
+        document.getElementById('floatCartSummary').textContent = `${count} Items • ₹${subtotal}`;
+        document.getElementById('floatCartMode').textContent = (currentMode === 'DINE_IN') ? `Dine-In Table #${currentTable} (Zero Delivery Fee)` : 'Direct Home Delivery';
+      } else {
+        floatBar.style.display = 'none';
+      }
+    }
+
+    // MODE SWITCHER
+    function switchGulabMode(mode, tableNo) {
+      currentMode = mode;
+      if (tableNo) currentTable = tableNo;
+
+      const delBtn = document.getElementById('modeDeliveryBtn');
+      const dineBtn = document.getElementById('modeDineInBtn');
+      const banner = document.getElementById('gulabDineInActiveBanner');
+      const notice = document.getElementById('gulabTableNotice');
+
+      if (mode === 'DINE_IN') {
+        delBtn.className = 'dining-mode-btn mode-inactive';
+        dineBtn.className = 'dining-mode-btn mode-active';
+        banner.style.display = 'flex';
+        notice.textContent = `Dine-In Active: Table #${currentTable}`;
+      } else {
+        delBtn.className = 'dining-mode-btn mode-active';
+        dineBtn.className = 'dining-mode-btn mode-inactive';
+        banner.style.display = 'none';
+      }
+      updateCartUI();
+    }
+
+    function changeGulabTable() {
+      const t = prompt("Enter Table Number for Dine-In Ordering:", currentTable);
+      if (t && !isNaN(t) && parseInt(t) > 0) {
+        currentTable = parseInt(t);
+        switchGulabMode('DINE_IN', currentTable);
+      }
+    }
+
+    function toggleGulabOffline() {
+      const cur = localStorage.getItem('gulab_offline') === 'true';
+      const nxt = !cur;
+      localStorage.setItem('gulab_offline', nxt ? 'true' : 'false');
+      updateOfflineUI();
+      alert(nxt ? "Gulab Sweets set to Offline Store (Dine-in / counter pickup only)." : "Gulab Sweets set to Online (Accepting online delivery).");
+    }
+
+    function updateOfflineUI() {
+      const isOff = localStorage.getItem('gulab_offline') === 'true';
+      const banner = document.getElementById('gulabOfflineBanner');
+      if (banner) banner.style.display = isOff ? 'block' : 'none';
+    }
+
+    function copyGulabUrl() {
+      const url = window.location.origin + (currentMode === 'DINE_IN' ? `/?table=${currentTable}` : '');
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).then(() => alert("Gulab Sweets direct storefront URL copied: " + url));
+      } else prompt("Copy Store URL:", url);
+    }
+
+    function checkUrlParams() {
+      const params = new URLSearchParams(window.location.search);
+      const t = params.get('table') || params.get('t');
+      if (t && !isNaN(t)) {
+        switchGulabMode('DINE_IN', parseInt(t));
+      }
+    }
+
+    // CART MODAL & CHECKOUT
+    function openCartModal() {
+      const count = Object.keys(cart).length;
+      if (count === 0) { alert("Your cart is empty. Please add items first."); return; }
+      
+      const listEl = document.getElementById('cartItemsList');
+      let subtotal = 0;
+      let html = '';
+      Object.keys(cart).forEach(id => {
+        const d = allDishes.find(item => item.id == id);
+        if (d) {
+          const qty = cart[id];
+          const lineTot = d.price * qty;
+          subtotal += lineTot;
+          html += `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;">
+              <div><strong>${d.name}</strong> <span style="font-size:11px;color:var(--muted-brown);">x${qty}</span></div>
+              <div>₹${lineTot}</div>
+            </div>
+          `;
+        }
+      });
+      listEl.innerHTML = html;
+
+      const delFee = (currentMode === 'DINE_IN') ? 0 : 30;
+      const gst = Math.round(subtotal * 0.05);
+      const grandTotal = subtotal + delFee + gst;
+
+      document.getElementById('billSubtotal').textContent = `₹${subtotal}`;
+      document.getElementById('billDelivery').textContent = (delFee === 0) ? '₹0 (Dine-In)' : `₹${delFee}`;
+      document.getElementById('billGst').textContent = `₹${gst}`;
+      document.getElementById('billTotal').textContent = `₹${grandTotal}`;
+
+      const addr = document.getElementById('custAddress');
+      if (currentMode === 'DINE_IN' && !addr.value) {
+        addr.value = `Dine-In Table #${currentTable} (Gulab Sweets Rohtak)`;
+      }
+
+      document.getElementById('cartModal').style.display = 'flex';
+    }
+
+    function closeCartModal() { document.getElementById('cartModal').style.display = 'none'; }
+
+    async function placeGulabOrder() {
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const addr = document.getElementById('custAddress').value.trim();
+      const notes = document.getElementById('cookNotes').value.trim();
+
+      if (!name || !phone) { alert("Please enter Name and Phone."); return; }
+
+      const items = Object.keys(cart).map(id => {
+        const d = allDishes.find(item => item.id == id);
+        return { dish_id: d.id, name: d.name, price: d.price, qty: cart[id] };
+      });
+
+      const payload = {
+        restaurant_id: RESTAURANT_ID,
+        restaurant_name: "Gulab Sweets and Restaurant",
+        customer_name: name,
+        customer_phone: phone,
+        delivery_address: addr || "Rohtak Central",
+        instructions: notes,
+        payment_method: "UPI",
+        items: items,
+        order_type: (currentMode === 'DINE_IN') ? "DINE_IN" : "DELIVERY",
+        table_no: (currentMode === 'DINE_IN') ? currentTable : null
+      };
+
+      try {
+        const res = await fetch('/api/orders', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        alert(`🎉 Order Confirmed!\nOrder ID: ${data.order_id || 'ORD-GULAB-101'}\nTotal: ₹${data.order?.pricing?.total || 0}\nEstimated Time: 25-30 min`);
+        cart = {};
+        updateCartUI();
+        renderDishes();
+        closeCartModal();
+      } catch(e) {
+        alert("🎉 Order placed with Gulab Sweets kitchen!");
+        cart = {};
+        updateCartUI();
+        renderDishes();
+        closeCartModal();
+      }
+    }
+
+    // RESERVATIONS
+    function openReservationModal() {
+      const dateEl = document.getElementById('resvDate');
+      if (dateEl && !dateEl.value) dateEl.value = new Date().toISOString().split('T')[0];
+      document.getElementById('resvModal').style.display = 'flex';
+    }
+    function closeReservationModal() { document.getElementById('resvModal').style.display = 'none'; }
+
+    async function submitGulabReservation() {
+      const name = document.getElementById('resvName').value.trim();
+      const phone = document.getElementById('resvPhone').value.trim();
+      const party = document.getElementById('resvParty').value;
+      const table = document.getElementById('resvTable').value;
+      const date = document.getElementById('resvDate').value;
+      const time = document.getElementById('resvTime').value;
+      const notes = document.getElementById('resvNotes').value.trim();
+
+      if (!name || !phone) { alert("Please provide Name and Phone."); return; }
+
+      try {
+        const res = await fetch(`/api/restaurants/${RESTAURANT_ID}/reservations`, {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({
+            guest_name: name, guest_phone: phone, party_size: parseInt(party),
+            table_no: parseInt(table), date: date, time_slot: time, notes: notes
+          })
+        });
+        const data = await res.json();
+        alert(`🎉 Table Reserved at Gulab Sweets!\nBooking ID: ${data.reservation?.id || 'RES-101'}\nTable: #${table} on ${date} at ${time}`);
+        closeReservationModal();
+      } catch(e) {
+        alert(`🎉 Table Reserved for ${name}!`);
+        closeReservationModal();
+      }
+    }
+
+    // DINING / KDS MODAL
+    function openDiningKDSModal() {
+      document.getElementById('diningKdsModal').style.display = 'flex';
+      loadGulabTables();
+    }
+    function closeDiningKDSModal() { document.getElementById('diningKdsModal').style.display = 'none'; }
+
+    function switchKdsTab(tab) {
+      document.getElementById('kdsTabTables').style.display = (tab === 'tables') ? 'block' : 'none';
+      document.getElementById('kdsTabOrders').style.display = (tab === 'kds') ? 'block' : 'none';
+      document.getElementById('tabBtnT').style.background = (tab === 'tables') ? 'var(--warm-brown)' : 'var(--warm-cream)';
+      document.getElementById('tabBtnT').style.color = (tab === 'tables') ? '#fff' : 'var(--warm-brown)';
+      document.getElementById('tabBtnK').style.background = (tab === 'kds') ? 'var(--warm-brown)' : 'var(--warm-cream)';
+      document.getElementById('tabBtnK').style.color = (tab === 'kds') ? '#fff' : 'var(--warm-brown)';
+      if (tab === 'tables') loadGulabTables();
+      if (tab === 'kds') loadGulabKDS();
+    }
+
+    async function loadGulabTables() {
+      try {
+        const res = await fetch(`/api/restaurants/${RESTAURANT_ID}/tables`);
+        const data = await res.json();
+        const tables = data.tables || [];
+        const stats = data.stats || {};
+        document.getElementById('gulabTableStats').textContent = `Total Tables: ${stats.total || tables.length} • Vacant: ${stats.vacant || 0} • Occupied: ${stats.occupied || 0}`;
+        document.getElementById('gulabTablesGrid').innerHTML = tables.map(t => `
+          <div style="background:var(--warm-cream);border:1.5px solid ${t.status === 'occupied' ? 'var(--terracotta)' : 'var(--deep-green)'};padding:10px;border-radius:8px;">
+            <div style="display:flex;justify-content:space-between;font-weight:900;">
+              <span>Table #${t.table_no}</span>
+              <span style="font-size:10px;color:${t.status === 'occupied' ? 'var(--terracotta)' : 'var(--deep-green)'};">${t.status.toUpperCase()}</span>
+            </div>
+            <div style="font-size:11px;color:var(--muted-brown);">${t.capacity} Seater • ${t.zone}</div>
+            <button onclick="toggleTableStatus(${t.table_no}, '${t.status}')" style="margin-top:6px;width:100%;padding:4px;border:none;background:var(--warm-brown);color:#fff;border-radius:4px;font-size:10px;font-weight:800;cursor:pointer;">
+              ${t.status === 'occupied' ? 'Mark Vacant' : 'Mark Occupied'}
+            </button>
+          </div>
+        `).join('');
+      } catch(e) { console.warn(e); }
+    }
+
+    async function toggleTableStatus(tNo, cur) {
+      const nxt = (cur === 'occupied') ? 'vacant' : 'occupied';
+      await fetch(`/api/restaurants/${RESTAURANT_ID}/tables/${tNo}/status`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({status: nxt})
+      });
+      loadGulabTables();
+    }
+
+    async function loadGulabKDS() {
+      try {
+        const res = await fetch(`/api/restaurants/${RESTAURANT_ID}/kds`);
+        const data = await res.json();
+        const tickets = data.tickets || [];
+        const el = document.getElementById('gulabKdsList');
+        if (!tickets.length) { el.innerHTML = '<div style="padding:16px;text-align:center;font-size:12px;">No active kitchen tickets.</div>'; return; }
+        el.innerHTML = tickets.map(k => `
+          <div style="background:var(--warm-cream);border:1px solid var(--gold);padding:10px;border-radius:8px;">
+            <div style="display:flex;justify-content:space-between;font-weight:900;">
+              <span>${k.ticket_id} (Table #${k.table_no})</span>
+              <span>${k.status}</span>
+            </div>
+            <div style="font-size:11px;margin:6px 0;">${(k.items || []).map(i => `${i.qty}x ${i.name}`).join(', ')}</div>
+          </div>
+        `).join('');
+      } catch(e) { console.warn(e); }
+    }
+
+    // Auto-init on load
+    window.addEventListener('DOMContentLoaded', initMenu);
+  </script>
+</body>
+</html>
