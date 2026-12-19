@@ -42,15 +42,25 @@
 
   // 1. PROMOTIONS & DISCOUNTING ENGINE
   const PromoEngine = {
-    async applyPromotion({ appId = 'food', merchantId = '18937206', subtotal, promoCode, diningMode = 'DELIVERY', deliveryFee = 35, packagingFee = 15 }) {
+    async applyPromotion(arg1, merchantId = '18937206', subtotal = 0, promoCode = '', diningMode = 'DELIVERY', deliveryFee = 35, packagingFee = 15) {
+      const opts = (typeof arg1 === 'object' && arg1 !== null) ? arg1 : {
+        appId: arg1,
+        merchantId,
+        subtotal,
+        promoCode,
+        diningMode,
+        deliveryFee,
+        packagingFee
+      };
+
       const payload = {
-        app_id: appId,
-        merchant_id: String(merchantId),
-        subtotal: parseFloat(subtotal) || 0,
-        promo_code: (promoCode || '').trim().toUpperCase(),
-        dining_mode: diningMode,
-        delivery_fee: parseFloat(deliveryFee) || 0,
-        packaging_fee: parseFloat(packagingFee) || 0
+        app_id: opts.appId || 'food',
+        merchant_id: String(opts.merchantId || '18937206'),
+        subtotal: parseFloat(opts.subtotal) || 0,
+        promo_code: (opts.promoCode || opts.couponCode || '').trim().toUpperCase(),
+        dining_mode: opts.diningMode || opts.channel || 'DELIVERY',
+        delivery_fee: parseFloat(opts.deliveryFee) || 0,
+        packaging_fee: parseFloat(opts.packagingFee) || 0
       };
 
       const serverRes = await apiFetch('promotions/apply', 'POST', payload);
@@ -129,14 +139,22 @@
       return res ? res.methods : null;
     },
 
-    async generateUpiIntent({ merchantId = '18937206', vpa, payeeName, amount, orderId, note = 'Order Payment' }) {
+    async generateUpiIntent(arg1, vpa, payeeName, amount, orderId, note = 'Order Payment') {
+      const opts = (typeof arg1 === 'object' && arg1 !== null) ? arg1 : {
+        merchantId: arg1,
+        vpa,
+        payeeName,
+        amount,
+        orderId,
+        note
+      };
       return await apiFetch('payments/generate-upi-intent', 'POST', {
-        merchant_id: String(merchantId),
-        vpa: vpa,
-        payee_name: payeeName,
-        amount: parseFloat(amount) || 0,
-        order_id: orderId,
-        note: note
+        merchant_id: String(opts.merchantId || '18937206'),
+        vpa: opts.vpa,
+        payee_name: opts.payeeName,
+        amount: parseFloat(opts.amount) || 0,
+        order_id: opts.orderId,
+        note: opts.note || 'Order Payment'
       });
     },
 
@@ -164,18 +182,30 @@
       });
     },
 
-    async generateGstInvoice({ appId = 'food', merchantId = '18937206', orderId, items, customerName, customerPhone, customerAddress, discountAmount = 0, packagingFee = 15, deliveryFee = 35 }) {
+    async generateGstInvoice(arg1, merchantId, orderId, items, customerName, customerPhone, customerAddress, discountAmount = 0, packagingFee = 15, deliveryFee = 35) {
+      const opts = (typeof arg1 === 'object' && arg1 !== null) ? arg1 : {
+        appId: arg1,
+        merchantId,
+        orderId,
+        items,
+        customerName,
+        customerPhone,
+        customerAddress,
+        discountAmount,
+        packagingFee,
+        deliveryFee
+      };
       return await apiFetch('invoices/generate', 'POST', {
-        app_id: appId,
-        merchant_id: String(merchantId),
-        order_id: orderId,
-        items: items,
-        customer_name: customerName,
-        customer_phone: customerPhone,
-        customer_address: customerAddress,
-        discount_amount: parseFloat(discountAmount) || 0,
-        packaging_fee: parseFloat(packagingFee) || 0,
-        delivery_fee: parseFloat(deliveryFee) || 0
+        app_id: opts.appId || 'food',
+        merchant_id: String(opts.merchantId || '18937206'),
+        order_id: opts.orderId,
+        items: opts.items || [],
+        customer_name: opts.customerName,
+        customer_phone: opts.customerPhone,
+        customer_address: opts.customerAddress,
+        discount_amount: parseFloat(opts.discountAmount) || 0,
+        packaging_fee: parseFloat(opts.packagingFee) || 0,
+        delivery_fee: parseFloat(opts.deliveryFee) || 0
       });
     }
   };
